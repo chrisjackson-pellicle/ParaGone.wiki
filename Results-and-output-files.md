@@ -11,6 +11,9 @@
   * [Working Directory -> 02_alignments](#working-directory---02_alignments)
   * [Working Directory -> 03_alignments_trimmed](#working-directory---03_alignments_trimmed)
   * [Working Directory -> 04_alignments_trimmed_hmmcleaned](#working-directory---04_alignments_trimmed_hmmcleaned)
+  * [Working Directory -> 04_alignments_hmmcleaned](#working-directory---04_alignments_hmmcleaned)
+- [2.0 `paragone alignment_to_tree`](#20-paragone-alignment_to_tree)
+  * [Working Directory -> 05_trees_pre_quality_control](#working-directory---05_trees_pre_quality_control)
 
 
 ## 1.0 `paragone check_and_align`
@@ -52,3 +55,13 @@ ToDo
 ### Working Directory -> 04_alignments_trimmed_hmmcleaned
 
 ToDo
+
+### Working Directory -> 04_alignments_hmmcleaned
+
+ToDo
+
+
+### Working Directory -> 05_trees_pre_quality_control
+
+ToDo
+
