@@ -60,6 +60,7 @@ ToDo
 
 ToDo
 
+## 1.0 `paragone alignment_to_tree`
 
 ### Working Directory -> 05_trees_pre_quality_control
 
