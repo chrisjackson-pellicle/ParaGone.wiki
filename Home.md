@@ -1,4 +1,4 @@
-Welcome to the resolve_paralogs wiki!
+Welcome to the ParaGone wiki!
 
 
 Insert: flowchart graphic
