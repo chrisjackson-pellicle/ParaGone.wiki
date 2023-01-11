@@ -291,6 +291,10 @@ optional arguments:
   --no_trimming         No not trim alignments using Trimal. Default is: False
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
+  --keep_intermediate_files
+                        Keep all intermediate files and folders. Default is:
+                        False
+
 ```
   
 ## 7.0 **`paragone full_pipeline`**
@@ -383,4 +387,8 @@ optional arguments:
   --ignore_1to1_orthologs
                         Output 1to1 orthologs, i.e. trees with no paralogs.
                         Default is: False
+  --keep_intermediate_files
+                        Keep all intermediate files and folders. Default is:
+                        False
+
 ```
