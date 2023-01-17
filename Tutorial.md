@@ -66,3 +66,10 @@ The extracted directory `test_dataset` contains the following folder and files:
   etc.
   ```
 
+- **`run_paragone_test_dataset.sh`** is a shell script. It contains a few of the example commands we will cover in this tutorial. The script can be run from within the test_dataset directory simply by:
+
+  ```
+  ./run_paragone_test_dataset.sh
+  ```
+
+
