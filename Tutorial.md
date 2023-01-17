@@ -109,6 +109,18 @@ The following folders will be produced:
 
 - **`external_outgroups_sanitised.fasta`**
 
+The alignments can be checked by opening them in an alignment viewer. Importantly, you should check the outgroup coverage report, located at `00_logs_and_reports -> reports -> outgroup_coverage_report.tsv`. Open the file in a spreadsheet program (Excel, Numbers, Calc, etc.) and check that your per-gene outgroup coverage is as expected. For this test dataset, the `outgroup_coverage_report.tsv` file contains:
+
+| Gene_name | Internal_outgroup_taxa | External_outgroup_taxa |
+| -------- | -------- |-------- |
+| 4744 || No external outgroup |
+| 4724 || AWJM;AXBO;AMBTR;BEFC;GRFT;HLJG;KRJP;LYPZ;MWYQ;NAUM;ORYSA;PPQR;SMMC;TIUZ;UHJR;UMUL;XHKT;SIBR;EJBY |
+| 4527 || AMBTR;BERS;GRFT;HAEU;JEPE;NUZN;RCUX;TIUZ;ZENX |
+| 4471 || AJFN;AMBTR;SESAME2;CCID;EDXZ;IDAU;MRKX;NGRR;NHUA;NNOK;ORYSA;QUTB;TIUZ;TJLC;TVSH;VUSY;XFJG;XXYA |
+| 4691 || AMBTR;SESAME2;BHYC;IDAU;KXSK;ORYSA;QUTB;THHD;TZWR;UMUL;VLNB;VQFW;XRLM;XXYA;SIBR |
+
+
+
 
 
 
