@@ -4,7 +4,7 @@
 
 # Welcome to the ParaGone tutorial!
 
-The purpose of this tutorial is to help familiarize you with the format of the input you need and output you should expect from running ParaGone. The tutorial uses a test dataset of paralog sequences for five genes from 11 taxa, as output by HybPiper, together with a fasta file of outgroup sequences.
+The purpose of this tutorial is to help familiarize you with the format of the input you need and output you should expect from running ParaGone. The tutorial uses a test dataset of paralog sequences for five genes from eleven taxa, as output by HybPiper, together with a fasta file of outgroup sequences.
 
 This tutorial assumes that you have some experience executing programs from the command line on a UNIX-like system. .
 
@@ -21,48 +21,48 @@ The extracted directory `test_dataset` contains the following folder and files:
 
 - **`paralog_input`** is a folder containing `*.fasta` files for five genes, namely `4471`, `4527`, `4691`, `4724` and `4744`. Each file contains one or more paralog nucleotide sequences for up to 11 taxa, as output by the HybPiper command `hybpiper paralog_retriever`. The taxon names are: `79678`, `79679`, `79681`, `79682`, `79683`, `79684`, `79685`, `79686`, `79687`, `79688` and `79689`. These sequences are the 'ingroup' sequences/taxa for this test dataset.
 
-For example, the file `4724_paralogs_all.fasta` contains the sequences :
+  For example, the file `4724_paralogs_all.fasta` contains the sequences :
 
-```
->79689_both_libraries_L001-4
-GTTGGTCCCTTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCAGTGGCAATAGCT
-CAAAATGTCGATACAGGAGCTGTATTAATGCAGGGGTTTATCAACAAAGAAGCCCTTTCA
-...
->79686_both_libraries_L001-4.main NODE_1_length_1650_cov_93.972028,GRFT-4724,3,231,87.67,(+),497,1500
-GTTGGTCCCTTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCAGTGGCAATAGCG
-CAAAATGTCGATACAGGAGCTGTATTAATGCAAGGGTTTATCAACAAAGAAGCCCTTTCA
-...
->79686_both_libraries_L001-4.1 NODE_3_length_1471_cov_29.048780,GRFT-4724,3,231,79.65,(-),1107,129
-GTTGGTCCCCTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCATTGGCAATAGCT
-CAAAATGTCGATACAGGAGCTGTATTAAAGCAAGGGTTTATCAACAAAGAAGCCCTTTCA
-...
-etc.
-```
+  ```
+  >79689_both_libraries_L001-4
+  GTTGGTCCCTTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCAGTGGCAATAGCT
+  CAAAATGTCGATACAGGAGCTGTATTAATGCAGGGGTTTATCAACAAAGAAGCCCTTTCA
+  ...
+  >79686_both_libraries_L001-4.main NODE_1_length_1650_cov_93.972028,GRFT-4724,3,231,87.67,(+),497,1500
+  GTTGGTCCCTTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCAGTGGCAATAGCG
+  CAAAATGTCGATACAGGAGCTGTATTAATGCAAGGGTTTATCAACAAAGAAGCCCTTTCA
+  ...
+  >79686_both_libraries_L001-4.1 NODE_3_length_1471_cov_29.048780,GRFT-4724,3,231,79.65,(-),1107,129
+  GTTGGTCCCCTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCATTGGCAATAGCT
+  CAAAATGTCGATACAGGAGCTGTATTAAAGCAAGGGTTTATCAACAAAGAAGCCCTTTCA
+  ...
+  etc.
+  ```
 
-As can be seen, only a single sequence is present for taxon `79689`, whereas there are two sequences (putative paralogs) for taxon `79686`. The `*.fasta` headers of these two sequences have the suffixes `.main` and `.1`; see the HybPiper [wiki](link) for more details.
+  As can be seen, only a single sequence is present for taxon `79689`, whereas there are two sequences (putative paralogs) for taxon   `79686`. The `*.fasta` headers of these two sequences have the suffixes `.main` and `.1`; see the HybPiper [wiki](link) for more details.
 
 
 - **`external_outgroups.fasta`** is a `*.fasta` file containing multiple 'outgroup' sequences for each of the five genes in this test dataset. For a given gene, these multiple sequences come from different outgroup taxa, e.g.:
 
-```
->AJFN-4471
-AATGTTATACAGGATGAAGAGAAACTGAATACTGCAAACTCCGATTGGATGCGGAAATAC
-AAAGGCTCAAGTAAGCTTATGCTCCAACCTAGGAGCACCGAGGAGGTTTCACAGATACTT
-...
->AMBTR-4471
-AGTGTTATTCAAGATGAAGATGTATTGTCGACAGCCAATGTGGATTGGATGCGGAAATAT
-AAGGGCTCGAGTCAGCTTTTACTTAAACCTAGGAACACTAACGAGGTATCCAAGATTCTA
-...
-...
-...
->AMBTR-4527
-GAGGAGCGGGTGATTGCCTTGGTCGTTGGTGGTGGGGGTAGAGAACATGCTCTATGCTAT
-GCTTTGCAGCGTTCACCATCTTGTGATGCTGTCTTTTGTGCTCCGGGAAATGCTGGGATT
-...
->AMBTR-4527
-GAGGAGCGGGTGATTGCCTTGGTCGTTGGTGGTGGGGGTAGAGAACATGCTCTATGCTAT
-GCTTTGCAGCGTTCACCATCTTGTGATGCTGTCTTTTGTGCTCCGGGAAATGCTGGGATT
-...
-etc.
-```
+  ```
+  >AJFN-4471
+  AATGTTATACAGGATGAAGAGAAACTGAATACTGCAAACTCCGATTGGATGCGGAAATAC
+  AAAGGCTCAAGTAAGCTTATGCTCCAACCTAGGAGCACCGAGGAGGTTTCACAGATACTT
+  ...
+  >AMBTR-4471
+  AGTGTTATTCAAGATGAAGATGTATTGTCGACAGCCAATGTGGATTGGATGCGGAAATAT
+  AAGGGCTCGAGTCAGCTTTTACTTAAACCTAGGAACACTAACGAGGTATCCAAGATTCTA
+  ...
+  ...
+  ...
+  >AMBTR-4527
+  GAGGAGCGGGTGATTGCCTTGGTCGTTGGTGGTGGGGGTAGAGAACATGCTCTATGCTAT
+  GCTTTGCAGCGTTCACCATCTTGTGATGCTGTCTTTTGTGCTCCGGGAAATGCTGGGATT
+  ...
+  >AMBTR-4527
+  GAGGAGCGGGTGATTGCCTTGGTCGTTGGTGGTGGGGGTAGAGAACATGCTCTATGCTAT
+  GCTTTGCAGCGTTCACCATCTTGTGATGCTGTCTTTTGTGCTCCGGGAAATGCTGGGATT
+  ...
+  etc.
+  ```
 
