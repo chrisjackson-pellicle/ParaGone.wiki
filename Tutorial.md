@@ -85,7 +85,31 @@ As described [here](link), some of the paralogy resolution algorithms implemente
 
 ### Step 1
 
-In the first step of the pipeline, 
+In the first step of the pipeline the input files are checked, file and sequence names are sanitised, and per-gene outgroup coverage is assessed. Then, the paralog `*.fasta` files are aligned using `MAFFT`, and the terminal ends of each alignment are trimmed using `trimal` to remove poorly aligned regions. Finally, any regions within each sequence that align poorly (due to e.g. assembly errors) are removed using HmmCleaner.pl.
+
+From within the `test_dataset` directory, run the command:
+
+```
+paragone check_and_align paralog_input --external_outgroups_file external_outgroups.fasta --pool 1 --threads 1
+```
+
+The following folders will be produced:
+
+- **`00_logs_and_reports`**
+
+- **`01_input_paralog_fasta_with_sanitised_filenames`**
+
+- **`02_alignments`**
+
+- **`03_alignments_trimmed`**
+
+- **`04_alignments_trimmed_hmmcleaned`**
+
+...along with the file:
+
+- **`external_outgroups_sanitised.fasta`**
+
+
 
 
 
