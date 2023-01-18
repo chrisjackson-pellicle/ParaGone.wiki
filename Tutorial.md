@@ -80,7 +80,7 @@ The full ParaGone pipeline can by run with a single command (see [here](link)). 
 
 ParaGone requires a folder of `*.fasta` files. Each `*.fasta` file should contain paralog sequences for a single gene, for all samples of interest. 
 
-As described [here](link), some of the paralogy resolution algorithms implemented by ParaGone (as originally implemented by Yang and Smith 2014) require designated outgroup sequences, and hence designated outgroups in the phylogenetic trees analysed for paralogs. If your paralog `*.fasta` files already contain your outgroup taxa along with your ingroups, these outgroup sequences (here called 'internal outgroups') can be specified as described [here](link). Alternatively, or additionally, you can supply outgroup sequences for each gene via an additional `*.fasta` file; in this scenario, these outgroups are called 'external outgroups'. This tutorial uses an additional file of 'external outgroups`.
+As described [here](link), some of the paralogy resolution algorithms implemented by ParaGone (as originally implemented by Yang and Smith 2014) require designated outgroups in the phylogenetic trees analysed for paralogs, and hence designated outgroup sequences need to be supplied. If your paralog `*.fasta` files already contain your outgroup taxa along with your ingroups, these outgroup sequences (here called 'internal outgroups') can be specified as described [here](link). Alternatively, or additionally, you can supply outgroup sequences for each gene via an additional `*.fasta` file; in this scenario, these outgroups are called 'external outgroups'. This tutorial uses an additional file of 'external outgroups`.
 
 
 ### Step 1
@@ -118,6 +118,9 @@ The alignments can be checked by opening them in an alignment viewer. Importantl
 | 4527 || AMBTR;BERS;GRFT;HAEU;JEPE;NUZN;RCUX;TIUZ;ZENX |
 | 4471 || AJFN;AMBTR;SESAME2;CCID;EDXZ;IDAU;MRKX;NGRR;NHUA;NNOK;ORYSA;QUTB;TIUZ;TJLC;TVSH;VUSY;XFJG;XXYA |
 | 4691 || AMBTR;SESAME2;BHYC;IDAU;KXSK;ORYSA;QUTB;THHD;TZWR;UMUL;VLNB;VQFW;XRLM;XXYA;SIBR |
+
+
+As expected, no gene has a corresponding internal outgroup (as none were specified), whereas multiple external outgroup sequences were detected in the `external_outgroups.fasta` file provided for four out of five genes. Note that gene `4744` has no associated outgroups. For the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroups will be skipped. In the case of gene `4744`, no taxon contains putative paralogs, and so we won't worry about the lack of outgroups here. 
 
 
 
