@@ -162,15 +162,15 @@ The trees can be viewed in a program such as FigTree. Before they are analysed u
 
 In the third step of the pipeline a number of quality control and cleaning steps are applied to each phylogenetic tree. These are, in the order applied:
 
-### TRIMMING TREE TIPS
+### Trimming tree tips
 
 ToDo
 
-### MASKING TREE TIPS
+### masking tree tips
 
 ToDo
 
-### CUTTING DEEP PARALOGS
+### Cutting deep paralogs
 
 ToDo
 
