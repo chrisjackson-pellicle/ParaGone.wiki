@@ -2,7 +2,18 @@
 
 ---
 
-# Welcome to the ParaGone tutorial!
+- [Welcome to the ParaGone tutorial!](#welcome-to-the-paragone-tutorial!)
+  * [1.0 **`paragone check_and_align`**](#10-paragone-check_and_align)
+  * [2.0 **`paragone alignment_to_tree`**](#20-paragone-alignment_to_tree)
+  * [3.0 **`paragone qc_trees_and_extract_fasta`**](#30-paragone-qc_trees_and_extract_fasta)
+  * [4.0 **`paragone align_selected_and_tree`**](#40-paragone-align_selected_and_tree)
+  * [5.0 **`paragone prune_paralogs`**](#50-paragone-prune_paralogs)
+  * [6.0 **`paragone final_alignments`**](#60-paragone-final_alignments)
+  * [7.0 **`paragone full_pipeline`**](70-paragone-full_pipeline)
+
+
+
+# Welcome to the ParaGone tutorial!!
 
 The purpose of this tutorial is to help familiarize you with the format of the input you need and output you should expect from running ParaGone. The tutorial uses a test dataset of paralog sequences for five genes from eleven taxa, as output by HybPiper, together with a fasta file of outgroup sequences.
 
