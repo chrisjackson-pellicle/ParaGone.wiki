@@ -145,7 +145,7 @@ From within the `test_dataset` directory, run the command:
 paragone alignment_to_tree 04_alignments_trimmed_hmmcleaned --use_fasttree --pool 1 --threads 1
 ```
 
-**Note:** if you had chosen not to trim or clean the alignments in step one (using flags `--no_trimming` and/or `--no_cleaning`), your final alignments file might be called `04_alignments`, `04_alignments_trimmed` or `04_alignments_cleaned. In this case, provide this folder name in place of `04_alignments_trimmed_hmmcleaned` in the command above.
+**Note:** if you had chosen not to trim or clean the alignments in step one (using flags `--no_trimming` and/or `--no_cleaning`), your final alignments file might be called `02_alignments`, `03_alignments_trimmed` or `04_alignments_cleaned`. In this case, provide this folder name in place of `04_alignments_trimmed_hmmcleaned` in the command above.
 
 The following folder will be produced:
 
