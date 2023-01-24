@@ -4,15 +4,13 @@
 
 - [Welcome to the ParaGone tutorial!](#welcome-to-the-paraGone-tutorial)
   * [Test dataset](#test-dataset)
-     * [**Step 1: checking input files and aligning paralogs**](#step-1-checking-input-files-and-aligning-paralogs)
-     * [**Step 2**](#step-2)
-     * [**Step 3**](#step-3)
-     * [**Step 4**](#step-4)
-     * [**Step 5**](#step-5)
-     * [**Step 6**](#step-6)
+     * [**Step 1**: checking input files and aligning paralogs](#step-1-checking-input-files-and-aligning-paralogs)
+     * [**Step 2**: phylogenetic trees from alignments](#step-2-phylogenetic-trees-from-alignments)
+     * [**Step 3**: tree QC and sequence extraction](#step-3-tree-qc-and-sequence-extraction)
+     * [**Step 4**: phylogenetic trees from selected sequences](#step-4-phylogenetic-trees-from-selected-sequences)
+     * [**Step 5**: resolving paralogs](#step-5-resolving-paralogs)
+     * [**Step 6**: final alignments](#step-6-final-alignments)
     
-
-
 
 # Welcome to the ParaGone tutorial!
 
@@ -137,7 +135,7 @@ Importantly, you should check the outgroup coverage report, located at `00_logs_
 As expected, no gene has a corresponding internal outgroup (as none were specified), whereas multiple external outgroup sequences were detected in the `external_outgroups.fasta` file provided for four out of five genes. Note that gene `4744` has no associated outgroups. For the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroups will be skipped. In the case of gene `4744`, no taxon contains putative paralogs, and so we won't worry about the lack of outgroups here. 
 
 
-### Step 2
+### Step 2: phylogenetic trees from alignments
 
 In the second step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
 
@@ -160,7 +158,7 @@ The following folder will be produced:
 The trees can be viewed in a program such as FigTree. Before they are analysed using paralogy-resolution alorithms, we need to aplly some cleaning and quality control.
 
 
-### Step 3
+### Step 3: tree QC and sequence extraction
 
 In the third step of the pipeline a number of quality control and cleaning steps are applied to each phylogenetic tree. These are, in the order applied:
 
@@ -210,7 +208,7 @@ The following folders will be produced:
 - **`trees_trimmed_report.tsv`**
 
 
-### Step 4
+### Step 4: phylogenetic trees from selected sequences
 
 In the fourth step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
 
@@ -231,7 +229,7 @@ The following folders will be produced:
 - **`13_pre_paralog_resolution_trees`**
 
 
-### Step 5
+### Step 5: resolving paralogs
 
 In the fifth step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
 
@@ -259,7 +257,7 @@ The following folders will be produced:
 - **`RT_report.tsv`**
 
 
-### Step 6
+### Step 6: final alignments
 
 In the sixth and final step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
 
