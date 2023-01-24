@@ -166,7 +166,7 @@ In the third step of the pipeline a number of quality control and cleaning steps
 
 ToDo
 
-### masking tree tips
+### Masking tree tips
 
 ToDo
 
