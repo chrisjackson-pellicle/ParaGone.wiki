@@ -109,7 +109,9 @@ The following folders will be produced:
 
 - **`external_outgroups_sanitised.fasta`**
 
-The alignments can be checked by opening them in an alignment viewer. Importantly, you should check the outgroup coverage report, located at `00_logs_and_reports -> reports -> outgroup_coverage_report.tsv`. Open the file in a spreadsheet program (Excel, Numbers, Calc, etc.) and check that your per-gene outgroup coverage is as expected. For this test dataset, the `outgroup_coverage_report.tsv` file contains:
+The alignments can be checked by opening them in an alignment viewer (Geneious, AliView, etc). 
+
+Importantly, you should check the outgroup coverage report, located at `00_logs_and_reports -> reports -> outgroup_coverage_report.tsv`. Open the file in a spreadsheet program (Excel, Numbers, Calc, etc.) and check that your per-gene outgroup coverage is as expected. For this test dataset, the `outgroup_coverage_report.tsv` file contains:
 
 | Gene_name | Internal_outgroup_taxa | External_outgroup_taxa |
 | -------- | -------- |-------- |
@@ -123,10 +125,75 @@ The alignments can be checked by opening them in an alignment viewer. Importantl
 As expected, no gene has a corresponding internal outgroup (as none were specified), whereas multiple external outgroup sequences were detected in the `external_outgroups.fasta` file provided for four out of five genes. Note that gene `4744` has no associated outgroups. For the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroups will be skipped. In the case of gene `4744`, no taxon contains putative paralogs, and so we won't worry about the lack of outgroups here. 
 
 
+### Step 2
+
+In the second step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
+
+From within the `test_dataset` directory, run the command:
+
+```
+paragone alignment_to_tree 04_alignments_trimmed_hmmcleaned --use_fasttree --pool 1 --threads 1
+```
+
+**Note:** if you had chosen not to trim or clean the alignments in step one (using flags `--no_trimming` and/or `--no_cleaning`), your final alignments file might be called `04_alignments`, `04_alignments_trimmed` or `04_alignments_cleaned. In this case, provide this folder name in place of `04_alignments_trimmed_hmmcleaned` in the command above.
+
+The following folder will be produced:
+
+- **`05_trees_pre_quality_control`**
+
+...along with a log file under the existing `00_logs_and_reports/logs` directory:
+
+- **`alignment_to_tree_<date_time>.log`**
+
+The trees can be viewed in a program such as FigTree. Before they are analysed using paralogy-resolution alorithms, we need to aplly some cleaning and quality control.
 
 
+### Step 3
 
+In the third step of the pipeline a number of quality control and cleaning steps are applied to each phylogenetic tree. These are, in the order applied:
 
+### TRIMMING TREE TIPS
 
+ToDo
+
+### MASKING TREE TIPS
+
+ToDo
+
+### CUTTING DEEP PARALOGS
+
+ToDo
+
+After these steps have been applied, the fasta sequences corresponding to the tips in each output tree are recovered from the alignment files from step one.
+
+From within the `test_dataset` directory, run the command:
+
+```
+paragone qc_trees_and_extract_fasta 04_alignments_trimmed_hmmcleaned
+```
+
+The following folder will be produced:
+
+- **`06_trees_trimmed`**
+
+- **`07_trees_trimmed_masked`**
+
+- **`08_trees_trimmed_masked_cut`**
+
+- **`09_alignments_from_qc_trees`**
+
+...along with a log file under the existing `00_logs_and_reports/logs` directory:
+
+- **`qc_trees_and_extract_fasta_<date_time>.log`**
+
+...and several report files under the existing `00_logs_and_reports/reports` directory:
+
+- **`fasta_from_qc_trees_report.tsv`**
+
+- **`trees_trimmed_masked_cut_report.tsv`**
+
+- **`trees_trimmed_masked_report.tsv`**
+
+- **`trees_trimmed_report.tsv`**
 
 
