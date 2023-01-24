@@ -172,7 +172,7 @@ From within the `test_dataset` directory, run the command:
 paragone qc_trees_and_extract_fasta 04_alignments_trimmed_hmmcleaned
 ```
 
-The following folder will be produced:
+The following folders will be produced:
 
 - **`06_trees_trimmed`**
 
@@ -186,6 +186,7 @@ The following folder will be produced:
 
 - **`qc_trees_and_extract_fasta_<date_time>.log`**
 
+
 ...and several report files under the existing `00_logs_and_reports/reports` directory:
 
 - **`fasta_from_qc_trees_report.tsv`**
@@ -196,4 +197,87 @@ The following folder will be produced:
 
 - **`trees_trimmed_report.tsv`**
 
+
+### Step 4
+
+In the fourth step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
+
+From within the `test_dataset` directory, run the command:
+
+```
+paragone align_selected_and_tree 09_alignments_from_qc_trees 04_alignments_trimmed_hmmcleaned --external_outgroups_file external_outgroups_sanitised.fasta --use_fasttree --pool 1 --threads 1
+```
+
+The following folders will be produced:
+
+- **`10_alignments_from_qc_outgroups_added`**
+
+- **`11_alignments_from_qc_outgroups_added_trimmed`**
+
+- **`12_pre_paralog_resolution_alignments`**
+
+- **`13_pre_paralog_resolution_trees`**
+
+
+### Step 5
+
+In the fifth step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
+
+From within the `test_dataset` directory, run the command:
+
+```
+paragone prune_paralogs --mo --rt --mi
+```
+
+The following folders will be produced:
+
+- **`14_pruned_MO`**
+
+- **`15_pruned_MI`**
+
+- **`16_pruned_RT`**
+
+
+...along with several report files under the existing `00_logs_and_reports/reports` directory:
+
+- **`MO_report.tsv`**
+
+- **`MI_report.tsv`**
+
+- **`RT_report.tsv`**
+
+
+### Step 6
+
+In the sixth and final step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
+
+From within the `test_dataset` directory, run the command:
+
+```
+paragone final_alignments --mo --rt --mi --pool 1 --threads 1
+```
+
+
+The following folders will be produced:
+
+- **`23_MO_final_alignments`**
+
+- **`24_MI_final_alignments`**
+
+- **`25_RT_final_alignments`**
+
+- **`26_MO_final_alignments_trimmed`**
+
+- **`27_MI_final_alignments_trimmed`**
+
+- **`28_RT_final_alignments_trimmed`**
+
+
+...along with several report files under the existing `00_logs_and_reports/reports` directory:
+
+- **`fasta_from_tree_mo_report.tsv`**
+
+- **`fasta_from_tree_mi_report.tsv`**
+
+- **`fasta_from_tree_rt_report.tsv`**
 
