@@ -2,18 +2,19 @@
 
 ---
 
-- [Welcome to the ParaGone tutorial!](#welcome-to-the-paragone-tutorial!)
-  * [1.0 **`paragone check_and_align`**](#10-paragone-check_and_align)
-  * [2.0 **`paragone alignment_to_tree`**](#20-paragone-alignment_to_tree)
-  * [3.0 **`paragone qc_trees_and_extract_fasta`**](#30-paragone-qc_trees_and_extract_fasta)
-  * [4.0 **`paragone align_selected_and_tree`**](#40-paragone-align_selected_and_tree)
-  * [5.0 **`paragone prune_paralogs`**](#50-paragone-prune_paralogs)
-  * [6.0 **`paragone final_alignments`**](#60-paragone-final_alignments)
-  * [7.0 **`paragone full_pipeline`**](70-paragone-full_pipeline)
+- [Welcome to the ParaGone tutorial!](#welcome-to-the-paraGone-tutorial)
+  * [Test dataset](#test-dataset)
+     * [**Step 1: checking input files and aligning paralogs**](#step-1-checking-input-files-and-aligning-paralogs)
+     * [**Step 2**](#step-2)
+     * [**Step 3**](#step-3)
+     * [**Step 4**](#step-4)
+     * [**Step 5**](#step-5)
+     * [**Step 6**](#step-6)
+    
 
 
 
-# Welcome to the ParaGone tutorial!!
+# Welcome to the ParaGone tutorial!
 
 The purpose of this tutorial is to help familiarize you with the format of the input you need and output you should expect from running ParaGone. The tutorial uses a test dataset of paralog sequences for five genes from eleven taxa, as output by HybPiper, together with a fasta file of outgroup sequences.
 
@@ -94,7 +95,7 @@ ParaGone requires a folder of `*.fasta` files. Each `*.fasta` file should contai
 As described [here](link), some of the paralogy resolution algorithms implemented by ParaGone (as originally implemented by Yang and Smith 2014) require designated outgroups in the phylogenetic trees analysed for paralogs, and hence designated outgroup sequences need to be supplied. If your paralog `*.fasta` files already contain your outgroup taxa along with your ingroups, these outgroup sequences (here called 'internal outgroups') can be specified as described [here](link). Alternatively, or additionally, you can supply outgroup sequences for each gene via an additional `*.fasta` file; here, these outgroups are called 'external outgroups'. This tutorial uses an additional file of 'external outgroups`.
 
 
-### Step 1
+### Step 1: checking input files and aligning paralogs
 
 In the first step of the pipeline the input files are checked, file and sequence names are sanitised, and per-gene outgroup coverage is assessed. Then, the paralog `*.fasta` files are aligned using `MAFFT`, and the terminal ends of each alignment are trimmed using `trimal` to remove poorly aligned regions. Finally, any regions within each sequence that align poorly (due to e.g. assembly errors) are removed using HmmCleaner.pl.
 
