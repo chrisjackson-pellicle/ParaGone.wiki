@@ -98,7 +98,7 @@ As described [here](link), some of the paralogy resolution algorithms implemente
 
 ### Step 1: checking input files and aligning paralogs
 
-In the first step of the pipeline the input files are checked, file and sequence names are sanitised, and per-gene outgroup coverage is assessed. Then, the paralog `*.fasta` files are aligned using `MAFFT`, and the terminal ends of each alignment are trimmed using `trimal` to remove poorly aligned regions. Finally, any regions within each sequence that align poorly (due to e.g. assembly errors) are removed using HmmCleaner.pl.
+In the first step of the pipeline the input files are checked, file and sequence names are sanitised, and the per-gene outgroup coverage is assessed. Then, the paralog `*.fasta` files are aligned using `MAFFT`, and the terminal ends of each alignment are trimmed using `trimal` to remove poorly aligned regions. Finally, any poorly aligned regions within each sequence (due to e.g. assembly errors) are removed using HmmCleaner.pl.
 
 From within the `test_dataset` directory, run the command:
 
@@ -118,7 +118,13 @@ The following folders will be produced:
 
 - **`04_alignments_trimmed_hmmcleaned`**
 
-...along with the file:
+
+...along with a log file under the `00_logs_and_reports/logs` directory:
+
+- **`check_and_align_<date_time>.log`**
+
+
+...and the file:
 
 - **`external_outgroups_sanitised.fasta`**
 
@@ -135,12 +141,12 @@ Importantly, you should check the outgroup coverage report, located at `00_logs_
 | 4691 || AMBTR;SESAME2;BHYC;IDAU;KXSK;ORYSA;QUTB;THHD;TZWR;UMUL;VLNB;VQFW;XRLM;XXYA;SIBR |
 
 
-As expected, no gene has a corresponding internal outgroup (as none were specified), whereas multiple external outgroup sequences were detected in the `external_outgroups.fasta` file provided for four out of five genes. Note that gene `4744` has no associated outgroups. For the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroups will be skipped. In the case of gene `4744`, no taxon contains putative paralogs, and so we won't worry about the lack of outgroups here. 
+As expected, no gene has a corresponding internal outgroup (as none were specified), whereas multiple external outgroup sequences were detected for four out of five genes in the `external_outgroups.fasta` file provided. Note that gene `4744` has no associated outgroups. For the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroup(s) will be skipped. In the case of gene `4744`, no taxon contains putative paralogs, and so we won't worry about the lack of outgroups here. 
 
 
 ### Step 2: phylogenetic trees from alignments
 
-In the second step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
+In the second step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, trees are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
 
 From within the `test_dataset` directory, run the command:
 
@@ -148,17 +154,19 @@ From within the `test_dataset` directory, run the command:
 paragone alignment_to_tree 04_alignments_trimmed_hmmcleaned --use_fasttree --pool 1 --threads 1
 ```
 
-**Note:** if you had chosen not to trim or clean the alignments in step one (using flags `--no_trimming` and/or `--no_cleaning`), your final alignments file might be called `02_alignments`, `03_alignments_trimmed` or `04_alignments_cleaned`. In this case, provide this folder name in place of `04_alignments_trimmed_hmmcleaned` in the command above.
+**Note:** if you had chosen not to trim or clean the alignments in step one (using optional flags `--no_trimming` and/or `--no_cleaning`), your final alignments file might be called `02_alignments`, `03_alignments_trimmed` or `04_alignments_cleaned`. In these cases, provide this folder name in place of `04_alignments_trimmed_hmmcleaned` in the command above.
+
 
 The following folder will be produced:
 
 - **`05_trees_pre_quality_control`**
 
+
 ...along with a log file under the existing `00_logs_and_reports/logs` directory:
 
 - **`alignment_to_tree_<date_time>.log`**
 
-The trees can be viewed in a program such as FigTree. Before they are analysed using paralogy-resolution alorithms, we need to aplly some cleaning and quality control.
+The trees can be viewed in a viewing program such as FigTree. Hoever, before they are analysed using paralogy-resolution alorgithms, we need to apply some cleaning and quality control steps.
 
 
 ### Step 3: tree QC and sequence extraction
@@ -167,15 +175,18 @@ In the third step of the pipeline a number of quality control and cleaning steps
 
 #### Trimming tree tips
 
-ToDo
+First, the longer branch in very unbalanced sister terminals is removed, under the assumption that it reveals an assembly or alignment error in the corresponding sequence
 
 #### Masking tree tips
 
-ToDo
+very closely related terminals (presumptive alleles) from the same sample are reduced to one, as multiple closely related tips would interfere with the identification of paralogs
 
 #### Cutting deep paralogs
 
-ToDo
+very long deep branches are pruned. 
+
+
+
 
 After these steps have been applied, the fasta sequences corresponding to the tips in each output tree are recovered from the alignment files from step one.
 
