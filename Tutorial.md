@@ -227,8 +227,8 @@ The following folders will be produced:
 
 
 
-If you open the `trees_trimmed_report.tsv` in a spreadsheet program, you'll see the following:
 
+If you open the `trees_trimmed_report.tsv` in a spreadsheet program, you'll see the following:
 
 
 Tree name | Tips removed > absolute cutoff | Tip names | Tips removed > relative cutoff | Tip names | Trimmed trees > four taxa | Trimmed trees < four taxa
@@ -242,6 +242,38 @@ Tree name | Tips removed > absolute cutoff | Tip names | Tips removed > relative
 
 Here, you can see that a single tip (`79682_both_libraries_L001`) was removed from the tree for gene `4691`, as it was above the specified absolute cutoff value of `0.05`.
 
+The `trees_trimmed_masked_report.tsv` file contains:
+
+
+
+Tree name | Monophyletic tips removed ("masked") | Retained tip names | Paraphyletic tips removed ("masked") | Retained tip names | Masked trees < four taxa after masking mono | Masked trees < four taxa after masking para
+-- | -- | -- | -- | -- | -- | --
+4724.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
+4691.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
+4744.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
+4471.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
+4527.aln.trimmed.hmm.fasta.treefile.tt | 1 | 79689_both_libraries_L001-4.1 | 0 | N/A | N | N
+
+You can see that the tree for gene `4527` contained a monophyletic clade with multiple tips for taxon `79689`, and that tip `79689_both_libraries_L001-4.1` was retained as as the corresponding sequence contains the greatest number of non-ambiguous characters.
+
+Finally, the `trees_trimmed_masked_cut_report.tsv` file contains:
+
+
+Tree_name | Num subtrees retained after cutting | Num subtrees discarded after cutting | Number of subtrees discarded after cutting as < 4 taxa
+-- | -- | -- | --
+4471.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+4691.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+4744.aln.trimmed.hmm.fasta.treefile.tt.mm | 2 | 0 | 1
+4724.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+4527.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+  |   |   |  
+Tree_name | Subtree discarded after cutting | Reason |  
+4744.aln.trimmed.hmm.fasta.treefile.tt.mm | (79683_both_libraries_L001-4:0.04792,79685_both_libraries_L001-4:0.00055)1:0.41435 | Post cut filtering: subtree discarded as fewer than --min_tips value of 4 |  
+
+
+ 
+
+As can be seen, the tree for gene `4744` was cut at a putative deep paralog, producing two subtrees, but one of the subtrees was discarded as it had fewer than the minimum number of taxa. The minimum number of taxa can be specified using the parameter `--min_tips`; the default value is 4.
 
 
 
