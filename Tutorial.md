@@ -284,7 +284,11 @@ As can be seen, the tree for gene `4744` was cut at a putative deep paralog, pro
 
 ### Step 4: phylogenetic trees from selected sequences
 
-In the fourth step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
+In the fourth step of the pipeline,  outgroup fasta sequences are added to each of the fasta files generated at the end of step three (i.e., sequences corresponding to tips in the final subtrees produced). 'External' outgroup sequences will be obtained from the file `external_outgroups_sanitised.fasta` as specified by the parameter `--external_outgroups_file` (and as used in step one). If multiple fasta files for a given gene have been produced by the tree QC steps above, the outgroup sequences will be added to each file. 
+
+**Note:** if your original paralog fasta files had contained 'internal' outgroups, and you had specified these taxon names using the `--internal_outgroup` flag when running `paragone  check_and_align` in step one, you should specify them in this step again, also using the parameter `--internal_outgroup`. It is possible that some 'internal' outgroups could have been removed during the tree QC steps above; if so, they will be added back to each fasta file for a corresponding gene. 
+
+Next, fasta files containing outgroup sequences are aligned, and a phylogenetic tree is produced for each alignment. By default, trees are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
 
 From within the `test_dataset` directory, run the command:
 
