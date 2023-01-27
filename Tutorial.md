@@ -175,11 +175,17 @@ In the third step of the pipeline a number of quality control and cleaning steps
 
 #### Trimming tree tips
 
-First, the longer branch in very unbalanced sister terminals is removed, under the assumption that it reveals an assembly or alignment error in the corresponding sequence
+This step removes long branches in trees, under the assumption that such branches indicate sequence assembly or aligment errors. Two thresholds are used to identify long branches for removal: 
+
+1) A 'global' threshold. Any branch that is a tip and is longer than this threshold will be removed. This value can be changed using the parameter `--trim_tips_absolute_cutoff <float>`. The default value is 0.4.
+
+2) A 'relative' threshold. A tip is removed if it is more than 10 times longer than the average distance to tips seen in its sister clade, AND this distance is greater than the relative threshold. This relative threshold value can be changed using the parameter `--trim_tips_relative_cutoff <float>`. The default value is 0.2.
 
 #### Masking tree tips
 
-very closely related terminals (presumptive alleles) from the same sample are reduced to one, as multiple closely related tips would interfere with the identification of paralogs
+This step removes ('masks' using Yang and Smith terminology) all but one tip from monophyletic clades that contain mutiple tips with the same taxon name. This is designed to retain only a single representative tip in cases where a tree contains alleles or close paralogs, as these would interfere with identification of paralogs later in the pipeline. The tip corresponding to the sequence with the greatest number of unamibuous characters us kept.
+
+Optionally, you can also remove ('mask') all but one representive tip in cases where indentical tip names occur but are paraphyletic. Use the paramater `--mask_tips_remove_paraphyletic_tips` if you would like to do this.
 
 #### Cutting deep paralogs
 
