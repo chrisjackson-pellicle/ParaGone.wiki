@@ -309,7 +309,7 @@ The following folders will be produced:
 
 ### Step 5: resolving paralogs
 
-In the fifth step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
+In the fifth step of the pipeline, each of the trees produced in step four are processed using the paralogy resolution algorithms described on Yang and Smith 2014. ParaGone uses modified versions of the original Yang and Smith scripts for this step. The three algorithms implemented are MonoPhyletic Outgroups (MO), Maximum Inclusion (MI), and Rooted subTrees (RT); please see the 2014 manuscript for a more detailed description. Note that you can select which of the algorithms to apply - in the command below, we are using all three.
 
 From within the `test_dataset` directory, run the command:
 
@@ -337,7 +337,8 @@ The following folders will be produced:
 
 ### Step 6: final alignments
 
-In the sixth and final step of the pipeline a phylogenetic tree is produced from the alignments generated in step one. By default, tree are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
+In the sixth and final step of the pipeline, fasta sequences corresponding to tips in the 'resolved' paralog tree (step five) are recovered from the fasta files (with outgroup sequences added) produced in step four. For each sequence file produced, the fasta headers (i.e., sequence names) are stripped to remove paralog IDs (for HybPiper, the ID is a suffix such as `.main`, `.1` etc), and the sequences are aligned. Note that removal of the paralog IDs from sequence names allows concatenation of the individual paralog alignments, if desired for analyses with a supermatrix..
+
 
 From within the `test_dataset` directory, run the command:
 
