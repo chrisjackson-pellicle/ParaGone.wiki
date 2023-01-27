@@ -166,7 +166,7 @@ The following folder will be produced:
 
 - **`alignment_to_tree_<date_time>.log`**
 
-The trees can be viewed in a viewing program such as FigTree. Hoever, before they are analysed using paralogy-resolution alorgithms, we need to apply some cleaning and quality control steps.
+The trees can be viewed in a viewing program such as FigTree. However, before they are analysed using paralogy-resolution algorgithms, we need to apply some cleaning and quality control steps.
 
 
 ### Step 3: tree QC and sequence extraction
@@ -175,7 +175,7 @@ In the third step of the pipeline a number of quality control and cleaning steps
 
 #### Trimming tree tips
 
-This step removes long branches in trees, under the assumption that such branches indicate sequence assembly or aligment errors. Two thresholds are used to identify long branches for removal: 
+This step removes long branches in trees, under the assumption that such branches indicate sequence assembly or alignment errors. Two thresholds are used to identify long branches for removal: 
 
 1) A 'global' threshold. Any branch that is a tip and is longer than this threshold will be removed. This value can be changed using the parameter `--trim_tips_absolute_cutoff <float>`. The default value is 0.4.
 
@@ -185,21 +185,18 @@ This step removes long branches in trees, under the assumption that such branche
 
 This step removes ('masks' using Yang and Smith terminology) all but one tip from monophyletic clades that contain mutiple tips with the same taxon name. This is designed to retain only a single representative tip in cases where a tree contains alleles or close paralogs, as these would interfere with identification of paralogs later in the pipeline. The tip corresponding to the sequence with the greatest number of unamibuous characters us kept.
 
-Optionally, you can also remove ('mask') all but one representive tip in cases where indentical tip names occur but are paraphyletic. Use the paramater `--mask_tips_remove_paraphyletic_tips` if you would like to do this.
+Optionally, you can also remove ('mask') all but one representative tip in cases where identical tip names occur but are paraphyletic. Use the parameter `--mask_tips_remove_paraphyletic_tips` if you would like to do this. 
 
 #### Cutting deep paralogs
 
-very long deep branches are pruned. 
+This step involves identifying any putative deep paralogs in each tree, and cutting/splitting the tree at these nodes to generate two or more subtrees. Internal branches above a given threshold length are cut. This threshold value can be changed using the parameter `--cut_deep_paralogs_internal_branch_length_cutoff <float>`. The default value is 0.3.
 
-
-
-
-After these steps have been applied, the fasta sequences corresponding to the tips in each output tree are recovered from the alignment files from step one.
+After these three steps have been applied, the fasta sequences corresponding to the tips in each output tree are recovered from the alignment files from step one.
 
 From within the `test_dataset` directory, run the command:
 
 ```
-paragone qc_trees_and_extract_fasta 04_alignments_trimmed_hmmcleaned
+paragone qc_trees_and_extract_fasta 04_alignments_trimmed_hmmcleaned --trim_tips_absolute_cutoff 0.05
 ```
 
 The following folders will be produced:
@@ -212,6 +209,7 @@ The following folders will be produced:
 
 - **`09_alignments_from_qc_trees`**
 
+
 ...along with a log file under the existing `00_logs_and_reports/logs` directory:
 
 - **`qc_trees_and_extract_fasta_<date_time>.log`**
@@ -221,11 +219,35 @@ The following folders will be produced:
 
 - **`fasta_from_qc_trees_report.tsv`**
 
-- **`trees_trimmed_masked_cut_report.tsv`**
+- **`trees_trimmed_report.tsv`**
 
 - **`trees_trimmed_masked_report.tsv`**
 
-- **`trees_trimmed_report.tsv`**
+- **`trees_trimmed_masked_cut_report.tsv`**
+
+
+
+If you open the `trees_trimmed_report.tsv` in a spreadsheet program, you'll see the following:
+
+
+
+Tree name | Tips removed > absolute cutoff | Tip names | Tips removed > relative cutoff | Tip names | Trimmed trees > four taxa | Trimmed trees < four taxa
+-- | -- | -- | -- | -- | -- | --
+4471.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
+4744.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
+4527.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
+4724.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
+4691.aln.trimmed.hmm.fasta.treefile | 1 | 79682_both_libraries_L001-4 | 0 | N/A | Y | N
+
+
+Here, you can see that a single tip (`79682_both_libraries_L001`) was removed from the tree for gene `4691`, as it was above the specified absolute cutoff value of `0.05`.
+
+
+
+
+
+
+
 
 
 ### Step 4: phylogenetic trees from selected sequences
