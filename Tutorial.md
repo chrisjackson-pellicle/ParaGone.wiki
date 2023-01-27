@@ -307,6 +307,11 @@ The following folders will be produced:
 - **`13_pre_paralog_resolution_trees`**
 
 
+...along withthe file:
+
+- **`in_and_outgroups_list.txt`**
+
+
 ### Step 5: resolving paralogs
 
 In the fifth step of the pipeline, each of the trees produced in step four are processed using the paralogy resolution algorithms described on Yang and Smith 2014. ParaGone uses modified versions of the original Yang and Smith scripts for this step. The three algorithms implemented are MonoPhyletic Outgroups (MO), Maximum Inclusion (MI), and Rooted subTrees (RT); please see the 2014 manuscript for a more detailed description. Note that you can select which of the algorithms to apply - in the command below, we are using all three.
