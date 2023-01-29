@@ -1,1 +1,74 @@
-ToDo
+*Documentation current for ParaGone version 0.0.1rc*
+
+---
+
+ParaGone can be installed a number of different ways:
+
+#### 1)    Installation using conda (strongly recommended)
+
+If you don't already have conda installed, see [here](https://docs.conda.io/en/latest/miniconda.html) for instructions on downloading and installing miniconda.
+
+To avoid issues with incompatible conda package versions, we strongly recommend creating a new conda environment for ParaGone, e.g.:
+
+```
+conda create --name paragone
+```
+
+Before installing ParaGone, make sure you have the conda channels `bioconda` and `conda-forge` added by following the instructions [here](https://bioconda.github.io/user/install.html#set-up-channels). The commands required are:
+
+```
+conda config --add channels defaults
+conda config --add channels bioconda
+conda config --add channels conda-forge
+```
+
+
+Then, activate the environment and install ParaGone:
+
+```
+conda activate paragone
+conda install -c chrisjackson-pellicle paragone
+```
+
+Alternatively, you can create the environment and install HybPiper with a single command, then activate the environment:
+
+```
+conda create -n paragone -c chrisjackson-pellicle paragone
+conda activate paragone
+```
+
+You should then be able to run the command `paragone` or `paragone --help`.
+
+
+#### 2)    Manual installation of pipeline and dependencies
+
+If you prefer, you can manually install the ParaGone [dependencies](#Dependencies), and then manually install ParaGone. Once the dependencies are installed and in your `$PATH`, clone the ParaGone repository from GitHub:
+
+```
+git clone https://github.com/chrisjackson-pellicle/ParaGone.git
+```
+
+Move in to the repo directory and install ParaGone using `pip`:
+
+```
+cd ParaGone
+pip install .
+```
+
+You should then be able to run the command `paragone` or `paragone --help`.
+
+
+# Dependencies
+* [Python](https://www.python.org/downloads/) 3.6 or later, along with the Python libraries:
+    * [progressbar2](https://github.com/WoLpH/python-progressbar). The conda install can be found [here](https://anaconda.org/conda-forge/progressbar2).
+    * [ete3](http://etetoolkit.org/)
+    * [biopython](http://biopython.org/wiki/Main_Page) 1.79 or later
+    
+* [MAFFT](link)
+* [ClustalOmega](link) 
+* [HmmCleaner.pl](https://metacpan.org/dist/Bio-MUST-Apps-HmmCleaner/view/bin/HmmCleaner.pl)
+* [Trimal](link)
+* [IQTREE](link)  
+* [FastTree](link). The conda install can be found [here](link).
+
+
