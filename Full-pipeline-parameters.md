@@ -9,7 +9,7 @@
   * [4.0 **`paragone align_selected_and_tree`**](#40-paragone-align_selected_and_tree)
   * [5.0 **`paragone prune_paralogs`**](#50-paragone-prune_paralogs)
   * [6.0 **`paragone final_alignments`**](#60-paragone-final_alignments)
-  * [7.0 **`paragone full_pipeline`**](70-paragone-full_pipeline)
+  * [7.0 **`paragone full_pipeline`**](#70-paragone-full_pipeline)
 
 
 This page provides the full options and parameters for each subcommand, along with additional explanations and links where necessary. The available subcommands can be viewed using the command `paragone --help` :
