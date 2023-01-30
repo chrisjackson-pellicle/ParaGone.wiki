@@ -20,7 +20,7 @@ This tutorial assumes that you have some experience executing programs from the 
 
 ## Test dataset
 
-**[Click this link](https://github.com/chrisjackson-pellicle/ParaGone/raw/master/test_dataset.tar.gz) to download the files for the test dataset.** If you installed ParaGone by cloning the repository, the file `test_dataset.tar.gz` will already be in the repository directory. Extract the file by either double-clicking on it, or via a terminal using the command:
+**[Click this link](https://github.com/chrisjackson-pellicle/ParaGone/raw/main/test_dataset.tar.gz) to download the files for the test dataset.** If you installed ParaGone by cloning the repository, the file `test_dataset.tar.gz` will already be in the repository directory. Extract the file by either double-clicking on it, or via a terminal using the command:
 
 ```
 tar -zxvf test_dataset.tar.gz
