@@ -328,7 +328,6 @@ OUT	XXYA
 
 (...data skipped...)
 
-
 IN	79681_both_libraries_L001-4
 IN	79682_both_libraries_L001-4
 IN	79689_both_libraries_L001-4
