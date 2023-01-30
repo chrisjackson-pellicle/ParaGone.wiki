@@ -376,7 +376,7 @@ In the sixth and final step of the pipeline, fasta sequences corresponding to ti
 From within the `test_dataset` directory, run the command:
 
 ```
-paragone final_alignments --mo --rt --mi --pool 1 --threads 1
+paragone final_alignments --mo --rt --mi --pool 1 --threads 1 --keep_intermediate_files
 ```
 
 
@@ -402,4 +402,21 @@ The following folders will be produced:
 - **`fasta_from_tree_mi_report.tsv`**
 
 - **`fasta_from_tree_rt_report.tsv`**
+
+
+Note the flag `--keep_intermediate_files` in the command above. Without this flag, the default behaviour of the `paragone final_alignments` command is to delete all intermediate folders and files from the pipeline run except the following:
+
+
+- `00_logs_and_reports`
+- `23_MO_final_alignments`
+- `24_MI_final_alignments`
+- `25_RT_final_alignments`
+- `26_MO_final_alignments_trimmed`
+- `27_MI_final_alignments_trimmed`
+- `28_RT_final_alignments_trimmed`
+
+This can be useful when you're running the pipeline on a HPC with file number limits.
+
+The pipeline run is now complete! The final per-paralog alignments can be used in single-gene coalescent phylogenetic analyses (e.g. using Astral), or concatenated in to a supermatrix for analyses with e.g. IQ-TREE, BEAST etc.
+
 
