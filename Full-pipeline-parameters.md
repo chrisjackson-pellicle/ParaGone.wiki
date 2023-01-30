@@ -15,32 +15,32 @@
 This page provides the full options and parameters for each subcommand, along with additional explanations and links where necessary. The available subcommands can be viewed using the command `paragone --help` :
 
 ```
-usage: paragone [-h] [--version]
-                {check_and_align,alignment_to_tree,qc_trees_and_extract_fasta,align_selected_and_tree,prune_paralogs,final_alignments,full_pipeline}
-                ...
+usage: paragone [-h] [--version]  ...
 
 optional arguments:
   -h, --help            show this help message and exit
   --version, -v         Print the ParaGone version number.
 
 Subcommands for paragone:
-  Valid subcommands:
-
-  {check_and_align,alignment_to_tree,qc_trees_and_extract_fasta,align_selected_and_tree,prune_paralogs,final_alignments,full_pipeline}
-    check_and_align     Check input files and outgroup coverage; generate per-gene paralog alignments; optionally trim and/or clean alignments
+  
+    check_and_align     Check input files and outgroup coverage;
+                        generate per-gene paralog alignments;
+                        trim and/or clean alignments (optional)
     alignment_to_tree   Generate phylogenetic trees from alignments
     qc_trees_and_extract_fasta
-                        Quality control trees; for remaining tips, extract corresponding fasta sequences
+                        Quality control trees;
+                        extract fasta sequences corresponding to remaining tips
     align_selected_and_tree
                         Align selected fasta seqs for each subtree, and generate a new tree
-    prune_paralogs      Prune paralogs from tree using one or more of the algorithms: Monophyletic Outgroups (MO), RooTed ingroups (RT), Maximum Inclusion (MI)
-    final_alignments    Recover fasta sequences for pruned trees. Strip names of paralog designations (e.g. .main, .0, .1 etc), and perform a final alignment
+    prune_paralogs      Prune paralogs from tree using one or more of the algorithms: 
+                        Monophyletic Outgroups (MO), RooTed ingroups (RT), Maximum Inclusion (MI)
+    final_alignments    Recover fasta sequences for pruned trees;
+                        strip names of paralog designations (e.g. .main, .0, .1 etc);
+                        perform final alignments
     full_pipeline       Run all steps of the ParaGone pipeline.
 
 To view parameters and help for a subcommand, use e.g. "check_and_align --help"
 ```
-
-To view the full parameters for a particular subcommand, use `hybpiper <subcommand> --help`.
 
 
 ## 1.0 **`paragone check_and_align`**
@@ -53,7 +53,7 @@ usage: paragone check_and_align [-h]
                                 [--external_outgroup EXTERNAL_OUTGROUPS]
                                 [--internal_outgroup INTERNAL_OUTGROUPS]
                                 [--pool POOL] [--threads THREADS]
-                                [--no_stitched_contigs] [--use_muscle]
+                                [--no_stitched_contigs]
                                 [--mafft_algorithm MAFFT_ALGORITHM]
                                 [--no_trimming] [--no_cleaning]
                                 [--run_profiler]
@@ -89,8 +89,6 @@ optional arguments:
   --no_stitched_contigs
                         If specified, realign mafft alignments with clustal
                         omega. Default is: False
-  --use_muscle          If specified, use muscle rather than mafft for initial
-                        alignments. Default is: False
   --mafft_algorithm MAFFT_ALGORITHM
                         Algorithm to use for mafft alignments. Default is:
                         auto
@@ -140,13 +138,12 @@ optional arguments:
 ## 3.0 **`paragone qc_trees_and_extract_fasta`**
 
 ```
-usage: paragone qc_trees_and_extract_fasta [-h]
+usage: paragone qc_trees_and_extract_fasta [-h] [--min_tips MIN_TIPS]
                                            [--trim_tips_relative_cutoff TRIM_TIPS_RELATIVE_CUTOFF]
                                            [--trim_tips_absolute_cutoff TRIM_TIPS_ABSOLUTE_CUTOFF]
                                            [--mask_tips_alignment_file_suffix MASK_TIPS_ALIGNMENT_FILE_SUFFIX]
                                            [--mask_tips_remove_paraphyletic_tips]
                                            [--cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF]
-                                           [--cut_deep_paralogs_minimum_number_taxa CUT_DEEP_PARALOGS_MINIMUM_NUMBER_TAXA]
                                            [--run_profiler]
                                            mask_tips_alignment_directory
 
@@ -156,6 +153,10 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
+  --min_tips MIN_TIPS   The minimum number of tips in a tree after
+                        trimming/masking tips or pruning deep paralogs; if
+                        below this value, no output tree is written. Default
+                        is: 4
   --trim_tips_relative_cutoff TRIM_TIPS_RELATIVE_CUTOFF
                         Relative cutoff for removing tree tips. Default is:
                         0.2
@@ -169,9 +170,6 @@ optional arguments:
   --cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF
                         Internal branch length cutoff cutting tree. Default
                         is: 0.3
-  --cut_deep_paralogs_minimum_number_taxa CUT_DEEP_PARALOGS_MINIMUM_NUMBER_TAXA
-                        Minimum number of taxa in tree for tree to be
-                        retained. Default is: 4
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
 ```
@@ -180,7 +178,7 @@ optional arguments:
 
 ```
 usage: paragone align_selected_and_tree [-h] [--pool POOL] [--threads THREADS]
-                                        [--no_stitched_contigs] [--use_muscle]
+                                        [--no_stitched_contigs]
                                         [--mafft_algorithm MAFFT_ALGORITHM]
                                         [--no_trimming]
                                         [--external_outgroups_file EXTERNAL_OUTGROUPS_FILE]
@@ -208,8 +206,6 @@ optional arguments:
   --no_stitched_contigs
                         If specified, realign mafft alignments with clustal
                         omega. Default is: False
-  --use_muscle          If specified, use muscle rather than mafft for initial
-                        alignments. Default is: False
   --mafft_algorithm MAFFT_ALGORITHM
                         Algorithm to use for mafft alignments. Default is:
                         auto
@@ -249,7 +245,7 @@ optional arguments:
   --mi                  Run the Maximum Inclusion (MI) algorithm
   --rt                  Run the RooTed ingroups (RT) algorithm
   --minimum_taxa MINIMUM_TAXA
-                        Minimum number of taxa required. Default is: 2
+                        Minimum number of taxa required. Default is: 4
   --ignore_1to1_orthologs
                         Output 1to1 orthologs, i.e. trees with no paralogs.
                         Default is: False
@@ -267,9 +263,9 @@ optional arguments:
 ```
 usage: paragone final_alignments [-h] [--mo] [--mi] [--rt] [--pool POOL]
                                  [--threads THREADS] [--no_stitched_contigs]
-                                 [--use_muscle]
                                  [--mafft_algorithm MAFFT_ALGORITHM]
                                  [--no_trimming] [--run_profiler]
+                                 [--keep_intermediate_files]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -283,8 +279,6 @@ optional arguments:
   --no_stitched_contigs
                         If specified, realign mafft alignments with clustal
                         omega. Default is: False
-  --use_muscle          If specified, use muscle rather than mafft for initial
-                        alignments. Default is: False
   --mafft_algorithm MAFFT_ALGORITHM
                         Algorithm to use for mafft alignments. Default is:
                         auto
