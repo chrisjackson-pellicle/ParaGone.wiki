@@ -300,11 +300,11 @@ usage: paragone full_pipeline [-h] [--gene_name_delimiter GENE_NAME_DELIMITER]
                               [--external_outgroup EXTERNAL_OUTGROUPS]
                               [--internal_outgroup INTERNAL_OUTGROUPS]
                               [--pool POOL] [--threads THREADS]
-                              [--no_stitched_contigs] [--use_muscle]
+                              [--no_stitched_contigs]
                               [--mafft_algorithm MAFFT_ALGORITHM]
                               [--no_trimming] [--no_cleaning]
                               [--generate_bootstraps] [--use_fasttree]
-                              [--run_profiler]
+                              [--run_profiler] [--min_tips MIN_TIPS]
                               [--trim_tips_relative_cutoff TRIM_TIPS_RELATIVE_CUTOFF]
                               [--trim_tips_absolute_cutoff TRIM_TIPS_ABSOLUTE_CUTOFF]
                               [--mask_tips_remove_paraphyletic_tips]
@@ -313,6 +313,7 @@ usage: paragone full_pipeline [-h] [--gene_name_delimiter GENE_NAME_DELIMITER]
                               [--mo] [--mi] [--rt]
                               [--minimum_taxa MINIMUM_TAXA]
                               [--ignore_1to1_orthologs]
+                              [--keep_intermediate_files]
                               gene_fasta_directory
 
 positional arguments:
@@ -345,8 +346,6 @@ optional arguments:
   --no_stitched_contigs
                         If specified, realign mafft alignments with clustal
                         omega. Default is: False
-  --use_muscle          If specified, use muscle rather than mafft for initial
-                        alignments. Default is: False
   --mafft_algorithm MAFFT_ALGORITHM
                         Algorithm to use for mafft alignments. Default is:
                         auto
@@ -359,6 +358,10 @@ optional arguments:
   --use_fasttree        Use FastTree instead of IQTREE. Default is: False
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
+  --min_tips MIN_TIPS   The minimum number of tips in a tree after
+                        trimming/masking tips or pruning deep paralogs; if
+                        below this value, no output tree is written. Default
+                        is: 4
   --trim_tips_relative_cutoff TRIM_TIPS_RELATIVE_CUTOFF
                         Relative cutoff for removing tree tips. Default is:
                         0.2
@@ -377,7 +380,7 @@ optional arguments:
   --mi                  Run the Maximum Inclusion (MI) algorithm
   --rt                  Run the RooTed ingroups (RT) algorithm
   --minimum_taxa MINIMUM_TAXA
-                        Minimum number of taxa required. Default is: 2
+                        Minimum number of taxa required. Default is: 4
   --ignore_1to1_orthologs
                         Output 1to1 orthologs, i.e. trees with no paralogs.
                         Default is: False
