@@ -326,7 +326,7 @@ OUT	AJFN
 OUT	MRKX
 OUT	XXYA
 
-...
+(...data skipped...)
 
 
 IN	79681_both_libraries_L001-4
@@ -402,6 +402,7 @@ The following folders will be produced:
 - **`fasta_from_tree_mi_report.tsv`**
 
 - **`fasta_from_tree_rt_report.tsv`**
+
 
 
 Note the flag `--keep_intermediate_files` in the command above. Without this flag, the default behaviour of the `paragone final_alignments` command is to delete all intermediate folders and files from the pipeline run except the following:
