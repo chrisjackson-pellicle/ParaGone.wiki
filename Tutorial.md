@@ -37,16 +37,15 @@ The extracted directory `test_dataset` contains the following folder and files:
   >79689_both_libraries_L001-4
   GTTGGTCCCTTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCAGTGGCAATAGCT
   CAAAATGTCGATACAGGAGCTGTATTAATGCAGGGGTTTATCAACAAAGAAGCCCTTTCA
-  ...
+  ...etc
   >79686_both_libraries_L001-4.main NODE_1_length_1650_cov_93.972028,GRFT-4724,3,231,87.67,(+),497,1500
   GTTGGTCCCTTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCAGTGGCAATAGCG
   CAAAATGTCGATACAGGAGCTGTATTAATGCAAGGGTTTATCAACAAAGAAGCCCTTTCA
-  ...
+  ...etc
   >79686_both_libraries_L001-4.1 NODE_3_length_1471_cov_29.048780,GRFT-4724,3,231,79.65,(-),1107,129
   GTTGGTCCCCTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCATTGGCAATAGCT
   CAAAATGTCGATACAGGAGCTGTATTAAAGCAAGGGTTTATCAACAAAGAAGCCCTTTCA
-  ...
-  etc.
+  ...etc
   ```
 
   As can be seen, only a single sequence is present for taxon `79689`, whereas there are two sequences (putative paralogs) for taxon   `79686`. The `*.fasta` headers of these two sequences have the suffixes `.main` and `.1`; see the HybPiper [wiki](link) for more details.
