@@ -48,7 +48,7 @@ The extracted directory `test_dataset` contains the following folder and files:
   ...etc
   ```
 
-  As can be seen, only a single sequence is present for taxon `79689`, whereas there are two sequences (putative paralogs) for taxon   `79686`. The `*.fasta` headers of these two sequences have the suffixes `.main` and `.1`; see the HybPiper [wiki](link) for more details.
+  As can be seen, only a single sequence is present for taxon `79689`, whereas there are two sequences (putative paralogs) for taxon   `79686`. The `*.fasta` headers of these two sequences have the suffixes `.main` and `.1`; see the HybPiper [wiki](https://github.com/mossmatters/HybPiper/wiki/Paralogs) for more details.
 
 
 - **`external_outgroups.fasta`** is a `*.fasta` file containing 'outgroup' sequences for the five genes in this test dataset. There are multiple outgroup sequences for each gene, originating from different outgroup taxa, e.g.:
