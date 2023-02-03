@@ -292,6 +292,12 @@ In the fourth step of the pipeline,  outgroup fasta sequences are added to each 
 
 **Note:** if your original paralog fasta files had contained 'internal' outgroups, and you had specified these taxon names using the `--internal_outgroup` flag when running `paragone  check_and_align` in step one, you should also specify them in this step using the parameter `--internal_outgroup`. This is because during the tree QC steps above, some 'internal' outgroups could have been removed (e.g. if they occurred on long branches); if so, they will be added back to each fasta file for a given gene. 
 
+----
+
+**CJJ ToDo:** Add bit on keep most divergent internal ourgroup sequence if there are paralogs/allelles.
+
+----
+
 Next, all fasta files (now containing outgroup sequences) are aligned, and a phylogenetic tree is produced for each alignment. By default, trees are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
 
 From within the `test_dataset` directory, run the command:
