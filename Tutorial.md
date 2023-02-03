@@ -179,7 +179,7 @@ In the third step of the pipeline a number of quality control and cleaning steps
 
 #### Trimming tree tips
 
-This step removes long branches in trees, under the assumption that such branches indicate sequence assembly or alignment errors. Two thresholds are used to identify long branches for removal: 
+This step removes long tip branches in trees, under the assumption that such branches indicate sequence assembly or alignment errors. Two thresholds are used to identify long tip branches for removal: 
 
 1) A 'global' threshold. Any branch that is a tip and is longer than this threshold will be removed. This value can be changed using the parameter `--trim_tips_absolute_cutoff <float>`. The default value is 0.4.
 
