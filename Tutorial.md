@@ -14,7 +14,7 @@
 
 # Welcome to the ParaGone tutorial!
 
-The purpose of this tutorial is to help familiarize you with the format of the input you need and output you should expect from running ParaGone. The tutorial uses a test dataset of paralog sequences for five genes from eleven taxa, as output by HybPiper, together with a fasta file of outgroup sequences.
+The purpose of this tutorial is to help familiarize you with the format of the input you need and output you should expect from running ParaGone. The tutorial uses a test dataset of paralog sequences for five genes from eleven taxa, as output by the command `hybpiper paralog_retriever` from the program [HybPiper](https://github.com/mossmatters/HybPiper/wiki/Paralogs), together with a fasta file of outgroup sequences.
 
 This tutorial assumes that you have some experience executing programs from the command line on a UNIX-like system. .
 
