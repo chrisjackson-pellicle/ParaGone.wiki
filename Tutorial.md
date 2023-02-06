@@ -29,53 +29,45 @@ tar -zxvf test_dataset.tar.gz
 The extracted directory `test_dataset` contains the following folder and files:
 
 
-- **`paralog_input`** is a folder containing `*.fasta` files for five genes, namely `4471`, `4527`, `4691`, `4724` and `4744`. Each file contains one or more paralog nucleotide sequences for up to 11 taxa, as output by the HybPiper command `hybpiper paralog_retriever`. The taxon names are: `79678`, `79679`, `79681`, `79682`, `79683`, `79684`, `79685`, `79686`, `79687`, `79688` and `79689`. These sequences are the 'ingroup' sequences/taxa for this test dataset.
+- **`paralog_input`** is a folder containing `*.fasta` files for eight genes, named `4527`, `4932`, `4992`, `5620`, `6139`, `6462`, `6717` and `7128`. Each file contains one or more paralog nucleotide sequences for up to eleven taxa, as output by the HybPiper command `hybpiper paralog_retriever`. These taxa comprise ten ingroup samples, as well as one outgroup sample (see below more details on the outgroup sample). 
+The taxon names are: `79678`, `79679`, `79682`, `79683`, `79684`, `79685`, `79686`, `79687`, `79688`, and `79689` and `80974`. 
 
   For example, the file `4724_paralogs_all.fasta` contains the sequences :
 
   ```
-  >79689_both_libraries_L001-4
-  GTTGGTCCCTTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCAGTGGCAATAGCT
-  CAAAATGTCGATACAGGAGCTGTATTAATGCAGGGGTTTATCAACAAAGAAGCCCTTTCA
+  >79688
+  GAGAGAGTGGCTGTGTTGGTTATTGGAGGAGGGGGAAGGGAGCACGCGCTTTGTTACGCTTTGAAACGGTCTCCTTCCTG
+  TGACGCTGTGTTCTGCGCACCTGGAAACGCTGGAATTTCAAACTCTGGGGATGCCACGTGTATTGAGGACCTCGACATCT
   ...etc
-  >79686_both_libraries_L001-4.main NODE_1_length_1650_cov_93.972028,GRFT-4724,3,231,87.67,(+),497,1500
-  GTTGGTCCCTTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCAGTGGCAATAGCG
-  CAAAATGTCGATACAGGAGCTGTATTAATGCAAGGGTTTATCAACAAAGAAGCCCTTTCA
+  >79687.1
+  GAGAGAGTGGCTGTGTTGGTTATTGGAGGAGGGGGAAGGGAGCACGCCCTTTGTTACGCTTTGAAACGGTCTCCTTCCTG
+  TGACGCTGTGTTTTGCGCACCTGGAAATGCTGGAATTTCAAACTCTGGGGATGCGACGTGTATTGAGGACCTCAACATAT
   ...etc
-  >79686_both_libraries_L001-4.1 NODE_3_length_1471_cov_29.048780,GRFT-4724,3,231,79.65,(-),1107,129
-  GTTGGTCCCCTGTTGGATAGTGTGAAATGGGATGATAAAGGTCTGGCATTGGCAATAGCT
-  CAAAATGTCGATACAGGAGCTGTATTAAAGCAAGGGTTTATCAACAAAGAAGCCCTTTCA
+  >79687.main
+  GAGAGTGTGTCTGTGTTGGTTATTGGAGGAGGGGGAAGGGAGCACGCGCTTTGTTACGCTTTGAAACGGTCTCCTTCCTG
+  TGACGCTGTGTTCTGCGCACCTGGAAACGCTGGAATTTCAAACTCTGGGGACGCGACGTGTATTGAGGACCTCGACATCT
   ...etc
   ```
 
-  As can be seen, only a single sequence is present for taxon `79689`, whereas there are two sequences (putative paralogs) for taxon   `79686`. The `*.fasta` headers of these two sequences have the suffixes `.main` and `.1`; see the HybPiper [wiki](https://github.com/mossmatters/HybPiper/wiki/Paralogs) for more details.
+  As can be seen, only a single sequence is present for taxon `79688`, whereas there are two sequences (putative paralogs) for taxon   `79687`. The `*.fasta` headers of these two sequences have the suffixes `.main` and `.1`; see the HybPiper [wiki](https://github.com/mossmatters/HybPiper/wiki/Paralogs) for more details.
 
 
-- **`external_outgroups.fasta`** is a `*.fasta` file containing 'outgroup' sequences for the five genes in this test dataset. There are multiple outgroup sequences for each gene, originating from different outgroup taxa, e.g.:
+- **`external_outgroups.fasta`** is a `*.fasta` file containing 'outgroup' sequences for the eight genes in this test dataset. There is a single outgroup sequence for each gene, originating from taxon `80973`. For example: 
 
   ```
-  >AJFN-4471
-  AATGTTATACAGGATGAAGAGAAACTGAATACTGCAAACTCCGATTGGATGCGGAAATAC
-  AAAGGCTCAAGTAAGCTTATGCTCCAACCTAGGAGCACCGAGGAGGTTTCACAGATACTT
-  ...
-  >AMBTR-4471
-  AGTGTTATTCAAGATGAAGATGTATTGTCGACAGCCAATGTGGATTGGATGCGGAAATAT
-  AAGGGCTCGAGTCAGCTTTTACTTAAACCTAGGAACACTAACGAGGTATCCAAGATTCTA
-  ...
-  ...
-  ...
-  >AMBTR-4527
-  GAGGAGCGGGTGATTGCCTTGGTCGTTGGTGGTGGGGGTAGAGAACATGCTCTATGCTAT
-  GCTTTGCAGCGTTCACCATCTTGTGATGCTGTCTTTTGTGCTCCGGGAAATGCTGGGATT
-  ...
-  >AMBTR-4527
-  GAGGAGCGGGTGATTGCCTTGGTCGTTGGTGGTGGGGGTAGAGAACATGCTCTATGCTAT
-  GCTTTGCAGCGTTCACCATCTTGTGATGCTGTCTTTTGTGCTCCGGGAAATGCTGGGATT
-  ...
-  etc.
+  >80973-4527
+  GAAAGAGTCAACGTGTTGGTTATTGGAGGTGGTGGAAGAGAACACGCCCTTTGTTACGCTCTAAAGCGATCTCCTTCGTG
+  TGATGCTGTGTTTTGTGCCCCGGGAAATGCCGGAATTTCAAGTTCAGGTGATGCGACTTGCATCGAGAATGTAAACATCT
+  ...etc
+  >80973-4932
+  GACAACTCTGTTTCTGACATGCTAATGGATTCATTCGGGAGATTACACACATATTTAAGAATTTCATTGACAGAGCGATG
+  CAATTTGAGATGCAAGTATTGTATGCCCGATGAAGGCGTACAACTCACTCCAAAGCCCGAGCTTCTCTCCACTAATGAGA
+  ...etc
   ```
 
-- **`run_paragone_test_dataset.sh`** is a shell script. It contains a few of the example commands we will cover in this tutorial. The script can be run from within the `test_dataset` directory simply by typing:
+  Note that when running ParaGone on your own data, it's fine if the external outgroups file contains multiple outgroup sequences for each gene, originating from different outgroup taxa.
+
+- **`run_paragone_test_dataset.sh`** is a shell script. It contains the example commands we will cover in this tutorial. The script can be run from within the `test_dataset` directory simply by typing:
 
   ```
   ./run_paragone_test_dataset.sh
@@ -96,9 +88,10 @@ In addition to ingroup samples, some of the paralogy resolution algorithms imple
 
    1) 'Internal' outgroups. If your paralog `*.fasta` files already contain your outgroup taxa along with your ingroups, these outgroup sequences (called 'internal outgroups' for the purposes of the ParaGone pipeline) can be specified using the parameter `--internal_outgroup`, see [here](https://github.com/chrisjackson-pellicle/ParaGone/wiki/Full-pipeline-parameters#10-paragone-check_and_align) and [here](https://github.com/chrisjackson-pellicle/ParaGone/wiki/Full-pipeline-parameters#40-paragone-align_selected_and_tree). Note that if you have more than one 'internal' outgroup sample, they each need to be specified e.g. `--internal_outgroup <taxon_name_1> --internal_outgroup <taxon_name_2>`.
 
-   2) 'External' outgroups. If you have outgroup sequences from a different source (e.g., mined from NCBI, a different run of HybPiper, etc.) you can supply these sequences for each gene via a single `*.fasta` file. ParaGone calls these 'external' outgroups (i.e., not included in your input paralog `*.fasta` files. 
+   2) 'External' outgroups. If you have outgroup sequences from a different source (e.g., mined from NCBI, a different run of HybPiper, etc.) you can supply these sequences for each gene via a single `*.fasta` file. ParaGone calls these 'external' outgroups (i.e., not included in your input paralog `*.fasta` files). 
 
-Either 'internal' or 'external' outgroup sequences can be specified, or both. This tutorial uses a file of 'external' outgroup sequences (from a single taxon) called `external_outgroups.fasta`, as well as specifying one of the taxa in the input paralog files an an 'internal' outgroup.
+Either 'internal' or 'external' outgroup sequences can be specified, or both. This tutorial uses a file of 'external' outgroup sequences (from a single taxon, `80973`) called `external_outgroups.fasta`. In addition, taxon `80974` in the input paralog files is specified as an 'internal' outgroup.
+
 
 **Reducing ParaGone run time:** For the time-consuming alignment and tree generation stages of the pipeline, ParaGone can process multiple alignments/trees concurrently. This is controlled by the parameters `--pool` and `--threads`, both of which take an integer as an argument (e.g. `--pool 2`). The integer provided corresponds to the number of CPUs/threads to use, and should be calculated based on the number of CPUs/threads available on your computer, or the proportion of available CPUs/threads you would like to use. The `--pool` value corresponds to the number of alignments (MAFFT) or trees (IQ-TREE or FastTree) to run concurrently, whereas the `--threads` value corresponds to the number of CPUs/threads used by each concurrent process. For example, if you would like to use a maximum of 10 CPUs/threads, you could provide the options `--pool 5 --threads 2`. This will run 5 alignments/trees concurrently, which each alignment/tree process using 2 threads. Note that in the tutorial commands below we are specifying `--pool 1 --threads 1`, meaning that only one alignment/tree will be run at a time, using a single thread. These are also the default values.
 
@@ -111,7 +104,7 @@ In the first step of the pipeline the input files are checked, file and sequence
 From within the `test_dataset` directory, run the command:
 
 ```
-paragone check_and_align paralog_input --external_outgroups_file external_outgroups.fasta --pool 1 --threads 1
+paragone check_and_align paralog_input --external_outgroups_file external_outgroups.fasta --internal_outgroup 80974 --pool 1 --threads 1
 ```
 
 The following folders will be produced:
@@ -142,16 +135,19 @@ Take note of the output folder `00_logs_and_reports` - this is created in step o
 
 Importantly, after running step one you should check the outgroup coverage report, located at `00_logs_and_reports -> reports -> outgroup_coverage_report.tsv`. Open the file in a spreadsheet program (Excel, Numbers, Calc, etc.) and check that your per-gene outgroup coverage is as expected. For this test dataset, the `outgroup_coverage_report.tsv` file contains:
 
-| Gene_name | Internal_outgroup_taxa | External_outgroup_taxa |
-| -------- | -------- |-------- |
-| 4744 || No external outgroup |
-| 4724 || AWJM;AXBO;AMBTR;BEFC;GRFT;HLJG;KRJP;LYPZ;MWYQ;NAUM;ORYSA;PPQR;SMMC;TIUZ;UHJR;UMUL;XHKT;SIBR;EJBY |
-| 4527 || AMBTR;BERS;GRFT;HAEU;JEPE;NUZN;RCUX;TIUZ;ZENX |
-| 4471 || AJFN;AMBTR;SESAME2;CCID;EDXZ;IDAU;MRKX;NGRR;NHUA;NNOK;ORYSA;QUTB;TIUZ;TJLC;TVSH;VUSY;XFJG;XXYA |
-| 4691 || AMBTR;SESAME2;BHYC;IDAU;KXSK;ORYSA;QUTB;THHD;TZWR;UMUL;VLNB;VQFW;XRLM;XXYA;SIBR |
 
+Gene_name | Internal_outgroup_taxa | External_outgroup_taxa
+-- | -- | --
+6717 | 80974 | 80973
+4992 | 80974 | 80973
+5620 | 80974 | 80973
+4932 | 80974 | 80973
+6139 | 80974 | 80973
+4527 | 80974 | 80973
+7128 | 80974 | 80973
+6462 | 80974 | 80973
 
-As expected, no gene has a corresponding internal outgroup (as none were specified), whereas multiple external outgroup sequences were detected for four out of five genes in the `external_outgroups.fasta` file provided. Note that gene `4744` has no associated outgroups. For the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroup(s) will be skipped. In the case of gene `4744`, no taxon contains putative paralogs, and so we won't worry about the lack of outgroups here. 
+As can be seen, each gene has an outgroup sequence from the 'internal' taxon specified (`80974`) and from the external fasta file (`80973`). **Note** that for the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroup(s) will be skipped.
 
 
 ### Step 2: phylogenetic trees from alignments
