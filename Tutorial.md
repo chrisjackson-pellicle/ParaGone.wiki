@@ -247,7 +247,7 @@ Tree name | Tips removed > absolute cutoff | Tip names | Tips removed > relative
 4932.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
 
 
-Here, you can see that a single tip (`79688`) was removed from the tree for gene `6139`, as it was above the specified absolute cutoff value of `0.1`. In addition, tip `80974` was removed for genes `4992`, `7128` and `5620`. Note that taxon `80974` is an outgroup taxon; don't worry about its removal here, as the corresponding sequence will be added back in to alignments in step four below.
+Here, you can see that a single tip (`79688`) was removed from the tree for gene `6139`, as it was above the specified absolute cutoff value of `0.1`. In addition, tip `80974` was removed for genes `4992`, `7128` and `5620`. Note that `80974` is an outgroup taxon; don't worry about it being removed here, as the corresponding sequence will be added back in to alignments in step four below.
 
 The `trees_trimmed_masked_report.tsv` file contains:
 
@@ -269,8 +269,6 @@ You can see that the tree for gene `4932` contained a monophyletic clade with mu
 Finally, the `trees_trimmed_masked_cut_report.tsv` file contains:
 
 
-
-
 Tree_name | Num subtrees retained after cutting | Num subtrees discarded after cutting | Number of subtrees discarded after cutting as < 4 taxa
 -- | -- | -- | --
 6717.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
@@ -285,7 +283,7 @@ Tree_name | Num subtrees retained after cutting | Num subtrees discarded after c
 Tree_name | Subtree discarded after cutting | Reason |  
 
 
-As can be seen, the tree for gene `5620` was cut at a putative deep paralog, producing two subtrees; these trees can be found at `08_trees_trimmed_masked_cut/5620_1.subtree` and `08_trees_trimmed_masked_cut/5620_2.subtree`.
+As can be seen, the tree for gene `5620` was cut at a putative deep paralog, producing two subtrees; these trees can be found at `08_trees_trimmed_masked_cut -> 5620_1.subtree` and `08_trees_trimmed_masked_cut -> 5620_2.subtree`.
 
 
 
