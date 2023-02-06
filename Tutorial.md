@@ -372,7 +372,7 @@ The following folders will be produced:
 
 These reports are useful to track how each paralogy resolution algorithm has processed each of the input trees. In each report, the `Number of trees` row contains top level stats for the total number of input trees, and the following rows contains stats for each individual tree. 
 
-
+#### Monophyletic outgroups
 
 
 ### Step 6: final alignments
