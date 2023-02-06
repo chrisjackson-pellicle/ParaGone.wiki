@@ -147,7 +147,7 @@ Gene_name | Internal_outgroup_taxa | External_outgroup_taxa
 7128 | 80974 | 80973
 6462 | 80974 | 80973
 
-As can be seen, each gene has an outgroup sequence from the 'internal' taxon specified (`80974`) and from the external fasta file (`80973`). **Note** that for the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroup(s) will be skipped.
+As can be seen, each gene has an outgroup sequence from the 'internal' taxon specified (`80974`) and from the external fasta file (`80973`). **Note** that for the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroup(s) **will be skipped**.
 
 
 ### Step 2: phylogenetic trees from alignments
@@ -160,7 +160,7 @@ From within the `test_dataset` directory, run the command:
 paragone alignment_to_tree 04_alignments_trimmed_hmmcleaned --use_fasttree --pool 1 --threads 1
 ```
 
-**Note:** if you had chosen not to trim or clean the alignments in step one (using optional flags `--no_trimming` and/or `--no_cleaning`), your alignments file might be called `02_alignments`, `03_alignments_trimmed` or `04_alignments_cleaned`. In these cases, provide this folder name in place of `04_alignments_trimmed_hmmcleaned` in the command above.
+**Note:** if you had chosen not to trim or clean the alignments in step one (using optional flags `--no_trimming` and/or `--no_cleaning`), your alignments file might be called `02_alignments`, `03_alignments_trimmed` or `04_alignments_cleaned`. In such cases, provide this folder name in place of `04_alignments_trimmed_hmmcleaned` in the command above.
 
 
 The following folder will be produced:
@@ -202,7 +202,7 @@ After these three steps have been applied, the fasta sequences corresponding to 
 From within the `test_dataset` directory, run the command:
 
 ```
-paragone qc_trees_and_extract_fasta 04_alignments_trimmed_hmmcleaned --trim_tips_absolute_cutoff 0.05
+paragone qc_trees_and_extract_fasta 04_alignments_trimmed_hmmcleaned --trim_tips_absolute_cutoff 0.1 --cut_deep_paralogs_internal_branch_length_cutoff 0.04
 ```
 
 The following folders will be produced:
@@ -232,80 +232,78 @@ The following folders will be produced:
 - **`trees_trimmed_masked_cut_report.tsv`**
 
 
-
-
 If you open the `trees_trimmed_report.tsv` in a spreadsheet program, you'll see the following:
 
 
-Tree name | Tips removed > absolute cutoff | Tip names | Tips removed > relative cutoff | Tip names | Trimmed trees > four taxa | Trimmed trees < four taxa
+Tree name | Tips removed > absolute cutoff | Tip names | Tips removed > relative cutoff | Tip names | Trimmed trees > 4 taxa | Trimmed trees < 4 taxa
 -- | -- | -- | -- | -- | -- | --
-4471.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
-4744.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
+6462.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
+6717.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
+4992.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
+7128.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
+6139.aln.trimmed.hmm.fasta.treefile | 1 | 79688 | 0 | N/A | Y | N
+5620.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
 4527.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
-4724.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
-4691.aln.trimmed.hmm.fasta.treefile | 1 | 79682_both_libraries_L001-4 | 0 | N/A | Y | N
+4932.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
 
 
-Here, you can see that a single tip (`79682_both_libraries_L001`) was removed from the tree for gene `4691`, as it was above the specified absolute cutoff value of `0.05`.
+Here, you can see that a single tip (`79688`) was removed from the tree for gene `6139`, as it was above the specified absolute cutoff value of `0.1`. In addition, tip `80974` was removed for genes `4992`, `7128` and `5620`. Note that taxon `80974` is an outgroup taxon; don't worry about its removal here, as the corresponding sequence will be added back in to alignments in step four below.
 
 The `trees_trimmed_masked_report.tsv` file contains:
 
 
-
-Tree name | Monophyletic tips removed ("masked") | Retained tip names | Paraphyletic tips removed ("masked") | Retained tip names | Masked trees < four taxa after masking mono | Masked trees < four taxa after masking para
+Tree name | Monophyletic tips removed ("masked") | Removed tip names | Paraphyletic tips removed ("masked") | Removed tip names | Masked trees < 4 taxa after masking mono | Masked trees < 4 taxa after masking para
 -- | -- | -- | -- | -- | -- | --
-4724.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
-4691.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
-4744.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
-4471.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
-4527.aln.trimmed.hmm.fasta.treefile.tt | 1 | 79689_both_libraries_L001-4.1 | 0 | N/A | N | N
+4932.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | 0 | N/A | N | N
+6717.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | 0 | N/A | N | N
+5620.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
+4992.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
+6462.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | 0 | N/A | N | N
+7128.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
+4527.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | 0 | N/A | N | N
+6139.aln.trimmed.hmm.fasta.treefile.tt | 2 | 80974.0; 80974.main | 0 | N/A | N | N
 
-You can see that the tree for gene `4527` contained a monophyletic clade with multiple tips for taxon `79689`, and that tip `79689_both_libraries_L001-4.1` was retained as as the corresponding sequence contains the greatest number of non-ambiguous characters.
+
+You can see that the tree for gene `4932` contained a monophyletic clade with multiple tips for taxon `80974`, and that tip `80974.main` was retained because the corresponding sequence has the greatest number of non-ambiguous nucleotide characters. Again, note that taxon `80974` is an 'internal' outgroup in this tutorial dataset; because the sequences for `80974` were produced by the HybPiper command `hybpiper paralog_retriever`, there can be multiple `80974` sequences for a given gene. This is more clearly demonstrated in the case of gene `6139`, where two `80974` sequences were removed from a monophyletic `80974` clade.
 
 Finally, the `trees_trimmed_masked_cut_report.tsv` file contains:
 
 
+
+
 Tree_name | Num subtrees retained after cutting | Num subtrees discarded after cutting | Number of subtrees discarded after cutting as < 4 taxa
 -- | -- | -- | --
-4471.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
-4691.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
-4744.aln.trimmed.hmm.fasta.treefile.tt.mm | 2 | 0 | 1
-4724.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+6717.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+4932.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+7128.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+6139.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+6462.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+4992.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+5620.aln.trimmed.hmm.fasta.treefile.tt.mm | 2 | 0 | 0
 4527.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
   |   |   |  
 Tree_name | Subtree discarded after cutting | Reason |  
-4744.aln.trimmed.hmm.fasta.treefile.tt.mm | (79683_both_libraries_L001-4:0.04792,79685_both_libraries_L001-4:0.00055)1:0.41435 | Post cut filtering: subtree discarded as fewer than --min_tips value of 4 |  
 
 
- 
-
-As can be seen, the tree for gene `4744` was cut at a putative deep paralog, producing two subtrees, but one of the subtrees was discarded as it had fewer than the minimum number of taxa. The minimum number of taxa can be specified using the parameter `--min_tips`; the default value is 4.
-
-
-
-
-
+As can be seen, the tree for gene `5620` was cut at a putative deep paralog, producing two subtrees; these trees can be found at `08_trees_trimmed_masked_cut/5620_1.subtree` and `08_trees_trimmed_masked_cut/5620_2.subtree`.
 
 
 
 ### Step 4: phylogenetic trees from selected sequences
 
-In the fourth step of the pipeline,  outgroup fasta sequences are added to each of the fasta files generated at the end of step three (i.e., sequences corresponding to tips in the final subtrees produced). 'External' outgroup sequences will be obtained from the file `external_outgroups_sanitised.fasta`, as specified by the parameter `--external_outgroups_file` (and as generated in step one). If multiple fasta files for a given gene have been produced by the tree QC steps above, the outgroup sequences will be added to each such file. 
+In the fourth step of the pipeline,  outgroup fasta sequences are added to each of the fasta files generated at the end of step three (i.e., sequences corresponding to tips in the final subtrees produced). 
 
-**Note:** if your original paralog fasta files had contained 'internal' outgroups, and you had specified these taxon names using the `--internal_outgroup` flag when running `paragone  check_and_align` in step one, you should also specify them in this step using the parameter `--internal_outgroup`. This is because during the tree QC steps above, some 'internal' outgroups could have been removed (e.g. if they occurred on long branches); if so, they will be added back to each fasta file for a given gene. 
+  - 'External' outgroup sequences will be obtained from the file `external_outgroups_sanitised.fasta` generated in step one, and specified here using the parameter `--external_outgroups_file`. 
 
-----
+  - 'Internal' outgroup sequences will be added to each corresponding gene fasta file, if necessary (e.g. if they were removed during tree quality control measures in step three above). As discussed above, 'internal' outgroup taxa might contain paralogs for a given gene; this interferes with the paralogy resolution steps below, and so in such cases only a single paralog sequence for each outgroup taxon is added to the gene fasta file. The paralog sequence most distant from the ingroup taxa sequences is chosen. If 'internal' outgroup taxa were specified using the `--internal_outgroup` parameter when running `paragone check_and_align` in step one, you should also specify them in this step, again using the parameter `--internal_outgroup`.
 
-**CJJ ToDo:** Add bit on keep most divergent internal ourgroup sequence if there are paralogs/allelles.
-
-----
 
 Next, all fasta files (now containing outgroup sequences) are aligned, and a phylogenetic tree is produced for each alignment. By default, trees are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
 
 From within the `test_dataset` directory, run the command:
 
 ```
-paragone align_selected_and_tree 09_alignments_from_qc_trees 04_alignments_trimmed_hmmcleaned --external_outgroups_file external_outgroups_sanitised.fasta --use_fasttree --pool 1 --threads 1
+paragone align_selected_and_tree 09_alignments_from_qc_trees 04_alignments_trimmed_hmmcleaned --external_outgroups_file external_outgroups_sanitised.fasta --internal_outgroup 80974 --use_fasttree --pool 1 --threads 1
 ```
 
 The following folders will be produced:
@@ -327,17 +325,18 @@ The following folders will be produced:
 The `in_and_outgroups_list.txt` file records which taxon names belong to specified outgroups (i.e., they are 'external' outgroups that originate from the `external_outgroups.fasta` file, or are 'internal' outgroups that were specified using the `--internal_outgroup` parameter, and which taxon names are ingroups. For example:
 
 ```
-OUT	AXBO
-OUT	QUTB
-OUT	AJFN
-OUT	MRKX
-OUT	XXYA
-
-(...data skipped...)
-
-IN	79681_both_libraries_L001-4
-IN	79682_both_libraries_L001-4
-IN	79689_both_libraries_L001-4
+OUT	80974
+OUT	80973
+IN	79684
+IN	79689
+IN	79688
+IN	79685
+IN	79682
+IN	79687
+IN	79678
+IN	79686
+IN	79683
+IN	79679
 ```
 
 This list is required by some of the paralogy resolution algorithms as implemented by Yang and Smith.
@@ -372,6 +371,8 @@ The following folders will be produced:
 - **`RT_report.tsv`**
 
 These reports are useful to track how each paralogy resolution algorithm has processed each of the input trees. In each report, the `Number of trees` row contains top level stats for the total number of input trees, and the following rows contains stats for each individual tree. 
+
+
 
 
 ### Step 6: final alignments
