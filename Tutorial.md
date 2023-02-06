@@ -372,12 +372,32 @@ The following folders will be produced:
 
 These reports are useful to track how each paralogy resolution algorithm has processed each of the input trees. In each report, the `Number of trees` row contains top level stats for the total number of input trees, and the following rows contains stats for each individual tree. 
 
-#### Monophyletic outgroups
+#### Monophyletic Outgroups (MO)
+
+Open the output directory `14_pruned_MO`. Here you will see a number of tree types output by the Monophyletic Outgroups paralofy resolution approach:
+
+  - `*.reroot`. These trees are produced if a given input tree had monophyletic outgroups. Each tree has been re-rooted on the outgroups clade.
+  - `*.1to1ortho.tre. These trees are produced if there are no putative paralogs in the input tree. For this tutorial dataset, you can see that both subtrees produced by pruning deep paralogs for gene `5620` (see pipeline step three) contain no paralogs.
+  - `*.ortho.tre`. These trees are produced by extracting the clade with the greatest number of non-repeating taxa from a tree rooted on a monophyletic outgroup. 
+
+    For example, in the input tree for gene `6139` below (`13_pre_paralog_resolution_trees -> 6139_1.outgroup_added.aln.trimmed.fasta.treefile`), there are two clades containing non-repeating taxon names (i.e., putative paralog clades), as shown by the red and green boxes:
+
+
+     
+     ![6139_pre](https://user-images.githubusercontent.com/55370301/216896931-33019462-bebd-47e4-b85e-26ce724d8dca.png)
+
+
+     The red clade contains five taxa, whereas the green clade contains eight taxa. The MO algorithm extracts the larger green clade, and writes the output tree:
+
+     ![6139_MO](https://user-images.githubusercontent.com/55370301/216897171-6a50baa3-d12b-4b4b-9077-78568433e7c0.png)
+
+
+
 
 
 ### Step 6: final alignments
 
-In the sixth and final step of the pipeline, fasta sequences corresponding to tips in the 'resolved' paralog trees (step five) are recovered from the fasta files produced in step four (i.e., with outgroup sequences added) . For each sequence file produced, the fasta headers (i.e., sequence names) are stripped to remove paralog IDs (for HybPiper, the ID is a suffix such as `.main`, `.1` etc), and the sequences are aligned. Note that removal of the paralog IDs from sequence names allows concatenation of the individual paralog alignments to create a supermatric, if desired for phylogenetic analyses.
+In the sixth and final step of the pipeline, fasta sequences corresponding to tips in the 'resolved' paralog trees (step five) are recovered from the fasta files produced in step four (i.e., with outgroup sequences added) . For each sequence file produced, the fasta headers (i.e., sequence names) are stripped to remove paralog IDs (for HybPiper, the ID is a suffix such as `.main`, `.1` etc), and the sequences are aligned. Note that removal of the paralog IDs from sequence names allows concatenation of the individual paralog alignments to create a supermatrix, if desired for phylogenetic analyses.
 
 
 From within the `test_dataset` directory, run the command:
