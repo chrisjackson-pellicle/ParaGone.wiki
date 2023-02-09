@@ -375,7 +375,7 @@ These reports are useful to track how each paralogy resolution algorithm has pro
 Open the output directory `14_pruned_MO`. Here you will see a number of tree types output by the Monophyletic Outgroups paralogy resolution approach:
 
   - `*.reroot`. These trees are produced if a given input tree had monophyletic outgroups. Each tree has been re-rooted on the outgroups clade.
-  - `*.1to1ortho.tre. These trees are produced if there are no putative paralogs in the input tree. For this tutorial dataset, you can see that both subtrees produced by pruning deep paralogs for gene `5620` (see pipeline step three) contain no paralogs.
+  - `*.1to1ortho.tre`. These trees are produced if there are no putative paralogs in the input tree. For this tutorial dataset, you can see that both subtrees produced by pruning deep paralogs for gene `5620` (see pipeline step three) contain no paralogs.
   - `*.ortho.tre`. These trees are produced by extracting the clade with the greatest number of non-repeating taxa from a tree rooted on a monophyletic outgroup. 
 
 For example, in the input tree for gene `6139` below (`13_pre_paralog_resolution_trees -> 6139_1.outgroup_added.aln.trimmed.fasta.treefile`), there are two clades containing non-repeating taxon names (i.e., putative paralog clades), as shown by the red and green boxes:
@@ -392,17 +392,17 @@ The red clade contains five taxa, whereas the green clade contains eight taxa. T
 Open the output directory `15_pruned_MI`. Here you will see a number of tree types output by the Maximum Inclusion paralogy resolution approach:
 
 
-- `*.1to1ortho.tre. These trees are produced if there are no putative paralogs in the input tree. For this tutorial dataset, you can see that both subtrees produced by pruning deep paralogs for gene `5620` (see pipeline step three) contain no paralogs.
+- `*.1to1ortho.tre`. These trees are produced if there are no putative paralogs in the input tree. For this tutorial dataset, you can see that both subtrees produced by pruning deep paralogs for gene `5620` (see pipeline step three) contain no paralogs.
 
 - `*.MIortho1.tre`, `*.MIortho2.tre`, etc. These trees are produced by iteratively cutting out the subtree with the highest number of taxa without taxon duplication. 
 
-    For example, for the input tree for gene `6139` as shown above for the MO approach, the Maximum Inclusion method has extracted both the clade in the red box, and the clade in the green box, producing the trees `6139_1.MIortho1.tre` (green box) and `6139_1.MIortho2.tre` (red box). Note that the outgroup sequences are present in tree `6139_1.MIortho1.tre`:
+For example, for the input tree for gene `6139` as shown above for the MO approach, the Maximum Inclusion method has extracted both the clade in the red box and the green box, producing the trees `6139_1.MIortho1.tre` (green box) and `6139_1.MIortho2.tre` (red box). Note that the outgroup sequences are present in tree `6139_1.MIortho1.tre`:
 
-
-
-
+![6139_MIortho1](https://user-images.githubusercontent.com/55370301/217719764-cbd4c085-8648-4ebe-9d1f-91df6e93f978.png)
 
 ..but not the tree `6139_1.MIortho2.tre`:
+
+![6139_MIortho2](https://user-images.githubusercontent.com/55370301/217719784-21f6c278-c304-456f-b0d7-dd006c2e74da.png)
 
 
 #### Rooted subTrees (RT)
