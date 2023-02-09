@@ -372,22 +372,43 @@ These reports are useful to track how each paralogy resolution algorithm has pro
 
 #### Monophyletic Outgroups (MO)
 
-Open the output directory `14_pruned_MO`. Here you will see a number of tree types output by the Monophyletic Outgroups paralofy resolution approach:
+Open the output directory `14_pruned_MO`. Here you will see a number of tree types output by the Monophyletic Outgroups paralogy resolution approach:
 
   - `*.reroot`. These trees are produced if a given input tree had monophyletic outgroups. Each tree has been re-rooted on the outgroups clade.
   - `*.1to1ortho.tre. These trees are produced if there are no putative paralogs in the input tree. For this tutorial dataset, you can see that both subtrees produced by pruning deep paralogs for gene `5620` (see pipeline step three) contain no paralogs.
   - `*.ortho.tre`. These trees are produced by extracting the clade with the greatest number of non-repeating taxa from a tree rooted on a monophyletic outgroup. 
 
-    For example, in the input tree for gene `6139` below (`13_pre_paralog_resolution_trees -> 6139_1.outgroup_added.aln.trimmed.fasta.treefile`), there are two clades containing non-repeating taxon names (i.e., putative paralog clades), as shown by the red and green boxes:
+For example, in the input tree for gene `6139` below (`13_pre_paralog_resolution_trees -> 6139_1.outgroup_added.aln.trimmed.fasta.treefile`), there are two clades containing non-repeating taxon names (i.e., putative paralog clades), as shown by the red and green boxes:
 
 
-     
-     ![6139_pre](https://user-images.githubusercontent.com/55370301/216896931-33019462-bebd-47e4-b85e-26ce724d8dca.png)
+![6139_pre](https://user-images.githubusercontent.com/55370301/216896931-33019462-bebd-47e4-b85e-26ce724d8dca.png)
+
+The red clade contains five taxa, whereas the green clade contains eight taxa. The MO algorithm extracts the larger green clade, and writes the output tree `6139_1.ortho.tre`:
+
+![6139_MO](https://user-images.githubusercontent.com/55370301/216897171-6a50baa3-d12b-4b4b-9077-78568433e7c0.png)
+ 
+#### Maximum Inclusion (MI)
+
+Open the output directory `15_pruned_MI`. Here you will see a number of tree types output by the Maximum Inclusion paralogy resolution approach:
 
 
-     The red clade contains five taxa, whereas the green clade contains eight taxa. The MO algorithm extracts the larger green clade, and writes the output tree:
+- `*.1to1ortho.tre. These trees are produced if there are no putative paralogs in the input tree. For this tutorial dataset, you can see that both subtrees produced by pruning deep paralogs for gene `5620` (see pipeline step three) contain no paralogs.
 
-     ![6139_MO](https://user-images.githubusercontent.com/55370301/216897171-6a50baa3-d12b-4b4b-9077-78568433e7c0.png)
+- `*.MIortho1.tre`, `*.MIortho2.tre`, etc. These trees are produced by iteratively cutting out the subtree with the highest number of taxa without taxon duplication. 
+
+    For example, for the input tree for gene `6139` as shown above for the MO approach, the Maximum Inclusion method has extracted both the clade in the red box, and the clade in the green box, producing the trees `6139_1.MIortho1.tre` (green box) and `6139_1.MIortho2.tre` (red box). Note that the outgroup sequences are present in tree `6139_1.MIortho1.tre`:
+
+
+
+
+
+..but not the tree `6139_1.MIortho2.tre`:
+
+
+#### Rooted subTrees (RT)
+
+Open the output directory `16_pruned_RT`. Here you will see a number of tree types output by the Rooted subTrees paralogy resolution approach:
+
 
 
 
