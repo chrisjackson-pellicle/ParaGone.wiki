@@ -409,6 +409,10 @@ For example, for the input tree for gene `6139` as shown above for the MO approa
 
 Open the output directory `16_pruned_RT`. Here you will see a number of tree types output by the Rooted subTrees paralogy resolution approach:
 
+- `*.inclade1.tre`. These trees are produced by iteratively searching for the subtree with the highest number of ingroup taxa, and cutting it out as a rooted tree based on the position of one or more of the defined outgroup taxa.
+
+- `*.inclade1.ortho1.tre`, `*.inclade1.ortho2.tre`, etc. These trees are produced by examining the `inclade*.tre` subtrees described above,  and inferring gene duplications from root to tips. When duplicated taxa are found between two child clades at a bifurcating node, the clade containing the smaller number of taxa is cut off.
+
 
 
 
