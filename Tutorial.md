@@ -396,7 +396,7 @@ Open the output directory `15_pruned_MI`. Here you will see a number of tree typ
 
 - `*.MIortho1.tre`, `*.MIortho2.tre`, etc. These trees are produced by iteratively cutting out the subtree with the highest number of taxa without taxon duplication. 
 
-For example, for the input tree for gene `6139` as shown above for the MO approach, the Maximum Inclusion method has extracted both the clade in the red box and the green box, producing the trees `6139_1.MIortho1.tre` (green box) and `6139_1.MIortho2.tre` (red box). Note that the outgroup sequences are present in tree `6139_1.MIortho1.tre`:
+For example, for the input tree for gene `6139` as shown above for the MO approach, the Maximum Inclusion method has extracted both the clade in the red box and the green box, producing the trees `6139_1.MIortho1.tre` (green box) and `6139_1.MIortho2.tre` (red box). Note that the outgroup sequences `80974.0` and `80973` are present in tree `6139_1.MIortho1.tre`:
 
 ![6139_MIortho1](https://user-images.githubusercontent.com/55370301/217719764-cbd4c085-8648-4ebe-9d1f-91df6e93f978.png)
 
@@ -409,9 +409,26 @@ For example, for the input tree for gene `6139` as shown above for the MO approa
 
 Open the output directory `16_pruned_RT`. Here you will see a number of tree types output by the Rooted subTrees paralogy resolution approach:
 
-- `*.inclade1.tre`. These trees are produced by iteratively searching for the subtree with the highest number of ingroup taxa, and cutting it out as a rooted tree based on the position of one or more of the defined outgroup taxa.
+- `*.inclade1`. These trees are produced by iteratively searching for the subtree with the highest number of ingroup taxa, and cutting it out as a rooted tree based on the position of one or more of the defined outgroup taxa.
 
 - `*.inclade1.ortho1.tre`, `*.inclade1.ortho2.tre`, etc. These trees are produced by examining the `inclade*.tre` subtrees described above,  and inferring gene duplications from root to tips. When duplicated taxa are found between two child clades at a bifurcating node, the clade containing the smaller number of taxa is cut off.
+
+Because the outgroups are monophyletic for all trees in this tutorial dataset, the `*.inclade*.tre` trees are simply the input tree with the outgroup sequences removed. For example, for gene `6462` the tree `6462_1.inclade1` looks like:
+
+!Link
+
+You'll see that the RT paralogy resolution apprach has recovered a single tree called `6462_1.inclade1.ortho1.tre`, containing nine tips (compared to the fifteen tips in tree `6462_1.inclade1`):
+
+!Link
+
+To understand why these tips were removed, imagine starting at the root of tree `6462_1.inclade1` and moving node-by-node towards the tips, trimming according to the following reasoning:
+
+  - Node #1: taxon `79688` occurs only once in the tree, and so it is not removed.  
+  - Node #2: taxon `79682` occurs in the tree twice (`79682.main` and `79682.0`); for the current node, the child clade containing the least number of taxa is removed. In this case the removed 'clade' contains only one taxon (`79682.main`); as this is beneath the default minimum number of taxa for a clade to be retained (four), the 'clade is discarded rather than being written to file. Note that this minimum taxa value can be changed using the parameter `--minimum_taxa`.
+  - Node #3: one of the child clades at this node contains taxa `79687` and `79686`; both this taxa also occur in the other child clade, and so the smaller child clade is removed. As above, it contains fewer than the minimum required number of taxa, so it it discarded.
+  - Node #4: one child clade contains the single taxon `79679`, which also occurs in the other child. The former child clade is removed and discarded.
+  - Node #5: the smaller child clade contains taxa `79689` and `79678`; taxon `79678` occurs in the larger child clade, and so the smaller clade is removed and discarded.
+  - Node #6: The remaining clade does not contain and repeated taxa, and is retained.          
 
 
 
