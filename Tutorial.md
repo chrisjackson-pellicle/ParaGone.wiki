@@ -423,12 +423,12 @@ You'll see that the RT paralogy resolution apprach has recovered a single tree c
 
 To understand why these tips were removed, imagine starting at the root of tree `6462_1.inclade1` and moving node-by-node towards the tips, trimming according to the following reasoning:
 
-  - **Node #1**: taxon `79688` occurs only once in the tree, and so it is not removed.  
-  - **Node #2**: taxon `79682` occurs in the tree twice (`79682.main` and `79682.0`); for the current node, the child clade containing the least number of taxa is removed. In this case the removed 'clade' contains only one taxon (`79682.main`); as this is beneath the default minimum number of taxa for a clade to be retained (four), the 'clade is discarded rather than being written to file. Note that this minimum taxa value can be changed using the parameter `--minimum_taxa`.
-  - **Node #3**: one of the child clades at this node contains taxa `79687` and `79686`; both this taxa also occur in the other child clade, and so the smaller child clade is removed. As above, it contains fewer than the minimum required number of taxa, so it it discarded.
-  - **Node #4**: one child clade contains the single taxon `79679`, which also occurs in the other child. The former child clade is removed and discarded.
-  - **Node #5**: the smaller child clade contains taxa `79689` and `79678`; taxon `79678` occurs in the larger child clade, and so the smaller clade is removed and discarded.
-  - **Node #6**: The remaining clade does not contain and repeated taxa, and is retained.          
+  - **Node 1**: taxon `79688` occurs only once in the tree, and so it is not removed.  
+  - **Node 2**: taxon `79682` occurs in the tree twice (`79682.main` and `79682.0`); for the current node, the child clade containing the least number of taxa is removed. In this case the removed 'clade' contains only one taxon (`79682.main`); as this is beneath the default minimum number of taxa for a clade to be retained (four), the 'clade is discarded rather than being written to file. Note that this minimum taxa value can be changed using the parameter `--minimum_taxa`.
+  - **Node 3**: one of the child clades at this node contains taxa `79687` and `79686`; both this taxa also occur in the other child clade, and so the smaller child clade is removed. As above, it contains fewer than the minimum required number of taxa, so it it discarded.
+  - **Node 4**: one child clade contains the single taxon `79679`, which also occurs in the other child. The former child clade is removed and discarded.
+  - **Node 5**: the smaller child clade contains taxa `79689` and `79678`; taxon `79678` occurs in the larger child clade, and so the smaller clade is removed and discarded.
+  - **Node 6**: The remaining clade does not contain and repeated taxa, and is retained.          
 
 
 
