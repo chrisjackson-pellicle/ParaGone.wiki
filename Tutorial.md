@@ -485,6 +485,6 @@ Note the flag `--keep_intermediate_files` in the command above. Without this fla
 
 This can be useful when you're running the pipeline on a HPC with a limit on the number of files that can be produced.
 
-The pipeline run is now complete! The final per-paralog alignments can be used in single-gene coalescent phylogenetic analyses (e.g. using Astral), or concatenated in to a supermatrix for analyses with e.g. IQ-TREE, BEAST etc.
+The pipeline run is now complete! The final paralog alignments can be used in single-gene coalescent phylogenetic analyses (e.g. using Astral), or concatenated in to a supermatrix for analyses with e.g. IQ-TREE, BEAST etc.
 
 
