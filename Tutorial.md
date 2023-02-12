@@ -431,6 +431,7 @@ To understand why these tips were removed, imagine starting at the root of tree 
   - **Node 6**: The remaining clade does not contain and repeated taxa, and is retained.          
 
 
+Information on the tips/clades that were removed can also be found in the log file for the step, located at `00_logs_and_reports-> logs -> prune_paralogs_<date_time>.log`. 
 
 
 
