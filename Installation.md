@@ -64,11 +64,11 @@ You should then be able to run the command `paragone` or `paragone --help`.
     * [ete3](http://etetoolkit.org/)
     * [biopython](http://biopython.org/wiki/Main_Page) 1.79 or later
     
-* [MAFFT](link)
-* [ClustalOmega](link) 
-* [HmmCleaner.pl](https://metacpan.org/dist/Bio-MUST-Apps-HmmCleaner/view/bin/HmmCleaner.pl)
-* [Trimal](link)
-* [IQTREE](link)  
-* [FastTree](link). The conda install can be found [here](link).
+* [MAFFT](https://mafft.cbrc.jp/alignment/software/)
+* [ClustalOmega](http://www.clustal.org/omega/) 
+* [HmmCleaner.pl](https://metacpan.org/dist/Bio-MUST-Apps-HmmCleaner/view/bin/HmmCleaner.pl). A conda install can be found [here](https://anaconda.org/chrisjackson-pellicle/hmmcleaner)
+* [Trimal](http://trimal.cgenomics.org/downloads)
+* [IQTREE](http://www.iqtree.org/)  
+* [FastTreeMP](http://www.microbesonline.org/fasttree/#Install).
 
 
