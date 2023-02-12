@@ -29,7 +29,9 @@ tar -zxvf test_dataset.tar.gz
 The extracted directory `test_dataset` contains the following folder and files:
 
 
-- **`paralog_input`** is a folder containing `*.fasta` files for eight genes, named `4527`, `4932`, `4992`, `5620`, `6139`, `6462`, `6717` and `7128`. Each file contains one or more paralog nucleotide sequences for up to eleven taxa, as output by the HybPiper command `hybpiper paralog_retriever`. These taxa comprise ten ingroup samples, as well as one outgroup sample (see below more details on the outgroup sample). 
+- **`paralog_input`** is a folder containing `*.fasta` files for eight genes from the [Angiosperms353](https://academic.oup.com/sysbio/article/68/4/594/5237557) data set, named `4527`, `4932`, `4992`, `5620`, `6139`, `6462`, `6717` and `7128`. 
+   
+  Each file contains one or more paralog sequences for up to eleven taxa, as output by the HybPiper command [`hybpiper paralog_retriever`](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters#50-hybpiper-paralog_retriever). These taxa include ten ingroup samples, as well as one outgroup sample (see below more details on the outgroup sample). 
 The taxon names are: `79678`, `79679`, `79682`, `79683`, `79684`, `79685`, `79686`, `79687`, `79688`, and `79689` and `80974`. 
 
   For example, the file `4724_paralogs_all.fasta` contains the sequences :
@@ -38,15 +40,15 @@ The taxon names are: `79678`, `79679`, `79682`, `79683`, `79684`, `79685`, `7968
   >79688
   GAGAGAGTGGCTGTGTTGGTTATTGGAGGAGGGGGAAGGGAGCACGCGCTTTGTTACGCTTTGAAACGGTCTCCTTCCTG
   TGACGCTGTGTTCTGCGCACCTGGAAACGCTGGAATTTCAAACTCTGGGGATGCCACGTGTATTGAGGACCTCGACATCT
-  ...etc
+  ...
   >79687.1
   GAGAGAGTGGCTGTGTTGGTTATTGGAGGAGGGGGAAGGGAGCACGCCCTTTGTTACGCTTTGAAACGGTCTCCTTCCTG
   TGACGCTGTGTTTTGCGCACCTGGAAATGCTGGAATTTCAAACTCTGGGGATGCGACGTGTATTGAGGACCTCAACATAT
-  ...etc
+  ...
   >79687.main
   GAGAGTGTGTCTGTGTTGGTTATTGGAGGAGGGGGAAGGGAGCACGCGCTTTGTTACGCTTTGAAACGGTCTCCTTCCTG
   TGACGCTGTGTTCTGCGCACCTGGAAACGCTGGAATTTCAAACTCTGGGGACGCGACGTGTATTGAGGACCTCGACATCT
-  ...etc
+  ...
   ```
 
   As can be seen, only a single sequence is present for taxon `79688`, whereas there are two sequences (putative paralogs) for taxon   `79687`. The `*.fasta` headers of these two sequences have the suffixes `.main` and `.1`; see the HybPiper [wiki](https://github.com/mossmatters/HybPiper/wiki/Paralogs) for more details.
@@ -58,14 +60,14 @@ The taxon names are: `79678`, `79679`, `79682`, `79683`, `79684`, `79685`, `7968
   >80973-4527
   GAAAGAGTCAACGTGTTGGTTATTGGAGGTGGTGGAAGAGAACACGCCCTTTGTTACGCTCTAAAGCGATCTCCTTCGTG
   TGATGCTGTGTTTTGTGCCCCGGGAAATGCCGGAATTTCAAGTTCAGGTGATGCGACTTGCATCGAGAATGTAAACATCT
-  ...etc
+  ...
   >80973-4932
   GACAACTCTGTTTCTGACATGCTAATGGATTCATTCGGGAGATTACACACATATTTAAGAATTTCATTGACAGAGCGATG
   CAATTTGAGATGCAAGTATTGTATGCCCGATGAAGGCGTACAACTCACTCCAAAGCCCGAGCTTCTCTCCACTAATGAGA
-  ...etc
+  ...
   ```
 
-  Note that when running ParaGone on your own data, it's fine if the external outgroups file contains multiple outgroup sequences for each gene, originating from different outgroup taxa.
+  Note that when running ParaGone on your own data, it's fine if the external outgroups file contains multiple outgroup sequences for each gene, originating from different outgroup taxa (e.g. sequences with names `taxon1-gene01`, `taxon2-gene01` etc.).
 
 - **`run_paragone_test_dataset.sh`** is a shell script. It contains the example commands we will cover in this tutorial. The script can be run from within the `test_dataset` directory simply by typing:
 
@@ -80,7 +82,7 @@ The taxon names are: `79678`, `79679`, `79682`, `79683`, `79684`, `79685`, `7968
 
 ## Running ParaGone
 
-The full ParaGone pipeline can by run with a single command (see [here](https://github.com/chrisjackson-pellicle/ParaGone/wiki/Full-pipeline-parameters#70-paragone-full_pipeline)). Alternatively, if you would like to run the pipeline in stages, you can use six consecutive commands. This latter approach can be useful e.g. when running the pipeline on a HPC cluster, where wall time is a limitation. This tutorial will describe the stage-by-stage method of running the pipeline.   
+The full ParaGone pipeline can by run with a single command (see [here](https://github.com/chrisjackson-pellicle/ParaGone/wiki/Full-pipeline-parameters#70-paragone-full_pipeline)). Alternatively, if you would like to run the pipeline in stages, you can use six consecutive commands. This latter approach can be useful e.g. when running the pipeline on a HPC cluster, where wall time is a limitation. This tutorial will describe the step-by-step method of running the pipeline.   
 
 ParaGone requires a folder of `*.fasta` files as input. Each `*.fasta` file should contain paralog sequences for a single gene, for all ingroup samples of interest. 
 
@@ -93,13 +95,13 @@ In addition to ingroup samples, some of the paralogy resolution algorithms imple
 Either 'internal' or 'external' outgroup sequences can be specified, or both. This tutorial uses a file of 'external' outgroup sequences (from a single taxon, `80973`) called `external_outgroups.fasta`. In addition, taxon `80974` in the input paralog files is specified as an 'internal' outgroup.
 
 
-**Reducing ParaGone run time:** For the time-consuming alignment and tree generation stages of the pipeline, ParaGone can process multiple alignments/trees concurrently. This is controlled by the parameters `--pool` and `--threads`, both of which take an integer as an argument (e.g. `--pool 2`). The integer provided corresponds to the number of CPUs/threads to use, and should be calculated based on the number of CPUs/threads available on your computer, or the proportion of available CPUs/threads you would like to use. The `--pool` value corresponds to the number of alignments (MAFFT) or trees (IQ-TREE or FastTree) to run concurrently, whereas the `--threads` value corresponds to the number of CPUs/threads used by each concurrent process. For example, if you would like to use a maximum of 10 CPUs/threads, you could provide the options `--pool 5 --threads 2`. This will run 5 alignments/trees concurrently, which each alignment/tree process using 2 threads. Note that in the tutorial commands below we are specifying `--pool 1 --threads 1`, meaning that only one alignment/tree will be run at a time, using a single thread. These are also the default values.
+**Reducing ParaGone run time:** For the time-consuming alignment and tree generation stages of the pipeline, ParaGone can process multiple alignments/trees concurrently. This is controlled by the parameters `--pool` and `--threads`, both of which take an integer as an argument (e.g. `--pool 2`). The integer corresponds to the number of CPUs/threads to use, and should be calculated based on the number of CPUs/threads available on your computer, or the proportion of available CPUs/threads you would like to use. The `--pool` value corresponds to the number of alignments (MAFFT) or trees (IQ-TREE or FastTree) to run concurrently, whereas the `--threads` value corresponds to the number of CPUs/threads used by each concurrent process. For example, if you would like to use a maximum of 10 CPUs/threads, you could provide the options `--pool 5 --threads 2`. This will run 5 alignments/trees concurrently, which each alignment/tree process using 2 threads. Note that in the tutorial commands below we are specifying `--pool 1 --threads 1`, meaning that only one alignment/tree will be run at a time, using a single thread. These are also the default values.
 
  
 
 ### Step 1: checking input files and aligning paralogs
 
-In the first step of the pipeline the input files are checked, file and sequence names are sanitised, and the per-gene outgroup coverage is assessed. Then, the paralog `*.fasta` files are aligned using `MAFFT`, and the terminal ends of each alignment are trimmed using `trimal` to remove poorly aligned regions. Finally, any poorly aligned regions within each sequence (due to e.g. assembly errors) are removed using [HmmCleaner.pl](https://bmcecolevol.biomedcentral.com/articles/10.1186/s12862-019-1350-2).
+In the first step of the pipeline the input files are checked, file and sequence names are sanitised, and outgroup coverage is assessed for each gene. Then, the paralog `*.fasta` files are aligned using `MAFFT`, and the terminal ends of each alignment are trimmed using [`trimal`](http://trimal.cgenomics.org/) to remove poorly aligned regions. Finally, any poorly aligned regions within each sequence (e.g. due to assembly errors) are removed using [`HmmCleaner.pl`](https://bmcecolevol.biomedcentral.com/articles/10.1186/s12862-019-1350-2).
 
 From within the `test_dataset` directory, run the command:
 
@@ -120,20 +122,20 @@ The following folders will be produced:
 - **`04_alignments_trimmed_hmmcleaned`**
 
 
-...along with a log file under the `00_logs_and_reports/logs` directory:
+...along with the file 
+
+- **`external_outgroups_sanitised.fasta`**
+
+...and a log file under the `00_logs_and_reports/logs` directory:
 
 - **`check_and_align_<date_time>.log`**
 
 
-...and the file:
-
-- **`external_outgroups_sanitised.fasta`**
-
 If desired, you can check the alignments by opening them in an alignment viewer (Geneious, AliView, etc). 
 
-Take note of the output folder `00_logs_and_reports` - this is created in step one, and is also used by later steps of the pipeline to store log and report files. It contains two subfolders: `logs` and `reports`. The `logs` folder contains text `*.log` files that provide more detail and debugging information on a given pipeline step, whereas the `reports` folder contains reports generated by a given pipeline step in tab-separated-values (`*.tsv`) format. Note that not all pipeline steps write a report file; those that do are described below. 
+Take note of the output folder `00_logs_and_reports` - this is created here in step one on the pipeline, and is also used by later steps to store log and report files. It contains two subfolders: `logs` and `reports`. The `logs` folder contains text `*.log` files that provide more detail and debugging information on a given pipeline step, whereas the `reports` folder contains reports generated by a given pipeline step in tab-separated-values (`*.tsv`) format. Note that not all pipeline steps write a report file; those that do are described below. 
 
-Importantly, after running step one you should check the outgroup coverage report, located at `00_logs_and_reports -> reports -> outgroup_coverage_report.tsv`. Open the file in a spreadsheet program (Excel, Numbers, Calc, etc.) and check that your per-gene outgroup coverage is as expected. For this test dataset, the `outgroup_coverage_report.tsv` file contains:
+Importantly, after running step one you should check the outgroup coverage report, located at `00_logs_and_reports -> reports -> outgroup_coverage_report.tsv`. Open the file in a spreadsheet program (Excel, Numbers, Calc, etc.) and check that the outgroup coverage for each gene is as expected. For this test dataset, the `outgroup_coverage_report.tsv` file contains:
 
 
 Gene_name | Internal_outgroup_taxa | External_outgroup_taxa
@@ -147,7 +149,9 @@ Gene_name | Internal_outgroup_taxa | External_outgroup_taxa
 7128 | 80974 | 80973
 6462 | 80974 | 80973
 
-As can be seen, each gene has an outgroup sequence from the 'internal' taxon specified (`80974`) and from the external fasta file (`80973`). **Note** that for the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroup(s) **will be skipped**.
+As can be seen, each gene has an outgroup sequence from the 'internal' taxon specified (`80974`) and from the external fasta file (`80973`). 
+
+**Note:** for the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroup(s) **will be skipped**.
 
 
 ### Step 2: phylogenetic trees from alignments
@@ -160,19 +164,18 @@ From within the `test_dataset` directory, run the command:
 paragone alignment_to_tree 04_alignments_trimmed_hmmcleaned --use_fasttree --pool 1 --threads 1
 ```
 
-**Note:** if you had chosen not to trim or clean the alignments in step one (using optional flags `--no_trimming` and/or `--no_cleaning`), your alignments file might be called `02_alignments`, `03_alignments_trimmed` or `04_alignments_cleaned`. In such cases, provide this folder name in place of `04_alignments_trimmed_hmmcleaned` in the command above.
+**Note:** if you had chosen not to trim or clean the alignments in step one (using optional flags `--no_trimming` and/or `--no_cleaning`), your alignments folder might be called `02_alignments`, `03_alignments_trimmed` or `04_alignments_cleaned`. In these cases, provide this folder name in place of `04_alignments_trimmed_hmmcleaned` in the command above.
 
 
-The following folder will be produced:
+The following folder will be generated:
 
 - **`05_trees_pre_quality_control`**
-
 
 ...along with a log file under the existing `00_logs_and_reports/logs` directory:
 
 - **`alignment_to_tree_<date_time>.log`**
 
-The trees can be viewed in a viewing program such as FigTree. Before they are analysed using paralogy-resolution algorithms, we need to apply some cleaning and quality control steps.
+The trees can be viewed in a viewing program such as [FigTree](http://tree.bio.ed.ac.uk/software/figtree/). Before they are analysed using paralogy-resolution algorithms, we need to apply some cleaning and quality control steps.
 
 
 ### Step 3: tree QC and sequence extraction
@@ -215,11 +218,9 @@ The following folders will be produced:
 
 - **`09_sequences_from_qc_trees`**
 
-
 ...along with a log file under the existing `00_logs_and_reports/logs` directory:
 
 - **`qc_trees_and_extract_fasta_<date_time>.log`**
-
 
 ...and several report files under the existing `00_logs_and_reports/reports` directory:
 
