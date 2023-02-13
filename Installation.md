@@ -30,7 +30,7 @@ conda activate paragone
 conda install -c chrisjackson-pellicle paragone
 ```
 
-Alternatively, you can create the environment and install HybPiper with a single command, then activate the environment:
+Alternatively, you can create the environment and install ParaGone with a single command, then activate the environment:
 
 ```
 conda create -n paragone -c chrisjackson-pellicle paragone
