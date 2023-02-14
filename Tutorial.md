@@ -34,7 +34,7 @@ The extracted directory `test_dataset` contains the following folder and files:
   Each file contains one or more paralog sequences for up to eleven taxa, as output by the HybPiper command [`hybpiper paralog_retriever`](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters#50-hybpiper-paralog_retriever). These taxa include ten ingroup samples, as well as one outgroup sample (see below more details on the outgroup sample). 
 The taxon names are: `79678`, `79679`, `79682`, `79683`, `79684`, `79685`, `79686`, `79687`, `79688`, and `79689` and `80974`. 
 
-  For example, the file `4724_paralogs_all.fasta` contains the sequences :
+  For example, the file `4527_paralogs_all.fasta` contains the sequences :
 
   ```
   >79688
