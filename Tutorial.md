@@ -429,7 +429,7 @@ To understand why these tips were removed, imagine starting at the root of tree 
   - **Node 3**: one of the child clades at this node contains taxa `79687` and `79686`; both this taxa also occur in the other child clade, and so the smaller child clade is removed. As above, it contains fewer than the minimum required number of taxa, so it it discarded.
   - **Node 4**: one child clade contains the single taxon `79679`, which also occurs in the other child. The former child clade is removed and discarded.
   - **Node 5**: the smaller child clade contains taxa `79689` and `79678`; taxon `79678` occurs in the larger child clade, and so the smaller clade is removed and discarded.
-  - **Node 6**: The remaining clade does not contain and repeated taxa, and is retained.          
+  - **Node 6**: The remaining clade does not contain any repeated taxa, and is retained.          
 
 
 Information on the tips/clades that were removed can also be found in the log file for the step, located at `00_logs_and_reports-> logs -> prune_paralogs_<date_time>.log`. 
