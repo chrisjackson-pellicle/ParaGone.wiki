@@ -1,4 +1,4 @@
-*Documentation current for Paragone version 0.0.1rc*
+*Documentation current for Paragone version 0.0.3rc*
 
 ---
 
@@ -126,10 +126,13 @@ The following folders will be produced:
 
 - **`external_outgroups_sanitised.fasta`**
 
-...and a log file under the `00_logs_and_reports/logs` directory:
+...a log file under the `00_logs_and_reports/logs` directory:
 
 - **`check_and_align_<date_time>.log`**
 
+...and a report file under the `00_logs_and_reports/reports` directory:
+
+- **`outgroup_taxon_list.tsv`**
 
 If desired, you can check the alignments by opening them in an alignment viewer (Geneious, AliView, etc). 
 
@@ -152,6 +155,15 @@ Gene_name | Internal_outgroup_taxa | External_outgroup_taxa
 As can be seen, each gene has an outgroup sequence from the 'internal' taxon specified (`80974`) and from the external fasta file (`80973`). 
 
 **Note:** for the paralogy resolution algorithms MO, RT, and 1to1, any gene tree containing more than one tip for at least one taxon (i.e., putative paralogs) but no designated outgroup(s) **will be skipped**.
+
+The `outgroup_taxon_list.tsv` file produced in `00_logs_and_reports/reports` directory lists the outgroups specified at the command line, and whether they are 'internal' or external. For this test dataset, the file contains:
+
+
+INTERNAL_OUTGROUP | 80974
+EXTERNAL_OUTGROUP | 80973
+
+
+This information is read during step four below (`align_selected_and_tree`).
 
 
 ### Step 2: phylogenetic trees from alignments
@@ -193,8 +205,6 @@ This step removes long tip branches in trees, under the assumption that such bra
 #### Masking tree tips
 
 This step removes ('masks' using Yang and Smith terminology) all but one tip from monophyletic clades that contain multiple tips with the same taxon name. This is designed to retain only a single representative tip in cases where a tree contains alleles or close paralogs, as these would interfere with identification of paralogs later in the pipeline. The tip corresponding to the sequence with the greatest number of unambiguous characters is kept.
-
-Optionally, you can also remove ('mask') all but one representative tip in cases where identical tip names occur in a tree but are paraphyletic. Use the parameter `--mask_tips_remove_paraphyletic_tips` if you would like to do this. 
 
 #### Cutting deep paralogs
 
@@ -253,16 +263,16 @@ Here, you can see that a single tip (`79688`) was removed from the tree for gene
 The `trees_trimmed_masked_report.tsv` file contains:
 
 
-Tree name | Monophyletic tips removed ("masked") | Removed tip names | Paraphyletic tips removed ("masked") | Removed tip names | Masked trees < 4 taxa after masking mono | Masked trees < 4 taxa after masking para
--- | -- | -- | -- | -- | -- | --
-4932.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | 0 | N/A | N | N
-6717.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | 0 | N/A | N | N
-5620.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
-4992.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
-6462.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | 0 | N/A | N | N
-7128.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | 0 | N/A | N | N
-4527.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | 0 | N/A | N | N
-6139.aln.trimmed.hmm.fasta.treefile.tt | 2 | 80974.0; 80974.main | 0 | N/A | N | N
+Tree name | Monophyletic tips removed ("masked") | Removed tip names | Masked trees < 4 taxa after masking mono
+-- | -- | -- | --
+4932.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
+6717.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
+5620.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
+4992.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
+6462.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
+7128.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
+4527.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
+6139.aln.trimmed.hmm.fasta.treefile.tt | 2 | 80974.0; 80974.main | N
 
 
 You can see that the tree for gene `4932` contained a monophyletic clade with multiple tips for taxon `80974`, and that tip `80974.main` was retained because the corresponding sequence has the greatest number of non-ambiguous nucleotide characters. Again, note that taxon `80974` is an 'internal' outgroup in this tutorial dataset; because the sequences for `80974` were produced by the HybPiper command `hybpiper paralog_retriever`, there can be multiple `80974` sequences for a given gene. This is more clearly demonstrated in the case of gene `6139`, where two `80974` sequences were removed from a monophyletic `80974` clade.
