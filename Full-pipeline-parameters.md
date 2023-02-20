@@ -177,9 +177,6 @@ usage: paragone align_selected_and_tree [-h] [--pool POOL] [--threads THREADS]
                                         [--no_stitched_contigs]
                                         [--mafft_algorithm MAFFT_ALGORITHM]
                                         [--no_trimming]
-                                        [--external_outgroups_file EXTERNAL_OUTGROUPS_FILE]
-                                        [--external_outgroup EXTERNAL_OUTGROUPS]
-                                        [--internal_outgroup INTERNAL_OUTGROUPS]
                                         [--generate_bootstraps]
                                         [--use_fasttree] [--run_profiler]
                                         selected_alignment_directory
@@ -206,17 +203,6 @@ optional arguments:
                         Algorithm to use for mafft alignments. Default is:
                         auto
   --no_trimming         No not trim alignments using Trimal. Default is: False
-  --external_outgroups_file EXTERNAL_OUTGROUPS_FILE
-                        file in fasta format with additional outgroup
-                        sequences to add to each gene
-  --external_outgroup EXTERNAL_OUTGROUPS
-                        If one or more taxon names are provided, only use
-                        these sequences from the user-provided
-                        external_outgroups_file
-  --internal_outgroup INTERNAL_OUTGROUPS
-                        Taxon name to use as an internal outgroup (i.e.
-                        present in input paralog files). Note that this
-                        parameter can be specified one or more times.
   --generate_bootstraps
                         Create bootstraps for trees using UFBoot. Default is:
                         False
