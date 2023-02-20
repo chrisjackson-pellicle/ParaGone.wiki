@@ -101,9 +101,8 @@ optional arguments:
 
 **Additional information:**
 
-**`--gene_name_delimiter`**
+**`--gene_name_delimiter`**. Paragone takes output from the HybPiper command `hybpiper paralog_retriever`. The fasta files produced by this HybPiper command have file names such as `4527_paralogs_all.fasta`, where `4527` is the gene name. The fasta sequences within the files are labelled with taxon names only; ParaGone therefore identifies the gene for each paralog fasta file by splitting the filename based on the `--gene_name_delimiter` character (default is an underscore "_"), and taking the first field. Note that the number of fields to use for the gene name can be adjusted using the `--gene_name_field_num` parameter.
 
-ToDo
 
 **`--run_profiler`**
 
