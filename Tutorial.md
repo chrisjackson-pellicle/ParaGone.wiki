@@ -159,6 +159,8 @@ As can be seen, each gene has an outgroup sequence from the 'internal' taxon spe
 The `outgroup_taxon_list.tsv` file produced in `00_logs_and_reports/reports` directory lists the outgroups specified at the command line, and whether they are 'internal' or external. For this test dataset, the file contains:
 
 
+|   |   |
+|---|---|
 INTERNAL_OUTGROUP | 80974
 EXTERNAL_OUTGROUP | 80973
 
