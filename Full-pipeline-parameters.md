@@ -1,4 +1,4 @@
-*Documentation current for ParaGone version 0.0.1rc [IN PROGRESS]*
+*Documentation current for ParaGone version 0.0.3rc [IN PROGRESS]*
 
 ---
 
@@ -141,7 +141,6 @@ usage: paragone qc_trees_and_extract_fasta [-h] [--min_tips MIN_TIPS]
                                            [--trim_tips_relative_cutoff TRIM_TIPS_RELATIVE_CUTOFF]
                                            [--trim_tips_absolute_cutoff TRIM_TIPS_ABSOLUTE_CUTOFF]
                                            [--mask_tips_alignment_file_suffix MASK_TIPS_ALIGNMENT_FILE_SUFFIX]
-                                           [--mask_tips_remove_paraphyletic_tips]
                                            [--cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF]
                                            [--run_profiler]
                                            mask_tips_alignment_directory
@@ -164,8 +163,6 @@ optional arguments:
                         0.4
   --mask_tips_alignment_file_suffix MASK_TIPS_ALIGNMENT_FILE_SUFFIX
                         Suffix for alignment files. Default is: .fasta
-  --mask_tips_remove_paraphyletic_tips
-                        Remove paraphyletic tree tips. Default is: False
   --cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF
                         Internal branch length cutoff cutting tree. Default
                         is: 0.3
