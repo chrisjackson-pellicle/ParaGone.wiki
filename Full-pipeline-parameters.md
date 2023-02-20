@@ -289,7 +289,6 @@ usage: paragone full_pipeline [-h] [--gene_name_delimiter GENE_NAME_DELIMITER]
                               [--run_profiler] [--min_tips MIN_TIPS]
                               [--trim_tips_relative_cutoff TRIM_TIPS_RELATIVE_CUTOFF]
                               [--trim_tips_absolute_cutoff TRIM_TIPS_ABSOLUTE_CUTOFF]
-                              [--mask_tips_remove_paraphyletic_tips]
                               [--cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF]
                               [--cut_deep_paralogs_minimum_number_taxa CUT_DEEP_PARALOGS_MINIMUM_NUMBER_TAXA]
                               [--mo] [--mi] [--rt]
@@ -350,14 +349,9 @@ optional arguments:
   --trim_tips_absolute_cutoff TRIM_TIPS_ABSOLUTE_CUTOFF
                         Absolute cutoff for removing tree tips. Default is:
                         0.4
-  --mask_tips_remove_paraphyletic_tips
-                        Remove paraphyletic tree tips. Default is: False
   --cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF
                         Internal branch length cutoff cutting tree. Default
                         is: 0.3
-  --cut_deep_paralogs_minimum_number_taxa CUT_DEEP_PARALOGS_MINIMUM_NUMBER_TAXA
-                        Minimum number of taxa in tree for tree to be
-                        retained. Default is: 4
   --mo                  Run the Monophyletic Outgroups (MO) algorithm
   --mi                  Run the Maximum Inclusion (MI) algorithm
   --rt                  Run the RooTed ingroups (RT) algorithm
@@ -369,5 +363,4 @@ optional arguments:
   --keep_intermediate_files
                         Keep all intermediate files and folders. Default is:
                         False
-
 ```
