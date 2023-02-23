@@ -277,7 +277,7 @@ Tree name | Monophyletic tips removed ("masked") | Removed tip names | Masked tr
 6139.aln.trimmed.hmm.fasta.treefile.tt | 2 | 80974.0; 80974.main | N
 
 
-You can see that the tree for gene `4932` contained a monophyletic clade with multiple tips for taxon `80974`, and that tip `80974.main` was retained because the corresponding sequence has the greatest number of non-ambiguous nucleotide characters. Again, note that taxon `80974` is an 'internal' outgroup in this tutorial dataset; because the sequences for `80974` were produced by the HybPiper command `hybpiper paralog_retriever`, there can be multiple `80974` sequences for a given gene. This is more clearly demonstrated in the case of gene `6139`, where two `80974` sequences were removed from a monophyletic `80974` clade.
+You can see that the tree for gene `6717` contained a monophyletic clade with multiple tips for taxon `80974`, and that tip `80974.0` was retained because the corresponding sequence has the greatest number of non-ambiguous nucleotide characters. Again, note that taxon `80974` is an 'internal' outgroup in this tutorial dataset; because the sequences for `80974` were produced by the HybPiper command `hybpiper paralog_retriever`, there can be multiple `80974` sequences for a given gene. This is more clearly demonstrated in the case of gene `6139`, where two `80974` sequences were removed from a monophyletic `80974` clade.
 
 Finally, the `trees_trimmed_masked_cut_report.tsv` file contains:
 
