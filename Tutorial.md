@@ -130,9 +130,10 @@ The following folders will be produced:
 
 - **`check_and_align_<date_time>.log`**
 
-...and a report file under the `00_logs_and_reports/reports` directory:
+...and two report files under the `00_logs_and_reports/reports` directory:
 
 - **`outgroup_taxon_list.tsv`**
+- **`outgroup_coverage_report.tsv`**
 
 If desired, you can check the alignments by opening them in an alignment viewer (Geneious, AliView, etc). 
 
@@ -143,14 +144,15 @@ Importantly, after running step one you should check the outgroup coverage repor
 
 Gene_name | Internal_outgroup_taxa | External_outgroup_taxa
 -- | -- | --
-6717 | 80974 | 80973
+4527 | 80974 | 80973
+4932 | 80974 | 80973
 4992 | 80974 | 80973
 5620 | 80974 | 80973
-4932 | 80974 | 80973
 6139 | 80974 | 80973
-4527 | 80974 | 80973
-7128 | 80974 | 80973
 6462 | 80974 | 80973
+6717 | 80974 | 80973
+7128 | 80974 | 80973
+
 
 As can be seen, each gene has an outgroup sequence from the 'internal' taxon specified (`80974`) and from the external fasta file (`80973`). 
 
