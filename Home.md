@@ -1,7 +1,9 @@
+*Documentation current for ParaGone version 0.0.7rc [IN PROGRESS]*
+
 Welcome to the ParaGone wiki!
 
 
-ToDo: Updarte flowchart to match ParaGone refactor steps
+ToDo: Update flowchart to match ParaGone refactor steps
 
 
 

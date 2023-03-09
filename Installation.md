@@ -1,4 +1,4 @@
-*Documentation current for ParaGone version 0.0.3rc*
+*Documentation current for ParaGone version 0.0.7rc*
 
 ---
 
@@ -70,5 +70,6 @@ You should then be able to run the command `paragone` or `paragone --help`.
 * [Trimal](http://trimal.cgenomics.org/downloads)
 * [IQTREE](http://www.iqtree.org/)  
 * [FastTreeMP](http://www.microbesonline.org/fasttree/#Install)
+* [TreeShrink](https://github.com/uym2/TreeShrink)
 
 

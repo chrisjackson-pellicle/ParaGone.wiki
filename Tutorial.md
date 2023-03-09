@@ -1,4 +1,4 @@
-*Documentation current for Paragone version 0.0.3rc*
+*Documentation current for Paragone version 0.0.7rc*
 
 ---
 
@@ -198,11 +198,7 @@ In the third step of the pipeline a number of quality control and cleaning steps
 
 #### Trimming tree tips
 
-This step removes long tip branches in trees, under the assumption that such branches indicate sequence assembly or alignment errors. Two thresholds are used to identify long tip branches for removal: 
-
-1) A 'global' threshold. Any branch that is a tip and is longer than this threshold will be removed. This value can be changed using the parameter `--trim_tips_absolute_cutoff <float>`. The default value is 0.4.
-
-2) A 'relative' threshold. A tip is removed if it is more than 10 times longer than the average distance to tips seen in its sister clade, AND this distance is greater than the relative threshold. This relative threshold value can be changed using the parameter `--trim_tips_relative_cutoff <float>`. The default value is 0.2.
+This step used the program [TreeShrink](https://github.com/uym2/TreeShrink) to remove long tip branches in trees, under the assumption that such branches indicate sequence assembly or alignment errors. The stringency of the tip removal is adjusted using the TreeShrink parameter `--quantile`; ParaGone uses the default value of `0.05`, but this can be adjusted with the parameter `--treeshrink_q_value`.
 
 #### Masking tree tips
 

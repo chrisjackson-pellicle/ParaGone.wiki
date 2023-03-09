@@ -1,4 +1,4 @@
-*Documentation current for ParaGone version 0.0.1rc [IN PROGRESS]*
+*Documentation current for ParaGone version xxx [IN PROGRESS]*
 
 ---
 

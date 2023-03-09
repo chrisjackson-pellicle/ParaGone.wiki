@@ -1,4 +1,4 @@
-*Documentation current for ParaGone version 0.0.3rc [IN PROGRESS]*
+*Documentation current for ParaGone version 0.0.7rc [IN PROGRESS]*
 
 ---
 
@@ -10,6 +10,7 @@
   * [5.0 **`paragone prune_paralogs`**](#50-paragone-prune_paralogs)
   * [6.0 **`paragone final_alignments`**](#60-paragone-final_alignments)
   * [7.0 **`paragone full_pipeline`**](#70-paragone-full_pipeline)
+  * [8.0 **`paragone delete_intermediate_files`**](#80-paragone-delete_intermediate_files)
 
 
 This page provides the full options and parameters for each subcommand, along with additional explanations and links where necessary. The available subcommands can be viewed using the command `paragone --help` :
@@ -17,7 +18,7 @@ This page provides the full options and parameters for each subcommand, along wi
 ```
 usage: paragone [-h] [--version]  ...
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   --version, -v         Print the ParaGone version number.
 
@@ -38,6 +39,8 @@ Subcommands for paragone:
                         strip names of paralog designations (e.g. .main, .0, .1 etc);
                         perform final alignments
     full_pipeline       Run all steps of the ParaGone pipeline.
+    delete_intermediate_files
+                        Deletes all intermediate files and folders after the full pipline has been run
 
 To view parameters and help for a subcommand, use e.g. "check_and_align --help"
 ```
@@ -53,16 +56,16 @@ usage: paragone check_and_align [-h]
                                 [--external_outgroup EXTERNAL_OUTGROUPS]
                                 [--internal_outgroup INTERNAL_OUTGROUPS]
                                 [--pool POOL] [--threads THREADS]
-                                [--no_stitched_contigs]
+                                [--use_clustal]
                                 [--mafft_algorithm MAFFT_ALGORITHM]
-                                [--no_trimming] [--no_cleaning]
-                                [--run_profiler]
+                                [--mafft_adjustdirection] [--no_trimming]
+                                [--no_cleaning] [--run_profiler]
                                 gene_fasta_directory
 
 positional arguments:
   gene_fasta_directory  Directory contains fasta files with paralog sequences
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   --gene_name_delimiter GENE_NAME_DELIMITER
                         Delimiter in paralog filename to extract gene name.
@@ -86,12 +89,21 @@ optional arguments:
                         1
   --threads THREADS     Number of threads to use for each concurrent
                         alignment. Default is: 1
-  --no_stitched_contigs
-                        If specified, realign mafft alignments with clustal
-                        omega. Default is: False
+  --use_clustal         If specified, alignments are performed using Clustal
+                        Omega rather than MAFFT. If the flag "--
+                        mafft_adjustdirection" is also provided, alignments
+                        are performed with MAFFT first, followed by
+                        realignment using with Clustal Omega. Default is:
+                        False
   --mafft_algorithm MAFFT_ALGORITHM
-                        Algorithm to use for mafft alignments. Default is:
+                        Algorithm to use for MAFFT alignments. Default is:
                         auto
+  --mafft_adjustdirection
+                        Allow MAFFT to generate reverse complement sequences,
+                        as necessary, and align them together with the
+                        remaining sequences. Note that the first sequence is
+                        assumed to be in the correct orientation. Default is:
+                        False
   --no_trimming         No not trim alignments using Trimal. Default is: False
   --no_cleaning         No not clean alignments using HmmCleaner.pl. Default
                         is: False
@@ -138,8 +150,7 @@ optional arguments:
 
 ```
 usage: paragone qc_trees_and_extract_fasta [-h] [--min_tips MIN_TIPS]
-                                           [--trim_tips_relative_cutoff TRIM_TIPS_RELATIVE_CUTOFF]
-                                           [--trim_tips_absolute_cutoff TRIM_TIPS_ABSOLUTE_CUTOFF]
+                                           [--treeshrink_q_value TREESHRINK_Q_VALUE]
                                            [--mask_tips_alignment_file_suffix MASK_TIPS_ALIGNMENT_FILE_SUFFIX]
                                            [--cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF]
                                            [--run_profiler]
@@ -149,18 +160,15 @@ positional arguments:
   mask_tips_alignment_directory
                         directory containing original fasta alignment files
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   --min_tips MIN_TIPS   The minimum number of tips in a tree after
                         trimming/masking tips or pruning deep paralogs; if
                         below this value, no output tree is written. Default
                         is: 4
-  --trim_tips_relative_cutoff TRIM_TIPS_RELATIVE_CUTOFF
-                        Relative cutoff for removing tree tips. Default is:
-                        0.2
-  --trim_tips_absolute_cutoff TRIM_TIPS_ABSOLUTE_CUTOFF
-                        Absolute cutoff for removing tree tips. Default is:
-                        0.4
+  --treeshrink_q_value TREESHRINK_Q_VALUE
+                        q value for TreeShrink; the quantile(s) to set
+                        threshold. Default is: 0.2
   --mask_tips_alignment_file_suffix MASK_TIPS_ALIGNMENT_FILE_SUFFIX
                         Suffix for alignment files. Default is: .fasta
   --cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF
@@ -174,7 +182,7 @@ optional arguments:
 
 ```
 usage: paragone align_selected_and_tree [-h] [--pool POOL] [--threads THREADS]
-                                        [--no_stitched_contigs]
+                                        [--use_clustal]
                                         [--mafft_algorithm MAFFT_ALGORITHM]
                                         [--no_trimming]
                                         [--generate_bootstraps]
@@ -190,17 +198,20 @@ positional arguments:
                         directory containing quality controlled alignment
                         files
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   --pool POOL           Number of alignments/trees to run concurrently.
                         Default is: 1
   --threads THREADS     Number of threads to use for each concurrent
                         alignment/tree. Default is: 1
-  --no_stitched_contigs
-                        If specified, realign mafft alignments with clustal
-                        omega. Default is: False
+  --use_clustal         If specified, alignments are performed using Clustal
+                        Omega rather than MAFFT. If the flag "--
+                        mafft_adjustdirection" is also provided, alignments
+                        are performed with MAFFT first, followed by
+                        realignment using with Clustal Omega. Default is:
+                        False
   --mafft_algorithm MAFFT_ALGORITHM
-                        Algorithm to use for mafft alignments. Default is:
+                        Algorithm to use for MAFFT alignments. Default is:
                         auto
   --no_trimming         No not trim alignments using Trimal. Default is: False
   --generate_bootstraps
@@ -216,12 +227,9 @@ optional arguments:
 ```
 usage: paragone prune_paralogs [-h] [--mo] [--mi] [--rt]
                                [--minimum_taxa MINIMUM_TAXA]
-                               [--ignore_1to1_orthologs]
-                               [--relative_tip_cutoff RELATIVE_TIP_CUTOFF]
-                               [--absolute_tip_cutoff ABSOLUTE_TIP_CUTOFF]
-                               [--run_profiler]
+                               [--ignore_1to1_orthologs] [--run_profiler]
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   --mo                  Run the Monophyletic Outgroups (MO) algorithm
   --mi                  Run the Maximum Inclusion (MI) algorithm
@@ -231,10 +239,6 @@ optional arguments:
   --ignore_1to1_orthologs
                         Output 1to1 orthologs, i.e. trees with no paralogs.
                         Default is: False
-  --relative_tip_cutoff RELATIVE_TIP_CUTOFF
-                        Relative tip cut-off threshold. Default is: 0.2
-  --absolute_tip_cutoff ABSOLUTE_TIP_CUTOFF
-                        Absolute tip cut-off threshold. Default is: 0.4
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
 ```
@@ -244,12 +248,12 @@ optional arguments:
 
 ```
 usage: paragone final_alignments [-h] [--mo] [--mi] [--rt] [--pool POOL]
-                                 [--threads THREADS] [--no_stitched_contigs]
+                                 [--threads THREADS] [--use_clustal]
                                  [--mafft_algorithm MAFFT_ALGORITHM]
                                  [--no_trimming] [--run_profiler]
                                  [--keep_intermediate_files]
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   --mo                  Run the Monophyletic Outgroups (MO) algorithm
   --mi                  Run the Maximum Inclusion (MI) algorithm
@@ -258,11 +262,14 @@ optional arguments:
                         1
   --threads THREADS     Number of threads to use for each concurrent
                         alignment. Default is: 1
-  --no_stitched_contigs
-                        If specified, realign mafft alignments with clustal
-                        omega. Default is: False
+  --use_clustal         If specified, alignments are performed using Clustal
+                        Omega rather than MAFFT. If the flag "--
+                        mafft_adjustdirection" is also provided, alignments
+                        are performed with MAFFT first, followed by
+                        realignment using with Clustal Omega. Default is:
+                        False
   --mafft_algorithm MAFFT_ALGORITHM
-                        Algorithm to use for mafft alignments. Default is:
+                        Algorithm to use for MAFFT alignments. Default is:
                         auto
   --no_trimming         No not trim alignments using Trimal. Default is: False
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
@@ -282,15 +289,14 @@ usage: paragone full_pipeline [-h] [--gene_name_delimiter GENE_NAME_DELIMITER]
                               [--external_outgroup EXTERNAL_OUTGROUPS]
                               [--internal_outgroup INTERNAL_OUTGROUPS]
                               [--pool POOL] [--threads THREADS]
-                              [--no_stitched_contigs]
+                              [--use_clustal]
                               [--mafft_algorithm MAFFT_ALGORITHM]
-                              [--no_trimming] [--no_cleaning]
-                              [--generate_bootstraps] [--use_fasttree]
-                              [--run_profiler] [--min_tips MIN_TIPS]
-                              [--trim_tips_relative_cutoff TRIM_TIPS_RELATIVE_CUTOFF]
-                              [--trim_tips_absolute_cutoff TRIM_TIPS_ABSOLUTE_CUTOFF]
+                              [--no_trimming] [--mafft_adjustdirection]
+                              [--no_cleaning] [--generate_bootstraps]
+                              [--use_fasttree] [--run_profiler]
+                              [--min_tips MIN_TIPS]
+                              [--treeshrink_q_value TREESHRINK_Q_VALUE]
                               [--cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF]
-                              [--cut_deep_paralogs_minimum_number_taxa CUT_DEEP_PARALOGS_MINIMUM_NUMBER_TAXA]
                               [--mo] [--mi] [--rt]
                               [--minimum_taxa MINIMUM_TAXA]
                               [--ignore_1to1_orthologs]
@@ -300,7 +306,7 @@ usage: paragone full_pipeline [-h] [--gene_name_delimiter GENE_NAME_DELIMITER]
 positional arguments:
   gene_fasta_directory  Directory contains fasta files with paralog sequences
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   --gene_name_delimiter GENE_NAME_DELIMITER
                         Delimiter in paralog filename to extract gene name.
@@ -324,13 +330,22 @@ optional arguments:
                         1
   --threads THREADS     Number of threads to use for each concurrent
                         alignment. Default is: 1
-  --no_stitched_contigs
-                        If specified, realign mafft alignments with clustal
-                        omega. Default is: False
+  --use_clustal         If specified, alignments are performed using Clustal
+                        Omega rather than MAFFT. If the flag "--
+                        mafft_adjustdirection" is also provided, alignments
+                        are performed with MAFFT first, followed by
+                        realignment using with Clustal Omega. Default is:
+                        False
   --mafft_algorithm MAFFT_ALGORITHM
-                        Algorithm to use for mafft alignments. Default is:
+                        Algorithm to use for MAFFT alignments. Default is:
                         auto
   --no_trimming         No not trim alignments using Trimal. Default is: False
+  --mafft_adjustdirection
+                        Allow MAFFT to generate reverse complement sequences,
+                        as necessary, and align them together with the
+                        remaining sequences. Note that the first sequence is
+                        assumed to be in the correct orientation. Default is:
+                        False
   --no_cleaning         No not clean alignments using HmmCleaner.pl. Default
                         is: False
   --generate_bootstraps
@@ -343,12 +358,9 @@ optional arguments:
                         trimming/masking tips or pruning deep paralogs; if
                         below this value, no output tree is written. Default
                         is: 4
-  --trim_tips_relative_cutoff TRIM_TIPS_RELATIVE_CUTOFF
-                        Relative cutoff for removing tree tips. Default is:
-                        0.2
-  --trim_tips_absolute_cutoff TRIM_TIPS_ABSOLUTE_CUTOFF
-                        Absolute cutoff for removing tree tips. Default is:
-                        0.4
+  --treeshrink_q_value TREESHRINK_Q_VALUE
+                        q value for TreeShrink; the quantile(s) to set
+                        threshold. Default is: 0.2
   --cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF
                         Internal branch length cutoff cutting tree. Default
                         is: 0.3
@@ -363,4 +375,16 @@ optional arguments:
   --keep_intermediate_files
                         Keep all intermediate files and folders. Default is:
                         False
+```
+
+
+## 8.0 **`paragone delete_intermediate_files`**
+
+```
+usage: paragone delete_intermediate_files [-h] [--run_profiler]
+
+options:
+  -h, --help      show this help message and exit
+  --run_profiler  If supplied, run the subcommand using cProfile. Saves a
+                  *.csv file of results
 ```
