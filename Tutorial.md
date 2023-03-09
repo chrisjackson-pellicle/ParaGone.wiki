@@ -130,9 +130,10 @@ The following folders will be produced:
 
 - **`check_and_align_<date_time>.log`**
 
-...and a report file under the `00_logs_and_reports/reports` directory:
+...and two report files under the `00_logs_and_reports/reports` directory:
 
 - **`outgroup_taxon_list.tsv`**
+- **`outgroup_coverage_report.tsv`**
 
 If desired, you can check the alignments by opening them in an alignment viewer (Geneious, AliView, etc). 
 
@@ -143,14 +144,15 @@ Importantly, after running step one you should check the outgroup coverage repor
 
 Gene_name | Internal_outgroup_taxa | External_outgroup_taxa
 -- | -- | --
-6717 | 80974 | 80973
+4527 | 80974 | 80973
+4932 | 80974 | 80973
 4992 | 80974 | 80973
 5620 | 80974 | 80973
-4932 | 80974 | 80973
 6139 | 80974 | 80973
-4527 | 80974 | 80973
-7128 | 80974 | 80973
 6462 | 80974 | 80973
+6717 | 80974 | 80973
+7128 | 80974 | 80973
+
 
 As can be seen, each gene has an outgroup sequence from the 'internal' taxon specified (`80974`) and from the external fasta file (`80973`). 
 
@@ -246,14 +248,14 @@ If you open the `trees_trimmed_report.tsv` in a spreadsheet program, you'll see 
 
 Tree name | Tips removed > absolute cutoff | Tip names | Tips removed > relative cutoff | Tip names | Trimmed trees > 4 taxa | Trimmed trees < 4 taxa
 -- | -- | -- | -- | -- | -- | --
-6462.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
-6717.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
-4992.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
-7128.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
-6139.aln.trimmed.hmm.fasta.treefile | 1 | 79688 | 0 | N/A | Y | N
-5620.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
 4527.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
 4932.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
+4992.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
+5620.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
+6139.aln.trimmed.hmm.fasta.treefile | 1 | 79688 | 0 | N/A | Y | N
+6462.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
+6717.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
+7128.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
 
 
 Here, you can see that a single tip (`79688`) was removed from the tree for gene `6139`, as it was above the specified absolute cutoff value of `0.1`. In addition, tip `80974` was removed for genes `4992`, `7128` and `5620`. Note that `80974` is an outgroup taxon; don't worry about it being removed here, as the corresponding sequence will be added back in to alignments in step four below.
@@ -263,31 +265,31 @@ The `trees_trimmed_masked_report.tsv` file contains:
 
 Tree name | Monophyletic tips removed ("masked") | Removed tip names | Masked trees < 4 taxa after masking mono
 -- | -- | -- | --
-4932.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
-6717.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
-5620.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
-4992.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
-6462.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
-7128.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
 4527.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
+4932.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
+4992.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
+5620.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
 6139.aln.trimmed.hmm.fasta.treefile.tt | 2 | 80974.0; 80974.main | N
+6462.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
+6717.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
+7128.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
 
 
-You can see that the tree for gene `4932` contained a monophyletic clade with multiple tips for taxon `80974`, and that tip `80974.main` was retained because the corresponding sequence has the greatest number of non-ambiguous nucleotide characters. Again, note that taxon `80974` is an 'internal' outgroup in this tutorial dataset; because the sequences for `80974` were produced by the HybPiper command `hybpiper paralog_retriever`, there can be multiple `80974` sequences for a given gene. This is more clearly demonstrated in the case of gene `6139`, where two `80974` sequences were removed from a monophyletic `80974` clade.
+You can see that the tree for gene `6717` contained a monophyletic clade with multiple tips for taxon `80974`, and that tip `80974.0` was retained because the corresponding sequence has the greatest number of non-ambiguous nucleotide characters. Again, note that taxon `80974` is an 'internal' outgroup in this tutorial dataset; because the sequences for `80974` were produced by the HybPiper command `hybpiper paralog_retriever`, there can be multiple `80974` sequences for a given gene. This is more clearly demonstrated in the case of gene `6139`, where two `80974` sequences were removed from a monophyletic `80974` clade.
 
 Finally, the `trees_trimmed_masked_cut_report.tsv` file contains:
 
 
 Tree_name | Num subtrees retained after cutting | Num subtrees discarded after cutting | Number of subtrees discarded after cutting as < 4 taxa
 -- | -- | -- | --
-6717.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+4527.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
 4932.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
-7128.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
-6139.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
-6462.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
 4992.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
 5620.aln.trimmed.hmm.fasta.treefile.tt.mm | 2 | 0 | 0
-4527.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+6139.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+6462.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+6717.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+7128.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
   |   |   |  
 Tree_name | Subtree discarded after cutting | Reason |  
 
@@ -441,8 +443,6 @@ To understand why these tips were removed, imagine starting at the root of tree 
 
 
 Information on the tips/clades that were removed can also be found in the log file for the step, located at `00_logs_and_reports-> logs -> prune_paralogs_<date_time>.log`. 
-
-
 
 
 ### Step 6: final alignments
