@@ -215,7 +215,7 @@ After these three steps have been applied, the fasta sequences corresponding to 
 From within the `test_dataset` directory, run the command:
 
 ```
-paragone qc_trees_and_extract_fasta 04_alignments_trimmed_hmmcleaned --trim_tips_absolute_cutoff 0.1 --cut_deep_paralogs_internal_branch_length_cutoff 0.04
+paragone qc_trees_and_extract_fasta 04_alignments_trimmed_hmmcleaned --treeshrink_q_value 0.20 --cut_deep_paralogs_internal_branch_length_cutoff 0.04
 ```
 
 The following folders will be produced:
