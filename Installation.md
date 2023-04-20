@@ -67,7 +67,7 @@ You should then be able to run the command `paragone` or `paragone --help`.
 * [MAFFT](https://mafft.cbrc.jp/alignment/software/)
 * [ClustalOmega](http://www.clustal.org/omega/) 
 * [HmmCleaner.pl](https://metacpan.org/dist/Bio-MUST-Apps-HmmCleaner/view/bin/HmmCleaner.pl). A conda install can be found [here](https://anaconda.org/chrisjackson-pellicle/hmmcleaner).
-* [Trimal](http://trimal.cgenomics.org/downloads)
+* [Trimal](http://trimal.cgenomics.org/downloads) version 1.4
 * [IQTREE](http://www.iqtree.org/)  
 * [FastTreeMP](http://www.microbesonline.org/fasttree/#Install)
 * [TreeShrink](https://github.com/uym2/TreeShrink)
