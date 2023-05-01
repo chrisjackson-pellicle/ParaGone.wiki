@@ -225,15 +225,20 @@ options:
 ## 5.0 **`paragone prune_paralogs`**
 
 ```
-usage: paragone prune_paralogs [-h] [--mo] [--mi] [--rt]
+usage: paragone prune_paralogs [-h] [--mo] [--mi] [--rt] [--new_mo_algorithm]
                                [--minimum_taxa MINIMUM_TAXA]
                                [--ignore_1to1_orthologs] [--run_profiler]
+                               [--debug]
 
 options:
   -h, --help            show this help message and exit
   --mo                  Run the Monophyletic Outgroups (MO) algorithm
   --mi                  Run the Maximum Inclusion (MI) algorithm
   --rt                  Run the RooTed ingroups (RT) algorithm
+  --new_mo_algorithm    If pruning trees using the MO algorithm, use an
+                        updated ParaGone implementation rather than the
+                        original Yang and Smith 2014 implementation. Default
+                        is: False
   --minimum_taxa MINIMUM_TAXA
                         Minimum number of taxa required. Default is: 4
   --ignore_1to1_orthologs
@@ -241,6 +246,9 @@ options:
                         Default is: False
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
+  --debug               If supplied, log additional information when running
+                        the subcommand. This can make the log files much
+                        larger.
 ```
 
 
@@ -297,7 +305,7 @@ usage: paragone full_pipeline [-h] [--gene_name_delimiter GENE_NAME_DELIMITER]
                               [--min_tips MIN_TIPS]
                               [--treeshrink_q_value TREESHRINK_Q_VALUE]
                               [--cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF]
-                              [--mo] [--mi] [--rt]
+                              [--mo] [--mi] [--rt] [--new_mo_algorithm]
                               [--minimum_taxa MINIMUM_TAXA]
                               [--ignore_1to1_orthologs]
                               [--keep_intermediate_files]
@@ -360,13 +368,17 @@ options:
                         is: 4
   --treeshrink_q_value TREESHRINK_Q_VALUE
                         q value for TreeShrink; the quantile(s) to set
-                        threshold. Default is: 0.2
+                        threshold. Default is: 0.05
   --cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF
                         Internal branch length cutoff cutting tree. Default
                         is: 0.3
   --mo                  Run the Monophyletic Outgroups (MO) algorithm
   --mi                  Run the Maximum Inclusion (MI) algorithm
   --rt                  Run the RooTed ingroups (RT) algorithm
+  --new_mo_algorithm    If pruning trees using the MO algorithm, use an
+                        updated ParaGone implementation rather than the
+                        original Yang and Smith 2014 implementation. Default
+                        is: False
   --minimum_taxa MINIMUM_TAXA
                         Minimum number of taxa required. Default is: 4
   --ignore_1to1_orthologs
