@@ -246,19 +246,21 @@ The following folders will be produced:
 If you open the `trees_trimmed_report.tsv` in a spreadsheet program, you'll see the following:
 
 
-Tree name | Tips removed > absolute cutoff | Tip names | Tips removed > relative cutoff | Tip names | Trimmed trees > 4 taxa | Trimmed trees < 4 taxa
--- | -- | -- | -- | -- | -- | --
-4527.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
-4932.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
-4992.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
-5620.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
-6139.aln.trimmed.hmm.fasta.treefile | 1 | 79688 | 0 | N/A | Y | N
-6462.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
-6717.aln.trimmed.hmm.fasta.treefile | 0 | N/A | 0 | N/A | Y | N
-7128.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | 0 | N/A | Y | N
+
+Tree name | Tips removed by TreeShrink with quantile 0.2 | Tip names | Trimmed trees > 4 taxa | Trimmed trees < 4 taxa
+-- | -- | -- | -- | --
+4527.aln.trimmed.hmm.fasta.treefile | 0 | N/A | Y | N
+4932.aln.trimmed.hmm.fasta.treefile | 2 | 80974.0; 80974.main | Y | N
+4992.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | Y | N
+5620.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | Y | N
+6139.aln.trimmed.hmm.fasta.treefile | 0 | N/A | Y | N
+6462.aln.trimmed.hmm.fasta.treefile | 0 | N/A | Y | N
+6717.aln.trimmed.hmm.fasta.treefile | 0 | N/A | Y | N
+7128.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | Y | N
 
 
-Here, you can see that a single tip (`79688`) was removed from the tree for gene `6139`, as it was above the specified absolute cutoff value of `0.1`. In addition, tip `80974` was removed for genes `4992`, `7128` and `5620`. Note that `80974` is an outgroup taxon; don't worry about it being removed here, as the corresponding sequence will be added back in to alignments in step four below.
+
+Here, you can see that tips with the taxon `80974` was removed for genes `4932`, `4992`, `5620` and `7128`. Note that `80974` is an outgroup taxon; don't worry about it being removed here, as the corresponding sequence will be added back in to alignments in step four below.
 
 The `trees_trimmed_masked_report.tsv` file contains:
 
@@ -266,7 +268,7 @@ The `trees_trimmed_masked_report.tsv` file contains:
 Tree name | Monophyletic tips removed ("masked") | Removed tip names | Masked trees < 4 taxa after masking mono
 -- | -- | -- | --
 4527.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
-4932.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
+4932.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
 4992.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
 5620.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
 6139.aln.trimmed.hmm.fasta.treefile.tt | 2 | 80974.0; 80974.main | N
@@ -277,13 +279,14 @@ Tree name | Monophyletic tips removed ("masked") | Removed tip names | Masked tr
 
 You can see that the tree for gene `6717` contained a monophyletic clade with multiple tips for taxon `80974`, and that tip `80974.0` was retained because the corresponding sequence has the greatest number of non-ambiguous nucleotide characters. Again, note that taxon `80974` is an 'internal' outgroup in this tutorial dataset; because the sequences for `80974` were produced by the HybPiper command `hybpiper paralog_retriever`, there can be multiple `80974` sequences for a given gene. This is more clearly demonstrated in the case of gene `6139`, where two `80974` sequences were removed from a monophyletic `80974` clade.
 
+
 The `trees_trimmed_masked_cut_report.tsv` file contains:
 
 
 Tree_name | Num subtrees retained after cutting | Num subtrees discarded after cutting | Number of subtrees discarded after cutting as < 4 taxa
 -- | -- | -- | --
 4527.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
-4932.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+4932.aln.trimmed.hmm.fasta.treefile.tt.mm | 2 | 0 | 0
 4992.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
 5620.aln.trimmed.hmm.fasta.treefile.tt.mm | 2 | 0 | 0
 6139.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
@@ -293,8 +296,8 @@ Tree_name | Num subtrees retained after cutting | Num subtrees discarded after c
   |   |   |  
 Tree_name | Subtree discarded after cutting | Reason |  
 
+As can be seen, for genes `4932` and `5620` each tree was cut at a putative deep paralog, producing two subtrees; these trees can be found at e.g. `08_trees_trimmed_masked_cut -> 5620_1.subtree` and `08_trees_trimmed_masked_cut -> 5620_2.subtree`. 
 
-As can be seen, the tree for gene `5620` was cut at a putative deep paralog, producing two subtrees; these trees can be found at `08_trees_trimmed_masked_cut -> 5620_1.subtree` and `08_trees_trimmed_masked_cut -> 5620_2.subtree`.
 
 
 ### Step 4: phylogenetic trees from selected sequences
@@ -311,7 +314,7 @@ Next, all fasta files (now containing outgroup sequences) are aligned, and a phy
 From within the `test_dataset` directory, run the command:
 
 ```
-paragone align_selected_and_tree 09_alignments_from_qc_trees 04_alignments_trimmed_hmmcleaned --external_outgroups_file external_outgroups_sanitised.fasta --internal_outgroup 80974 --use_fasttree --pool 1 --threads 1
+paragone align_selected_and_tree 09_alignments_from_qc_trees 04_alignments_trimmed_hmmcleaned --use_fasttree --pool 1 --threads 1
 ```
 
 The following folders will be produced:
@@ -353,7 +356,7 @@ IN	79679
 
 This list is required by some of the paralogy resolution algorithms as implemented by Yang and Smith.
 
-The `per_locus_paralogy_report_post_tree_qc.tsv` and `per_taxon_paralogy_report_post_tree_qc.tsv` reports contain summaries of paralogy across the dataset on a per-locus and per-taxon basis. These reports are generated by parsing the **post-QC** phylogentic trees. 
+The `per_locus_paralogy_report_post_tree_qc.tsv` and `per_taxon_paralogy_report_post_tree_qc.tsv` reports contain summaries of putative paralogy across the dataset on a per-locus and per-taxon basis. These reports are generated by parsing the **post-QC** phylogenetic trees. 
 
 The `per_locus_paralogy_report_post_tree_qc.tsv` reports contains:
 
