@@ -30,6 +30,8 @@
 
 ### Working Directory
 The name of the directory the command `paragone check_and_align` was launched from.
+
+-- **external_outgroups_sanitised.fasta**. An external outgroups fasta file with any dots/periods (".") in the gene name component of the sequence fasta headers are replaced with underscores ("_"). This file is only present if an external outgroups fasta file was provided using the parameter `--external_outgroups_file`. 
  
 
 ### 00_logs_and_reports
@@ -54,7 +56,7 @@ A directory containing report files in tab-separated-values (`*.tsv`) format. Al
 
 ### 01_input_paralog_fasta_with_sanitised_filenames
 
-A directory containing a multi-fasta file for each gene; these are the same as the input files, except that any dots/periods (".") in the gene name component of the filename will be replaced with underscores ("_").
+A directory containing a multi-fasta file for each gene; these are the same as the input files, except that any dots/periods (".") in the gene name component of the filename are replaced with underscores ("_").
 
 
 ### 02_alignments
@@ -87,6 +89,8 @@ Note: this folder is only present if the flags `--no_cleaning` and `no_trimming`
 A directory containing cleaned alignments for each gene. Cleaning is performed using `HmmCleaner.pl`. 
 
 Note: this folder is only present if the flag `--no_trimming` _was_ supplied to the `check_and_align` subcommand, but the flag `--no_cleaning` was _not_.
+
+- **<gene_name>.aln.hmm.fasta**. A fasta file containing aligned, cleaned sequences.
 
 
 ## 2.0 `paragone alignment_to_tree`
