@@ -1,4 +1,4 @@
-*Documentation current for ParaGone version 0.0.11rc*
+*Documentation current for ParaGone version 0.0.14rc*
 
 ---
 
