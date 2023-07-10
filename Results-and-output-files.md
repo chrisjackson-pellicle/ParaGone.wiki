@@ -39,12 +39,17 @@ A directory containing subfolders with report and log files
 
 ### 00_logs_and_reports -> logs
 
-ToDo
+A directory containing log files. All log files for each step of the pipeline are written to this directory.
+
+- **check_and_align_<date_time>.log**. The log file produced by the `check_and_align` subcommand.
 
 
 ### 00_logs_and_reports -> reports
 
-ToDo
+A directory containing report files in tab-separated-values (`*.tsv`) format. All report files for each step of the pipeline are written to this directory.
+
+- **outgroup_coverage_report.tsv**. Lists 'internal' and 'external' outgroup coverage for each gene.
+- **outgroup_taxon_list.tsv**. Lists which taxon names correspond to 'internal' and 'external' outgroups 
 
 
 ### 01_input_paralog_fasta_with_sanitised_filenames
