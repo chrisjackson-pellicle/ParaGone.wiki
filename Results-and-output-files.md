@@ -49,31 +49,45 @@ A directory containing log files. All log files for each step of the pipeline ar
 A directory containing report files in tab-separated-values (`*.tsv`) format. All report files for each step of the pipeline are written to this directory.
 
 - **outgroup_coverage_report.tsv**. Lists 'internal' and 'external' outgroup coverage for each gene.
-- **outgroup_taxon_list.tsv**. Lists which taxon names correspond to 'internal' and 'external' outgroups 
+- **outgroup_taxon_list.tsv**. Lists which taxon names correspond to 'internal' and 'external' outgroups. 
 
 
 ### 01_input_paralog_fasta_with_sanitised_filenames
 
-ToDo
+A directory containing a multi-fasta file for each gene; these are the same as the input files, except that any dots/periods (".") in the gene name component of the filename will be replaced with underscores ("_").
 
 
 ### 02_alignments
 
-ToDo
+A directory containing alignments for each gene.
+
+- **<gene_name>.aln.fasta**. A fasta file containing aligned sequences.
 
 
 ### 03_alignments_trimmed
 
-ToDo
+A directory containing trimmed alignments for each gene. Trimming is performed using `Trimal`. 
+
+Note: this folder is only present if the flag `--no_trimming` was _not_ supplied to the `check_and_align` subcommand.
+
+- **<gene_name>.aln.trimmed.fasta**. A fasta file containing aligned, trimmed sequences. 
 
 
 ### 04_alignments_trimmed_hmmcleaned
 
-ToDo
+A directory containing trimmed, cleaned alignments for each gene. Cleaning is performed using `HmmCleaner.pl`. 
+
+Note: this folder is only present if the flags `--no_cleaning` and `no_trimming` were _not_ supplied to the `check_and_align` subcommand.
+
+- **<gene_name>.aln.trimmed.hmm.fasta**. A fasta file containing aligned, trimmed, cleaned sequences.
+
 
 ### 04_alignments_hmmcleaned
 
-ToDo
+A directory containing cleaned alignments for each gene. Cleaning is performed using `HmmCleaner.pl`. 
+
+Note: this folder is only present if the flag `--no_trimming` _was_ supplied to the `check_and_align` subcommand, but the flag `--no_cleaning` was _not_.
+
 
 ## 2.0 `paragone alignment_to_tree`
 
