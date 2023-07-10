@@ -22,7 +22,7 @@
   * [06_trees_trimmed](#06_trees_trimmed)
   * [07_trees_trimmed_masked](#07_trees_trimmed_masked)
   * [08_trees_trimmed_masked_cut](#08_trees_trimmed_masked_cut)
-  * [09_alignments_from_qc_trees](#09_alignments_from_qc_trees)
+  * [09_sequences_from_qc_trees](#09_sequences_from_qc_trees)
 
 
 
@@ -112,9 +112,17 @@ A directory containing tree files in Newick format, derived from trimmed and qua
 
 ### 06_trees_trimmed
 
+A directory containing...
+
 ### 07_trees_trimmed_masked
+
+A directory containing...
 
 ### 08_trees_trimmed_masked_cut
 
-### 09_alignments_from_qc_trees
+A directory containing...
+
+### 09_sequences_from_qc_trees
+
+A directory containing...
 
