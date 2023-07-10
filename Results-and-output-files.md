@@ -61,14 +61,14 @@ A directory containing a multi-fasta file for each gene; these are the same as t
 
 ### 02_alignments
 
-A directory containing alignments for each gene.
+A directory containing alignments for each gene. By default, alignments are performed with mafft using the flag `--auto` to choose the appropriate algorithm, and/or Clustal Omega. 
 
 - **<gene_name>.aln.fasta**. A fasta file containing aligned sequences.
 
 
 ### 03_alignments_trimmed
 
-A directory containing trimmed alignments for each gene. Trimming is performed using `Trimal`. 
+A directory containing trimmed alignments for each gene. Trimming is performed using trimal with the settings `-gapthreshold 0.12 -terminalonly -gw 1`. 
 
 Note: this folder is only present if the flag `--no_trimming` was _not_ supplied to the `check_and_align` subcommand.
 
@@ -77,7 +77,7 @@ Note: this folder is only present if the flag `--no_trimming` was _not_ supplied
 
 ### 04_alignments_trimmed_hmmcleaned
 
-A directory containing trimmed, cleaned alignments for each gene. Cleaning is performed using `HmmCleaner.pl`. 
+A directory containing trimmed, cleaned alignments for each gene. Cleaning is performed using `HmmCleaner.pl` with default settings. 
 
 Note: this folder is only present if the flags `--no_cleaning` and `no_trimming` were _not_ supplied to the `check_and_align` subcommand.
 
@@ -86,7 +86,7 @@ Note: this folder is only present if the flags `--no_cleaning` and `no_trimming`
 
 ### 04_alignments_hmmcleaned
 
-A directory containing cleaned alignments for each gene. Cleaning is performed using `HmmCleaner.pl`. 
+A directory containing cleaned alignments for each gene. 
 
 Note: this folder is only present if the flag `--no_trimming` _was_ supplied to the `check_and_align` subcommand, but the flag `--no_cleaning` was _not_.
 
@@ -95,9 +95,16 @@ Note: this folder is only present if the flag `--no_trimming` _was_ supplied to 
 
 ## 2.0 `paragone alignment_to_tree`
 
+### 00_logs_and_reports -> logs
+
+- **alignment_to_tree<date_time>.log**. The log file produced by the `alignment_to_tree` subcommand.
+
 ### 05_trees_pre_quality_control
 
-ToDo
+A directory containing tree files in Newick format, derived from trimmed and quality-controlled alignments. By default, trees are generated using IQTree with the settings `-m GTR+G`. If the flag `--generate_bootstraps` was provided, bootstraps are calculated with the options `-m GTR+G -bb 1000 -bnni`. Alternatively, if the pipeline parameter `--use_fasttree` is provided, trees will be generated using FastTreeMP; if the pipeline parameter `--generate_bootstraps` was provided, bootstraps are calculated using the SH test.
+
+- **<gene_name>.aln.trimmed.hmm.fasta.treefile**. A tree file in Newick format.
+
 
 ## 3.0 `paragone qc_trees_and_extract_fasta`
 
