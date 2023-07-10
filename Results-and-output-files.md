@@ -58,6 +58,8 @@ A directory containing report files in tab-separated-values (`*.tsv`) format. Al
 
 A directory containing a multi-fasta file for each gene; these are the same as the input files, except that any dots/periods (".") in the gene name component of the filename are replaced with underscores ("_").
 
+- **`<gene_name>.fasta`**. A fasta file containing paralog sequences.
+
 
 ### 02_alignments
 
