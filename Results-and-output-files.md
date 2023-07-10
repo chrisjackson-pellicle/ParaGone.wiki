@@ -16,7 +16,7 @@
   * [00_logs_and_reports -> logs](#00_logs_and_reports---logs)
   * [00_logs_and_reports -> reports](#00_logs_and_reports---reports)
   * [05_trees_pre_quality_control](#05_trees_pre_quality_control)
-- [3.0 `paragone qc_trees_and_extract_fasta`](#02-paragone-qc_trees_and_extract_fasta)
+- [3.0 `paragone qc_trees_and_extract_fasta`](#30-paragone-qc_trees_and_extract_fasta)
   * [00_logs_and_reports -> logs](#00_logs_and_reports---logs)
   * [00_logs_and_reports -> reports](#00_logs_and_reports---reports)
   * [06_trees_trimmed](#06_trees_trimmed)
