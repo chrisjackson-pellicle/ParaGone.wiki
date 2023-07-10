@@ -31,7 +31,7 @@
 ### Working Directory
 The name of the directory the command `paragone check_and_align` was launched from.
 
--- **external_outgroups_sanitised.fasta**. An external outgroups fasta file with any dots/periods (".") in the gene name component of the sequence fasta headers are replaced with underscores ("_"). This file is only present if an external outgroups fasta file was provided using the parameter `--external_outgroups_file`. 
+- **`external_outgroups_sanitised.fasta`**. An external outgroups fasta file with any dots/periods (".") in the gene name component of the sequence fasta headers are replaced with underscores ("_"). This file is only present if an external outgroups fasta file was provided using the parameter `--external_outgroups_file`. 
  
 
 ### 00_logs_and_reports
@@ -43,15 +43,15 @@ A directory containing subfolders with report and log files
 
 A directory containing log files. All log files for each step of the pipeline are written to this directory.
 
-- **check_and_align_<date_time>.log**. The log file produced by the `check_and_align` subcommand.
+- **`check_and_align_<date_time>.log`**. The log file produced by the `check_and_align` subcommand.
 
 
 ### 00_logs_and_reports -> reports
 
 A directory containing report files in tab-separated-values (`*.tsv`) format. All report files for each step of the pipeline are written to this directory.
 
-- **outgroup_coverage_report.tsv**. Lists 'internal' and 'external' outgroup coverage for each gene.
-- **outgroup_taxon_list.tsv**. Lists which taxon names correspond to 'internal' and 'external' outgroups. 
+- **`outgroup_coverage_report.tsv`**. Lists 'internal' and 'external' outgroup coverage for each gene.
+- **`outgroup_taxon_list.tsv`**. Lists which taxon names correspond to 'internal' and 'external' outgroups. 
 
 
 ### 01_input_paralog_fasta_with_sanitised_filenames
@@ -63,7 +63,7 @@ A directory containing a multi-fasta file for each gene; these are the same as t
 
 A directory containing alignments for each gene. By default, alignments are performed with mafft using the flag `--auto` to choose the appropriate algorithm, and/or Clustal Omega. 
 
-- **<gene_name>.aln.fasta**. A fasta file containing aligned sequences.
+- **`<gene_name>.aln.fasta`**. A fasta file containing aligned sequences.
 
 
 ### 03_alignments_trimmed
@@ -72,7 +72,7 @@ A directory containing trimmed alignments for each gene. Trimming is performed u
 
 Note: this folder is only present if the flag `--no_trimming` was _not_ supplied to the `check_and_align` subcommand.
 
-- **<gene_name>.aln.trimmed.fasta**. A fasta file containing aligned, trimmed sequences. 
+- **`<gene_name>.aln.trimmed.fasta`**. A fasta file containing aligned, trimmed sequences. 
 
 
 ### 04_alignments_trimmed_hmmcleaned
@@ -81,7 +81,7 @@ A directory containing trimmed, cleaned alignments for each gene. Cleaning is pe
 
 Note: this folder is only present if the flags `--no_cleaning` and `no_trimming` were _not_ supplied to the `check_and_align` subcommand.
 
-- **<gene_name>.aln.trimmed.hmm.fasta**. A fasta file containing aligned, trimmed, cleaned sequences.
+- **`<gene_name>.aln.trimmed.hmm.fasta`**. A fasta file containing aligned, trimmed, cleaned sequences.
 
 
 ### 04_alignments_hmmcleaned
@@ -90,20 +90,20 @@ A directory containing cleaned alignments for each gene.
 
 Note: this folder is only present if the flag `--no_trimming` _was_ supplied to the `check_and_align` subcommand, but the flag `--no_cleaning` was _not_.
 
-- **<gene_name>.aln.hmm.fasta**. A fasta file containing aligned, cleaned sequences.
+- **`<gene_name>.aln.hmm.fasta`**. A fasta file containing aligned, cleaned sequences.
 
 
 ## 2.0 `paragone alignment_to_tree`
 
 ### 00_logs_and_reports -> logs
 
-- **alignment_to_tree<date_time>.log**. The log file produced by the `alignment_to_tree` subcommand.
+- **`alignment_to_tree<date_time>.log`**. The log file produced by the `alignment_to_tree` subcommand.
 
 ### 05_trees_pre_quality_control
 
 A directory containing tree files in Newick format, derived from trimmed and quality-controlled alignments. By default, trees are generated using IQTree with the settings `-m GTR+G`. If the flag `--generate_bootstraps` was provided, bootstraps are calculated with the options `-m GTR+G -bb 1000 -bnni`. Alternatively, if the pipeline parameter `--use_fasttree` is provided, trees will be generated using FastTreeMP; if the pipeline parameter `--generate_bootstraps` was provided, bootstraps are calculated using the SH test.
 
-- **<gene_name>.aln.trimmed.hmm.fasta.treefile**. A tree file in Newick format.
+- **`<gene_name>.aln.trimmed.hmm.fasta.treefile`**. A tree file in Newick format.
 
 
 ## 3.0 `paragone qc_trees_and_extract_fasta`
