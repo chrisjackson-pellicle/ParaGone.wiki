@@ -59,7 +59,18 @@ usage: paragone check_and_align [-h]
                                 [--use_clustal]
                                 [--mafft_algorithm MAFFT_ALGORITHM]
                                 [--mafft_adjustdirection] [--no_trimming]
-                                [--no_cleaning] [--run_profiler]
+                                [--trimal_terminalonly_off]
+                                [--trimal_gapthreshold TRIMAL_GAPTHRESHOLD]
+                                [--trimal_simthreshold TRIMAL_SIMTHRESHOLD]
+                                [--trimal_cons TRIMAL_CONS] [--trimal_nogaps]
+                                [--trimal_noallgaps]
+                                [--trimal_gappyout | --trimal_strict | --trimal_strictplus | --trimal_automated1]
+                                [--trimal_block TRIMAL_BLOCK]
+                                [--trimal_resoverlap TRIMAL_RESOVERLAP]
+                                [--trimal_seqoverlap TRIMAL_SEQOVERLAP]
+                                [--trimal_w TRIMAL_W] [--trimal_gw TRIMAL_GW]
+                                [--trimal_sw TRIMAL_SW] [--no_cleaning]
+                                [--run_profiler]
                                 gene_fasta_directory
 
 positional arguments:
@@ -104,8 +115,60 @@ options:
                         remaining sequences. Note that the first sequence is
                         assumed to be in the correct orientation. Default is:
                         False
-  --no_trimming         No not trim alignments using Trimal. Default is: False
-  --no_cleaning         No not clean alignments using HmmCleaner.pl. Default
+  --no_trimming         Do not trim alignments using Trimal. Default is: False
+  --trimal_terminalonly_off
+                        Consider all alignment positions when trimming using
+                        Trimal, rather than only terminal columns. Default is:
+                        False
+  --trimal_gapthreshold TRIMAL_GAPTHRESHOLD
+                        1 - (fraction of sequences with a gap allowed) when
+                        trimming alignments with Trimal. Range: [0 - 1].
+                        Default is: 0.12
+  --trimal_simthreshold TRIMAL_SIMTHRESHOLD
+                        Trimal minimum average similarity allowed when
+                        trimming alignments with Trimal. Range: [0 - 1]
+  --trimal_cons TRIMAL_CONS
+                        Minimum percentage of positions in the original
+                        alignment to conserve when trimming alignments with
+                        Trimal. Range: [0 - 100].
+  --trimal_nogaps       Remove all positions with gaps in the alignment when
+                        trimming. Default is: False
+  --trimal_noallgaps    Remove columns composed only by gaps when trimming
+                        alignments. Default is: False
+  --trimal_gappyout     When trimming alignments with Trimal, use the
+                        automated selection on "gappyout" mode. This method
+                        only uses information based on gaps distribution
+  --trimal_strict       When trimming alignments with Trimal, use the
+                        automated selection on "strict" mode.
+  --trimal_strictplus   When trimming alignments with Trimal, use the
+                        automated selection on "strictplus" mode.
+  --trimal_automated1   When trimming alignments with Trimal,use a heuristic
+                        selection of the automatic method based on similarity
+                        statistics.
+  --trimal_block TRIMAL_BLOCK
+                        Minimum column block size to be kept in the trimmed
+                        alignment. Available with manual and automatic
+                        (gappyout) methods when trimming alignments with
+                        Trimal.
+  --trimal_resoverlap TRIMAL_RESOVERLAP
+                        Minimum overlap of a positions with other positions in
+                        the column to be considered a "good position" when
+                        trimming alignments with Trimal. Range: [0 - 1].
+  --trimal_seqoverlap TRIMAL_SEQOVERLAP
+                        Minimum percentage of "good positions" that a sequence
+                        must have in order to be conserved when trimming
+                        alignments with Trimal. Range: [0 - 100].
+  --trimal_w TRIMAL_W   (half) Window size, score of position i is the average
+                        of the window (i - n) to (i + n), when trimming
+                        alignments with Trimal.
+  --trimal_gw TRIMAL_GW
+                        (half) Window size only applies to statistics/methods
+                        based on gaps, when trimming alignments with Trimal.
+  --trimal_sw TRIMAL_SW
+                        (half) Window size only applies to statistics/methods
+                        based on similarity, when trimming alignments with
+                        Trimal.
+  --no_cleaning         Do not clean alignments using HmmCleaner.pl. Default
                         is: False
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
@@ -149,9 +212,10 @@ optional arguments:
 ## 3.0 **`paragone qc_trees_and_extract_fasta`**
 
 ```
-usage: paragone qc_trees_and_extract_fasta [-h] [--min_tips MIN_TIPS]
-                                           [--treeshrink_q_value TREESHRINK_Q_VALUE]
+usage: paragone qc_trees_and_extract_fasta [-h]
                                            [--mask_tips_alignment_file_suffix MASK_TIPS_ALIGNMENT_FILE_SUFFIX]
+                                           [--min_tips MIN_TIPS]
+                                           [--treeshrink_q_value TREESHRINK_Q_VALUE]
                                            [--cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF]
                                            [--run_profiler]
                                            mask_tips_alignment_directory
@@ -162,15 +226,15 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
+  --mask_tips_alignment_file_suffix MASK_TIPS_ALIGNMENT_FILE_SUFFIX
+                        Suffix for alignment files. Default is: .fasta
   --min_tips MIN_TIPS   The minimum number of tips in a tree after
                         trimming/masking tips or pruning deep paralogs; if
                         below this value, no output tree is written. Default
                         is: 4
   --treeshrink_q_value TREESHRINK_Q_VALUE
                         q value for TreeShrink; the quantile(s) to set
-                        threshold. Default is: 0.2
-  --mask_tips_alignment_file_suffix MASK_TIPS_ALIGNMENT_FILE_SUFFIX
-                        Suffix for alignment files. Default is: .fasta
+                        threshold. Default is: 0.05
   --cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF
                         Internal branch length cutoff cutting tree. Default
                         is: 0.3
@@ -185,15 +249,23 @@ usage: paragone align_selected_and_tree [-h] [--pool POOL] [--threads THREADS]
                                         [--use_clustal]
                                         [--mafft_algorithm MAFFT_ALGORITHM]
                                         [--no_trimming]
+                                        [--trimal_terminalonly_off]
+                                        [--trimal_gapthreshold TRIMAL_GAPTHRESHOLD]
+                                        [--trimal_simthreshold TRIMAL_SIMTHRESHOLD]
+                                        [--trimal_cons TRIMAL_CONS]
+                                        [--trimal_nogaps] [--trimal_noallgaps]
+                                        [--trimal_gappyout | --trimal_strict | --trimal_strictplus | --trimal_automated1]
+                                        [--trimal_block TRIMAL_BLOCK]
+                                        [--trimal_resoverlap TRIMAL_RESOVERLAP]
+                                        [--trimal_seqoverlap TRIMAL_SEQOVERLAP]
+                                        [--trimal_w TRIMAL_W]
+                                        [--trimal_gw TRIMAL_GW]
+                                        [--trimal_sw TRIMAL_SW]
                                         [--generate_bootstraps]
                                         [--use_fasttree] [--run_profiler]
-                                        selected_alignment_directory
                                         qc_alignment_directory
 
 positional arguments:
-  selected_alignment_directory
-                        directory containing selected alignment files
-                        corresponding to subtrees
   qc_alignment_directory
                         directory containing quality controlled alignment
                         files
@@ -213,7 +285,59 @@ options:
   --mafft_algorithm MAFFT_ALGORITHM
                         Algorithm to use for MAFFT alignments. Default is:
                         auto
-  --no_trimming         No not trim alignments using Trimal. Default is: False
+  --no_trimming         Do not trim alignments using Trimal. Default is: False
+  --trimal_terminalonly_off
+                        Consider all alignment positions when trimming using
+                        Trimal, rather than only terminal columns. Default is:
+                        False
+  --trimal_gapthreshold TRIMAL_GAPTHRESHOLD
+                        1 - (fraction of sequences with a gap allowed) when
+                        trimming alignments with Trimal. Range: [0 - 1].
+                        Default is: 0.12
+  --trimal_simthreshold TRIMAL_SIMTHRESHOLD
+                        Trimal minimum average similarity allowed when
+                        trimming alignments with Trimal. Range: [0 - 1]
+  --trimal_cons TRIMAL_CONS
+                        Minimum percentage of positions in the original
+                        alignment to conserve when trimming alignments with
+                        Trimal. Range: [0 - 100].
+  --trimal_nogaps       Remove all positions with gaps in the alignment when
+                        trimming. Default is: False
+  --trimal_noallgaps    Remove columns composed only by gaps when trimming
+                        alignments. Default is: False
+  --trimal_gappyout     When trimming alignments with Trimal, use the
+                        automated selection on "gappyout" mode. This method
+                        only uses information based on gaps distribution
+  --trimal_strict       When trimming alignments with Trimal, use the
+                        automated selection on "strict" mode.
+  --trimal_strictplus   When trimming alignments with Trimal, use the
+                        automated selection on "strictplus" mode.
+  --trimal_automated1   When trimming alignments with Trimal,use a heuristic
+                        selection of the automatic method based on similarity
+                        statistics.
+  --trimal_block TRIMAL_BLOCK
+                        Minimum column block size to be kept in the trimmed
+                        alignment. Available with manual and automatic
+                        (gappyout) methods when trimming alignments with
+                        Trimal.
+  --trimal_resoverlap TRIMAL_RESOVERLAP
+                        Minimum overlap of a positions with other positions in
+                        the column to be considered a "good position" when
+                        trimming alignments with Trimal. Range: [0 - 1].
+  --trimal_seqoverlap TRIMAL_SEQOVERLAP
+                        Minimum percentage of "good positions" that a sequence
+                        must have in order to be conserved when trimming
+                        alignments with Trimal. Range: [0 - 100].
+  --trimal_w TRIMAL_W   (half) Window size, score of position i is the average
+                        of the window (i - n) to (i + n), when trimming
+                        alignments with Trimal.
+  --trimal_gw TRIMAL_GW
+                        (half) Window size only applies to statistics/methods
+                        based on gaps, when trimming alignments with Trimal.
+  --trimal_sw TRIMAL_SW
+                        (half) Window size only applies to statistics/methods
+                        based on similarity, when trimming alignments with
+                        Trimal.
   --generate_bootstraps
                         Create bootstraps for trees using UFBoot. Default is:
                         False
@@ -225,7 +349,8 @@ options:
 ## 5.0 **`paragone prune_paralogs`**
 
 ```
-usage: paragone prune_paralogs [-h] [--mo] [--mi] [--rt] [--new_mo_algorithm]
+usage: paragone prune_paralogs [-h] [--mo] [--mi] [--rt]
+                               [--mo_algorithm_paragone]
                                [--minimum_taxa MINIMUM_TAXA]
                                [--ignore_1to1_orthologs] [--run_profiler]
                                [--debug]
@@ -235,15 +360,16 @@ options:
   --mo                  Run the Monophyletic Outgroups (MO) algorithm
   --mi                  Run the Maximum Inclusion (MI) algorithm
   --rt                  Run the RooTed ingroups (RT) algorithm
-  --new_mo_algorithm    If pruning trees using the MO algorithm, use an
+  --mo_algorithm_paragone
+                        If pruning trees using the MO algorithm, use an
                         updated ParaGone implementation rather than the
                         original Yang and Smith 2014 implementation. Default
                         is: False
   --minimum_taxa MINIMUM_TAXA
                         Minimum number of taxa required. Default is: 4
   --ignore_1to1_orthologs
-                        Output 1to1 orthologs, i.e. trees with no paralogs.
-                        Default is: False
+                        Do not output 1to1 orthologs, i.e. trees with no
+                        paralogs. Default is: False
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
   --debug               If supplied, log additional information when running
@@ -258,7 +384,17 @@ options:
 usage: paragone final_alignments [-h] [--mo] [--mi] [--rt] [--pool POOL]
                                  [--threads THREADS] [--use_clustal]
                                  [--mafft_algorithm MAFFT_ALGORITHM]
-                                 [--no_trimming] [--run_profiler]
+                                 [--no_trimming] [--trimal_terminalonly_off]
+                                 [--trimal_gapthreshold TRIMAL_GAPTHRESHOLD]
+                                 [--trimal_simthreshold TRIMAL_SIMTHRESHOLD]
+                                 [--trimal_cons TRIMAL_CONS] [--trimal_nogaps]
+                                 [--trimal_noallgaps]
+                                 [--trimal_gappyout | --trimal_strict | --trimal_strictplus | --trimal_automated1]
+                                 [--trimal_block TRIMAL_BLOCK]
+                                 [--trimal_resoverlap TRIMAL_RESOVERLAP]
+                                 [--trimal_seqoverlap TRIMAL_SEQOVERLAP]
+                                 [--trimal_w TRIMAL_W] [--trimal_gw TRIMAL_GW]
+                                 [--trimal_sw TRIMAL_SW] [--run_profiler]
                                  [--keep_intermediate_files]
 
 options:
@@ -279,7 +415,59 @@ options:
   --mafft_algorithm MAFFT_ALGORITHM
                         Algorithm to use for MAFFT alignments. Default is:
                         auto
-  --no_trimming         No not trim alignments using Trimal. Default is: False
+  --no_trimming         Do not trim alignments using Trimal. Default is: False
+  --trimal_terminalonly_off
+                        Consider all alignment positions when trimming using
+                        Trimal, rather than only terminal columns. Default is:
+                        False
+  --trimal_gapthreshold TRIMAL_GAPTHRESHOLD
+                        1 - (fraction of sequences with a gap allowed) when
+                        trimming alignments with Trimal. Range: [0 - 1].
+                        Default is: 0.12
+  --trimal_simthreshold TRIMAL_SIMTHRESHOLD
+                        Trimal minimum average similarity allowed when
+                        trimming alignments with Trimal. Range: [0 - 1]
+  --trimal_cons TRIMAL_CONS
+                        Minimum percentage of positions in the original
+                        alignment to conserve when trimming alignments with
+                        Trimal. Range: [0 - 100].
+  --trimal_nogaps       Remove all positions with gaps in the alignment when
+                        trimming. Default is: False
+  --trimal_noallgaps    Remove columns composed only by gaps when trimming
+                        alignments. Default is: False
+  --trimal_gappyout     When trimming alignments with Trimal, use the
+                        automated selection on "gappyout" mode. This method
+                        only uses information based on gaps distribution
+  --trimal_strict       When trimming alignments with Trimal, use the
+                        automated selection on "strict" mode.
+  --trimal_strictplus   When trimming alignments with Trimal, use the
+                        automated selection on "strictplus" mode.
+  --trimal_automated1   When trimming alignments with Trimal,use a heuristic
+                        selection of the automatic method based on similarity
+                        statistics.
+  --trimal_block TRIMAL_BLOCK
+                        Minimum column block size to be kept in the trimmed
+                        alignment. Available with manual and automatic
+                        (gappyout) methods when trimming alignments with
+                        Trimal.
+  --trimal_resoverlap TRIMAL_RESOVERLAP
+                        Minimum overlap of a positions with other positions in
+                        the column to be considered a "good position" when
+                        trimming alignments with Trimal. Range: [0 - 1].
+  --trimal_seqoverlap TRIMAL_SEQOVERLAP
+                        Minimum percentage of "good positions" that a sequence
+                        must have in order to be conserved when trimming
+                        alignments with Trimal. Range: [0 - 100].
+  --trimal_w TRIMAL_W   (half) Window size, score of position i is the average
+                        of the window (i - n) to (i + n), when trimming
+                        alignments with Trimal.
+  --trimal_gw TRIMAL_GW
+                        (half) Window size only applies to statistics/methods
+                        based on gaps, when trimming alignments with Trimal.
+  --trimal_sw TRIMAL_SW
+                        (half) Window size only applies to statistics/methods
+                        based on similarity, when trimming alignments with
+                        Trimal.
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
   --keep_intermediate_files
@@ -299,16 +487,26 @@ usage: paragone full_pipeline [-h] [--gene_name_delimiter GENE_NAME_DELIMITER]
                               [--pool POOL] [--threads THREADS]
                               [--use_clustal]
                               [--mafft_algorithm MAFFT_ALGORITHM]
-                              [--no_trimming] [--mafft_adjustdirection]
-                              [--no_cleaning] [--generate_bootstraps]
-                              [--use_fasttree] [--run_profiler]
-                              [--min_tips MIN_TIPS]
+                              [--no_trimming] [--trimal_terminalonly_off]
+                              [--trimal_gapthreshold TRIMAL_GAPTHRESHOLD]
+                              [--trimal_simthreshold TRIMAL_SIMTHRESHOLD]
+                              [--trimal_cons TRIMAL_CONS] [--trimal_nogaps]
+                              [--trimal_noallgaps]
+                              [--trimal_gappyout | --trimal_strict | --trimal_strictplus | --trimal_automated1]
+                              [--trimal_block TRIMAL_BLOCK]
+                              [--trimal_resoverlap TRIMAL_RESOVERLAP]
+                              [--trimal_seqoverlap TRIMAL_SEQOVERLAP]
+                              [--trimal_w TRIMAL_W] [--trimal_gw TRIMAL_GW]
+                              [--trimal_sw TRIMAL_SW]
+                              [--mafft_adjustdirection] [--no_cleaning]
+                              [--generate_bootstraps] [--use_fasttree]
+                              [--run_profiler] [--min_tips MIN_TIPS]
                               [--treeshrink_q_value TREESHRINK_Q_VALUE]
                               [--cut_deep_paralogs_internal_branch_length_cutoff CUT_DEEP_PARALOGS_INTERNAL_BRANCH_LENGTH_CUTOFF]
-                              [--mo] [--mi] [--rt] [--new_mo_algorithm]
+                              [--mo] [--mi] [--rt] [--mo_algorithm_paragone]
                               [--minimum_taxa MINIMUM_TAXA]
                               [--ignore_1to1_orthologs]
-                              [--keep_intermediate_files]
+                              [--keep_intermediate_files] [--debug]
                               gene_fasta_directory
 
 positional arguments:
@@ -347,7 +545,59 @@ options:
   --mafft_algorithm MAFFT_ALGORITHM
                         Algorithm to use for MAFFT alignments. Default is:
                         auto
-  --no_trimming         No not trim alignments using Trimal. Default is: False
+  --no_trimming         Do not trim alignments using Trimal. Default is: False
+  --trimal_terminalonly_off
+                        Consider all alignment positions when trimming using
+                        Trimal, rather than only terminal columns. Default is:
+                        False
+  --trimal_gapthreshold TRIMAL_GAPTHRESHOLD
+                        1 - (fraction of sequences with a gap allowed) when
+                        trimming alignments with Trimal. Range: [0 - 1].
+                        Default is: 0.12
+  --trimal_simthreshold TRIMAL_SIMTHRESHOLD
+                        Trimal minimum average similarity allowed when
+                        trimming alignments with Trimal. Range: [0 - 1]
+  --trimal_cons TRIMAL_CONS
+                        Minimum percentage of positions in the original
+                        alignment to conserve when trimming alignments with
+                        Trimal. Range: [0 - 100].
+  --trimal_nogaps       Remove all positions with gaps in the alignment when
+                        trimming. Default is: False
+  --trimal_noallgaps    Remove columns composed only by gaps when trimming
+                        alignments. Default is: False
+  --trimal_gappyout     When trimming alignments with Trimal, use the
+                        automated selection on "gappyout" mode. This method
+                        only uses information based on gaps distribution
+  --trimal_strict       When trimming alignments with Trimal, use the
+                        automated selection on "strict" mode.
+  --trimal_strictplus   When trimming alignments with Trimal, use the
+                        automated selection on "strictplus" mode.
+  --trimal_automated1   When trimming alignments with Trimal,use a heuristic
+                        selection of the automatic method based on similarity
+                        statistics.
+  --trimal_block TRIMAL_BLOCK
+                        Minimum column block size to be kept in the trimmed
+                        alignment. Available with manual and automatic
+                        (gappyout) methods when trimming alignments with
+                        Trimal.
+  --trimal_resoverlap TRIMAL_RESOVERLAP
+                        Minimum overlap of a positions with other positions in
+                        the column to be considered a "good position" when
+                        trimming alignments with Trimal. Range: [0 - 1].
+  --trimal_seqoverlap TRIMAL_SEQOVERLAP
+                        Minimum percentage of "good positions" that a sequence
+                        must have in order to be conserved when trimming
+                        alignments with Trimal. Range: [0 - 100].
+  --trimal_w TRIMAL_W   (half) Window size, score of position i is the average
+                        of the window (i - n) to (i + n), when trimming
+                        alignments with Trimal.
+  --trimal_gw TRIMAL_GW
+                        (half) Window size only applies to statistics/methods
+                        based on gaps, when trimming alignments with Trimal.
+  --trimal_sw TRIMAL_SW
+                        (half) Window size only applies to statistics/methods
+                        based on similarity, when trimming alignments with
+                        Trimal.
   --mafft_adjustdirection
                         Allow MAFFT to generate reverse complement sequences,
                         as necessary, and align them together with the
@@ -375,7 +625,8 @@ options:
   --mo                  Run the Monophyletic Outgroups (MO) algorithm
   --mi                  Run the Maximum Inclusion (MI) algorithm
   --rt                  Run the RooTed ingroups (RT) algorithm
-  --new_mo_algorithm    If pruning trees using the MO algorithm, use an
+  --mo_algorithm_paragone
+                        If pruning trees using the MO algorithm, use an
                         updated ParaGone implementation rather than the
                         original Yang and Smith 2014 implementation. Default
                         is: False
@@ -387,6 +638,9 @@ options:
   --keep_intermediate_files
                         Keep all intermediate files and folders. Default is:
                         False
+  --debug               If supplied, log additional information when running
+                        the subcommand. This can make the log files much
+                        larger.
 ```
 
 
