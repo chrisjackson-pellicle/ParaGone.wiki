@@ -35,7 +35,21 @@
   * [14_pruned_MO](#14_pruned_MO)
   * [15_pruned_MI](#15_pruned_MI)
   * [16_pruned_RT](#16_pruned_RT)
-
+- [5.0 `paragone final_alignments`](#40-final_alignments)
+  * [00_logs_and_reports -> logs](#00_logs_and_reports---logs)
+  * [00_logs_and_reports -> reports](#00_logs_and_reports---reports)
+  * [17_selected_sequences_MO](#17_selected_sequences_MO)
+  * [18_selected_sequences_MI](#18_selected_sequences_MI)
+  * [19_selected_sequences_RT](#19_selected_sequences_RT)
+  * [20_MO_stripped_names](#20_MO_stripped_names)
+  * [21_MI_stripped_names](#21_MI_stripped_names)
+  * [22_RT_stripped_names](#22_RT_stripped_names)
+  * [23_MO_final_alignments](#23_MO_final_alignments)
+  * [24_MI_final_alignments](#24_MI_final_alignments)
+  * [25_RT_final_alignments](#25_RT_final_alignments)
+  * [26_MO_final_alignments_trimmed](#26_MO_final_alignments_trimmed)
+  * [27_MI_final_alignments_trimmed](#27_MI_final_alignments_trimmed)
+  * [28_RT_final_alignments_trimmed](#28_RT_final_alignments_trimmed)
 
 
 ## 1.0 `paragone check_and_align`
@@ -237,4 +251,29 @@ A directory containing tree files in Newick format, derived from trees in folder
 - **`<gene_name>_1.inclade1.ortho1.tre`**. 
 - **`<gene_name>_1.inclade1.ortho2.tre`**. 
 
+
+## 3.0 `paragone final_alignments`
+
+### 00_logs_and_reports -> logs
+
+- **`strip_names_and_align_<date_time>.log`**. The log file produced by the `final_alignments` subcommand.
+
+### 00_logs_and_reports -> reports
+
+- **`fasta_from_tree_mo_report.tsv`**. 
+- **`fasta_from_tree_mi_report.tsv`**. 
+- **`fasta_from_tree_rt_report.tsv`**. 
+
+### 17_selected_sequences_MO
+### 18_selected_sequences_MI
+### 19_selected_sequences_RT
+### 20_MO_stripped_names
+### 21_MI_stripped_names
+### 22_RT_stripped_names
+### 23_MO_final_alignments
+### 24_MI_final_alignments
+### 25_RT_final_alignments
+### 26_MO_final_alignments_trimmed
+### 27_MI_final_alignments_trimmed
+### 28_RT_final_alignments_trimmed
 
