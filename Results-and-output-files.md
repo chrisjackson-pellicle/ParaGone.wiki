@@ -112,15 +112,24 @@ A directory containing tree files in Newick format, derived from trimmed and qua
 
 ### 06_trees_trimmed
 
-A directory containing...
+A directory containing tree files in Newick format, with long tips removed using (TreeShrink)[https://github.com/uym2/TreeShrink].
+
+- **`<gene_name>.aln.trimmed.hmm.fasta.treefile.tt`**. A tree file in Newick format.
+
 
 ### 07_trees_trimmed_masked
 
-A directory containing...
+A directory containing tree files tree files where close alleles from same sample have been removed. This process is intended to remove all but one of multiple tips from the same sample, i.e. not deep paralogs but two alleles or paralogs that are very close together. The tip that has the most unambiguous, well-aligned characters in the QC'd alignment is kept.
+
+- **`<gene_name>.aln.trimmed.hmm.fasta.treefile.mm`**. A tree file in Newick format.
+
 
 ### 08_trees_trimmed_masked_cut
 
-A directory containing...
+A directory containing tree files with deep paralogs removed, by cutting long internal branches above a given length (default is 0.3, user configurable with the `--cut_deep_paralogs_internal_branch_length_cutoff <float>` parameter). Only trees with a minimum number of taxa after pruning are retained (default value 4, user configurable with the parameter `--min_tips <int>`.
+
+- **`<gene_name>_1.subtree`**. A tree file in Newick format.
+
 
 ### 09_sequences_from_qc_trees
 
