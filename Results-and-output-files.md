@@ -1,4 +1,4 @@
-*Documentation current for ParaGone version 0.0.11rc [IN PROGRESS]*
+*Documentation current for ParaGone version 0.0.14rc*
 
 ---
 
@@ -17,6 +17,13 @@
   * [00_logs_and_reports -> reports](#00_logs_and_reports---reports)
   * [05_trees_pre_quality_control](#05_trees_pre_quality_control)
 - [3.0 `paragone qc_trees_and_extract_fasta`](#30-paragone-qc_trees_and_extract_fasta)
+  * [00_logs_and_reports -> logs](#00_logs_and_reports---logs)
+  * [00_logs_and_reports -> reports](#00_logs_and_reports---reports)
+  * [06_trees_trimmed](#06_trees_trimmed)
+  * [07_trees_trimmed_masked](#07_trees_trimmed_masked)
+  * [08_trees_trimmed_masked_cut](#08_trees_trimmed_masked_cut)
+  * [09_sequences_from_qc_trees](#09_sequences_from_qc_trees)
+- [4.0 `paragone align_selected_and_tree`](#40-paragone-align_selected_and_tree)
   * [00_logs_and_reports -> logs](#00_logs_and_reports---logs)
   * [00_logs_and_reports -> reports](#00_logs_and_reports---reports)
   * [06_trees_trimmed](#06_trees_trimmed)
@@ -110,6 +117,17 @@ A directory containing tree files in Newick format, derived from trimmed and qua
 
 ## 3.0 `paragone qc_trees_and_extract_fasta`
 
+### 00_logs_and_reports -> logs
+
+- **`qc_trees_and_extract_fasta<date_time>.log`**. The log file produced by the `qc_trees_and_extract_fasta` subcommand.
+
+
+### 00_logs_and_reports -> reports
+
+- **`outgroup_coverage_report.tsv`**. Lists 'internal' and 'external' outgroup coverage for each gene.
+- **`outgroup_taxon_list.tsv`**. Lists which taxon names correspond to 'internal' and 'external' outgroups. 
+
+
 ### 06_trees_trimmed
 
 A directory containing tree files in Newick format, with long tips removed using (TreeShrink)[https://github.com/uym2/TreeShrink].
@@ -133,5 +151,9 @@ A directory containing tree files with deep paralogs removed, by cutting long in
 
 ### 09_sequences_from_qc_trees
 
-A directory containing...
+A directory containing fasta files of alignments of sequences present in the final, QC'd trees from the previous step.
+
+- **`<gene_name>_1.selected.fasta`**. An alignment in fasta format.
+
+
 
