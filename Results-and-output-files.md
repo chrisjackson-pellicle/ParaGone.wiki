@@ -24,12 +24,11 @@
   * [08_trees_trimmed_masked_cut](#08_trees_trimmed_masked_cut)
   * [09_sequences_from_qc_trees](#09_sequences_from_qc_trees)
 - [4.0 `paragone align_selected_and_tree`](#40-paragone-align_selected_and_tree)
-  * [00_logs_and_reports -> logs](#00_logs_and_reports---logs)
   * [00_logs_and_reports -> reports](#00_logs_and_reports---reports)
-  * [06_trees_trimmed](#06_trees_trimmed)
-  * [07_trees_trimmed_masked](#07_trees_trimmed_masked)
-  * [08_trees_trimmed_masked_cut](#08_trees_trimmed_masked_cut)
-  * [09_sequences_from_qc_trees](#09_sequences_from_qc_trees)
+  * [10_sequences_from_qc_outgroups_added](#10_sequences_from_qc_outgroups_added)
+  * [11_pre_paralog_resolution_alignments](#11_pre_paralog_resolution_alignments)
+  * [12_pre_paralog_resolution_alignments_trimmed](#12_pre_paralog_resolution_alignments_trimmed)
+  * [13_pre_paralog_resolution_trees](#13_pre_paralog_resolution_trees)
 
 
 
@@ -124,8 +123,9 @@ A directory containing tree files in Newick format, derived from trimmed and qua
 
 ### 00_logs_and_reports -> reports
 
-- **`outgroup_coverage_report.tsv`**. Lists 'internal' and 'external' outgroup coverage for each gene.
-- **`outgroup_taxon_list.tsv`**. Lists which taxon names correspond to 'internal' and 'external' outgroups. 
+- **`trees_trimmed_report.tsv`**. Contains details of long tips removed via TreeShrink for each tree.
+- **`trees_trimmed_masked_report.tsv`**. Contains details of removed ('masked') monophyletic tips removed for each tree.
+- **`trees_trimmed_masked_cut_report.tsv`**. Contains details of subtrees after cutting of putative deep paralogs for each tree. 
 
 
 ### 06_trees_trimmed
@@ -156,4 +156,37 @@ A directory containing fasta files of alignments of sequences present in the fin
 - **`<gene_name>_1.selected.fasta`**. An alignment in fasta format.
 
 
+## 4.0 `paragone align_selected_and_tree`
 
+### 00_logs_and_reports -> reports
+
+- **`per_locus_paralogy_report_post_tree_qc.tsv`**. Contains details of putative paralogs in QC'd trees prior to paralog resolution, on a per-tree basis.
+- **`per_taxon_paralogy_report_post_tree_qc.tsv`**. Contains details of putative paralogs in QC'd trees prior to paralog resolution, on a per-taxon basis.
+
+
+### 10_sequences_from_qc_outgroups_added
+
+A directory containing fasta files of sequences present in the final, QC'd trees from folder `09_sequences_from_qc_trees`, with any 'internal' or 'external' outgroup sequences added.
+
+- **`<gene_name>_1.outgroup_added.fasta`**. A file of sequences in fasta format.
+
+
+### 11_pre_paralog_resolution_alignments
+
+A directory containing alignments from sequence files in folder `10_sequences_from_qc_outgroups_added`.
+
+- **`<gene_name>_1.outgroup_added.aln.fasta`**. A file of aligned sequences in fasta format.
+
+
+### 12_pre_paralog_resolution_alignments_trimmed
+
+A directory containing trimmed alignments from alignments in folder `11_pre_paralog_resolution_alignments`.
+
+- **`<gene_name>_1.outgroup_added.aln.trimmed.fasta`**. A file of aligned, trimmed sequences in fasta format.
+
+
+### 13_pre_paralog_resolution_trees
+
+A directory containing tree files in Newick format, derived from alignments in folder `12_pre_paralog_resolution_alignments_trimmed`. By default, trees are generated using IQTree with the settings `-m GTR+G`. If the flag `--generate_bootstraps` was provided, bootstraps are calculated with the options `-m GTR+G -bb 1000 -bnni`. Alternatively, if the pipeline parameter `--use_fasttree` is provided, trees will be generated using FastTreeMP; if the pipeline parameter `--generate_bootstraps` was provided, bootstraps are calculated using the SH test.
+
+- **`<gene_name>_1.outgroup_added.aln.trimmed.fasta.treefile`**. A tree file in Newick format.
