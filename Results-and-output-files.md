@@ -29,6 +29,12 @@
   * [11_pre_paralog_resolution_alignments](#11_pre_paralog_resolution_alignments)
   * [12_pre_paralog_resolution_alignments_trimmed](#12_pre_paralog_resolution_alignments_trimmed)
   * [13_pre_paralog_resolution_trees](#13_pre_paralog_resolution_trees)
+- [5.0 `paragone prune_paralogs`](#40-paragone-prune_paralogs)
+  * [00_logs_and_reports -> logs](#00_logs_and_reports---logs)
+  * [00_logs_and_reports -> reports](#00_logs_and_reports---reports)
+  * [14_pruned_MO](#14_pruned_MO)
+  * [15_pruned_MI](#15_pruned_MI)
+  * [16_pruned_RT](#16_pruned_RT)
 
 
 
@@ -105,7 +111,7 @@ Note: this folder is only present if the flag `--no_trimming` _was_ supplied to 
 
 ### 00_logs_and_reports -> logs
 
-- **`alignment_to_tree<date_time>.log`**. The log file produced by the `alignment_to_tree` subcommand.
+- **`alignment_to_tree_<date_time>.log`**. The log file produced by the `alignment_to_tree` subcommand.
 
 ### 05_trees_pre_quality_control
 
@@ -190,3 +196,45 @@ A directory containing trimmed alignments from alignments in folder `11_pre_para
 A directory containing tree files in Newick format, derived from alignments in folder `12_pre_paralog_resolution_alignments_trimmed`. By default, trees are generated using IQTree with the settings `-m GTR+G`. If the flag `--generate_bootstraps` was provided, bootstraps are calculated with the options `-m GTR+G -bb 1000 -bnni`. Alternatively, if the pipeline parameter `--use_fasttree` is provided, trees will be generated using FastTreeMP; if the pipeline parameter `--generate_bootstraps` was provided, bootstraps are calculated using the SH test.
 
 - **`<gene_name>_1.outgroup_added.aln.trimmed.fasta.treefile`**. A tree file in Newick format.
+
+
+## 5.0 `paragone prune_paralogs`
+
+### 00_logs_and_reports -> logs
+
+- **`prune_paralogs_<date_time>.log`**. The log file produced by the `prune_paralogs` subcommand.
+
+### 00_logs_and_reports -> reports
+
+- **`MO_report.tsv`**. Contains details of paralogy resolution results using the Monophyletic Outgroup (MO) algorithm, on a per-tree basis.
+- **`MI_report.tsv`**. Contains details of paralogy resolution results using the Maximum Inclusion (MI) algorithm, on a per-tree basis.
+- **`RT_report.tsv`**. Contains details of paralogy resolution results using the RooTed ingroups (RT) algorithm, on a per-tree basis.
+
+
+### 14_pruned_MO
+
+A directory containing tree files in Newick format, derived from trees in folder `13_pre_paralog_resolution_trees` that have been processed using the Monophyletic Outgroup (MO) algorithm.
+
+- **`<gene_name>_1.reroot`**. A tree file in Newick format, rooted with monophyletic outgroup sequences. Only present when all outgroup sequences formed a monophyletic clade in the input tree.
+- **`<gene_name>_1.1to1ortho.tre`**. A tree file in Newick format. Only present when no duplicated taxon names (i.e., putative paralogs) where present in the input tree.
+- **`<gene_name>_1.ortho.tre`**. A tree file in Newick format. Output of paralogy resolutions using the MO algorithm.
+
+
+### 15_pruned_MI
+
+A directory containing tree files in Newick format, derived from trees in folder `13_pre_paralog_resolution_trees` that have been processed using the Maximum Inclusion (MI) algorithm.
+
+- **`<gene_name>_1.MIortho1.tre`**. A tree file in Newick format. The first subtree (potentially of multiple subtrees) output by the MI algorithm.
+- **`<gene_name>_1.MIortho2.tre`**. A tree file in Newick format. The second subtree (potentially of multiple subtrees) output by the MI algorithm.
+- **`<gene_name>_1.1to1ortho.tre`**. A tree file in Newick format. Only present when no duplicated taxon names (i.e., putative paralogs) where present in the input tree
+
+
+### 16_pruned_RT
+
+A directory containing tree files in Newick format, derived from trees in folder `13_pre_paralog_resolution_trees` that have been processed using the RooTed ingroups (RT) algorithm.
+
+- **`<gene_name>_1.inclade1`**.
+- **`<gene_name>_1.inclade1.ortho1.tre`**. 
+- **`<gene_name>_1.inclade1.ortho2.tre`**. 
+
+
