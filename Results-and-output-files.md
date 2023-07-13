@@ -251,7 +251,7 @@ A directory containing tree files in Newick format, derived from trees in folder
 - **`<gene_name>_1.inclade1.ortho1.tre`**. A tree file in Newick format, produced by examining the `inclade` subtrees described above, and inferring gene duplications from root to tips. When duplicated taxa are found between two child clades at a bifurcating node, the clade containing the smaller number of taxa is cut off.
 
 
-## 3.0 `paragone final_alignments`
+## 6.0 `paragone final_alignments`
 
 ### 00_logs_and_reports -> logs
 
