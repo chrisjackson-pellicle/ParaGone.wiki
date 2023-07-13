@@ -377,6 +377,10 @@ options:
                         larger.
 ```
 
+**Additional information:**
+
+**`--mo_algorithm_paragone`**. By default, ParaGone resolves paralogy in gene trees using the MO algorithm as implemented by Yang and Smith (2014). When the flag `--mo_algorithm_paragone` is supplied, ParaGone uses an alternative MO algorithm, which simply searches trees rooted with a monophyletic outgroup for the largest ingroup clade with non-repeating taxon names.  
+
 
 ## 6.0 **`paragone final_alignments`**
 
