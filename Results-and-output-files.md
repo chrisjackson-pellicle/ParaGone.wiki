@@ -265,15 +265,85 @@ A directory containing tree files in Newick format, derived from trees in folder
 - **`fasta_from_tree_rt_report.tsv`**. 
 
 ### 17_selected_sequences_MO
+
+A directory containing fasta files of alignments corresponding to sequences present in tree files output by the MO algorithm.
+
+- **`<gene_name>_1.*.selected.fasta`**.  A file of aligned sequences in fasta format.
+
+
 ### 18_selected_sequences_MI
+
+A directory containing fasta files of alignments corresponding to sequences present in tree files output by the MI algorithm.
+
+- **`<gene_name>_1.*.selected.fasta`**.  A file of aligned sequences in fasta format.
+
+
 ### 19_selected_sequences_RT
+
+A directory containing fasta files of alignments corresponding to sequences present in tree files output by the RT algorithm.
+
+- **`<gene_name>_1.*.selected.fasta`**.  A file of aligned sequences in fasta format.
+
+
 ### 20_MO_stripped_names
+
+A directory containing fasta files of alignments corresponding to sequences present in tree files output by the MO algorithm, with sequences names stripped and suitable for concatenation.
+
+- **`<gene_name>_1.*.selected_stripped.fasta`**.  A file of aligned sequences in fasta format.
+
+
 ### 21_MI_stripped_names
+
+A directory containing fasta files of alignments corresponding to sequences present in tree files output by the MI algorithm, with sequences names stripped and suitable for concatenation.
+
+- **`<gene_name>_1.*.selected_stripped.fasta`**.  A file of aligned sequences in fasta format.
+
+
 ### 22_RT_stripped_names
+
+A directory containing fasta files of alignments corresponding to sequences present in tree files output by the RT algorithm, with sequences names stripped and suitable for concatenation.
+
+- **`<gene_name>_1.*.selected_stripped.fasta`**.  A file of aligned sequences in fasta format.
+
+
 ### 23_MO_final_alignments
+
+A directory containing fasta files of re-aligned sequences from MO alignments from the previous step.
+
+- **`<gene_name>_1.*.selected_stripped.aln.fasta`**.  A file of aligned sequences in fasta format.
+
+
 ### 24_MI_final_alignments
+
+A directory containing fasta files of re-aligned sequences from MI alignments from the previous step.
+
+- **`<gene_name>_1.*.selected_stripped.aln.fasta`**.  A file of aligned sequences in fasta format.
+
+
 ### 25_RT_final_alignments
+
+A directory containing fasta files of re-aligned sequences from RT alignments from the previous step.
+
+- **`<gene_name>_1.*.selected_stripped.aln.fasta`**.  A file of aligned sequences in fasta format.
+
+
 ### 26_MO_final_alignments_trimmed
+
+A directory containing fasta files of re-aligned sequences from MO alignments, trimmed with Trimal.
+
+- **`<gene_name>_1.*.selected_stripped.aln.trimmed.fasta`**.  A file of aligned, trimmed sequences in fasta format.
+
+
 ### 27_MI_final_alignments_trimmed
+
+A directory containing fasta files of re-aligned sequences from MI alignments, trimmed with Trimal.
+
+- **`<gene_name>_1.*.selected_stripped.aln.trimmed.fasta`**.  A file of aligned, trimmed sequences in fasta format.
+
+
 ### 28_RT_final_alignments_trimmed
+
+A directory containing fasta files of re-aligned sequences from RT alignments, trimmed with Trimal.
+
+- **`<gene_name>_1.*.selected_stripped.aln.trimmed.fasta`**.  A file of aligned, trimmed sequences in fasta format.
 
