@@ -247,9 +247,8 @@ A directory containing tree files in Newick format, derived from trees in folder
 
 A directory containing tree files in Newick format, derived from trees in folder `13_pre_paralog_resolution_trees` that have been processed using the RooTed ingroups (RT) algorithm.
 
-- **`<gene_name>_1.inclade1`**.
-- **`<gene_name>_1.inclade1.ortho1.tre`**. 
-- **`<gene_name>_1.inclade1.ortho2.tre`**. 
+- **`<gene_name>_1.inclade1`**. A tree file in Newick format, produced by iteratively searching for the subtree with the highest number of ingroup taxa, and cutting it out as a rooted tree based on the position of one or more of the defined outgroup taxa.
+- **`<gene_name>_1.inclade1.ortho1.tre`**. A tree file in Newick format, produced by examining the `inclade` subtrees described above, and inferring gene duplications from root to tips. When duplicated taxa are found between two child clades at a bifurcating node, the clade containing the smaller number of taxa is cut off.
 
 
 ## 3.0 `paragone final_alignments`
@@ -260,9 +259,9 @@ A directory containing tree files in Newick format, derived from trees in folder
 
 ### 00_logs_and_reports -> reports
 
-- **`fasta_from_tree_mo_report.tsv`**. 
-- **`fasta_from_tree_mi_report.tsv`**. 
-- **`fasta_from_tree_rt_report.tsv`**. 
+- **`fasta_from_tree_mo_report.tsv`**. Contains details of number of sequences in the trees output by the MO algorithm and the number of sequences in the alignment corresponding to the full tree prior to paralogy resolution. 
+- **`fasta_from_tree_mi_report.tsv`**. Contains details of number of sequences in the trees output by the MI algorithm and the number of sequences in the alignment corresponding to the full tree prior to paralogy resolution. 
+- **`fasta_from_tree_rt_report.tsv`**. Contains details of number of sequences in the trees output by the RT algorithm and the number of sequences in the alignment corresponding to the full tree prior to paralogy resolution. 
 
 ### 17_selected_sequences_MO
 
