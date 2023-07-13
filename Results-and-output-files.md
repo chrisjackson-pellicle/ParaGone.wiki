@@ -96,7 +96,7 @@ A directory containing alignments for each gene. By default, alignments are perf
 
 ### 03_alignments_trimmed
 
-A directory containing trimmed alignments for each gene. Trimming is performed using trimal with the settings `-gapthreshold 0.12 -terminalonly -gw 1`. 
+A directory containing trimmed alignments for each gene. By default, trimming is performed using `trimAl` with the settings `-gapthreshold 0.12 -terminalonly -gw 1`. 
 
 Note: this folder is only present if the flag `--no_trimming` was _not_ supplied to the `check_and_align` subcommand.
 
@@ -129,7 +129,9 @@ Note: this folder is only present if the flag `--no_trimming` _was_ supplied to 
 
 ### 05_trees_pre_quality_control
 
-A directory containing tree files in Newick format, derived from trimmed and quality-controlled alignments. By default, trees are generated using IQTree with the settings `-m GTR+G`. If the flag `--generate_bootstraps` was provided, bootstraps are calculated with the options `-m GTR+G -bb 1000 -bnni`. Alternatively, if the pipeline parameter `--use_fasttree` is provided, trees will be generated using FastTreeMP; if the pipeline parameter `--generate_bootstraps` was provided, bootstraps are calculated using the SH test.
+A directory containing tree files in Newick format, derived from trimmed and quality-controlled alignments. 
+
+By default, trees are generated using IQTree with the settings `-m GTR+G`. If the flag `--generate_bootstraps` was provided, bootstraps are calculated with the options `-m GTR+G -bb 1000 -bnni`. Alternatively, if the pipeline parameter `--use_fasttree` is provided, trees will be generated using FastTreeMP; if the pipeline parameter `--generate_bootstraps` was provided, bootstraps are calculated using the SH test.
 
 - **`<gene_name>.aln.trimmed.hmm.fasta.treefile`**. A tree file in Newick format.
 
@@ -143,9 +145,9 @@ A directory containing tree files in Newick format, derived from trimmed and qua
 
 ### 00_logs_and_reports -> reports
 
-- **`trees_trimmed_report.tsv`**. Contains details of long tips removed via TreeShrink for each tree.
-- **`trees_trimmed_masked_report.tsv`**. Contains details of removed ('masked') monophyletic tips removed for each tree.
-- **`trees_trimmed_masked_cut_report.tsv`**. Contains details of subtrees after cutting of putative deep paralogs for each tree. 
+- **`trees_trimmed_report.tsv`**. Lists long tips removed via TreeShrink for each tree.
+- **`trees_trimmed_masked_report.tsv`**. Lists monophyletic tips removed ('masked') for each tree.
+- **`trees_trimmed_masked_cut_report.tsv`**. Lists subtrees produced after cutting of putative deep paralogs for each tree. 
 
 
 ### 06_trees_trimmed
@@ -180,8 +182,8 @@ A directory containing fasta files of alignments of sequences present in the fin
 
 ### 00_logs_and_reports -> reports
 
-- **`per_locus_paralogy_report_post_tree_qc.tsv`**. Contains details of putative paralogs in QC'd trees prior to paralog resolution, on a per-tree basis.
-- **`per_taxon_paralogy_report_post_tree_qc.tsv`**. Contains details of putative paralogs in QC'd trees prior to paralog resolution, on a per-taxon basis.
+- **`per_locus_paralogy_report_post_tree_qc.tsv`**. Lists putative paralogs in QC'd trees prior to paralog resolution, on a per-tree basis.
+- **`per_taxon_paralogy_report_post_tree_qc.tsv`**. Lists putative paralogs in QC'd trees prior to paralog resolution, on a per-taxon basis.
 
 
 ### 10_sequences_from_qc_outgroups_added
@@ -207,7 +209,9 @@ A directory containing trimmed alignments from alignments in folder `11_pre_para
 
 ### 13_pre_paralog_resolution_trees
 
-A directory containing tree files in Newick format, derived from alignments in folder `12_pre_paralog_resolution_alignments_trimmed`. By default, trees are generated using IQTree with the settings `-m GTR+G`. If the flag `--generate_bootstraps` was provided, bootstraps are calculated with the options `-m GTR+G -bb 1000 -bnni`. Alternatively, if the pipeline parameter `--use_fasttree` is provided, trees will be generated using FastTreeMP; if the pipeline parameter `--generate_bootstraps` was provided, bootstraps are calculated using the SH test.
+A directory containing tree files in Newick format, derived from alignments in folder `12_pre_paralog_resolution_alignments_trimmed`. 
+
+By default, trees are generated using IQTree with the settings `-m GTR+G`. If the flag `--generate_bootstraps` was provided, bootstraps are calculated with the options `-m GTR+G -bb 1000 -bnni`. Alternatively, if the pipeline parameter `--use_fasttree` is provided, trees will be generated using FastTreeMP; if the pipeline parameter `--generate_bootstraps` was provided, bootstraps are calculated using the SH test.
 
 - **`<gene_name>_1.outgroup_added.aln.trimmed.fasta.treefile`**. A tree file in Newick format.
 
@@ -220,9 +224,9 @@ A directory containing tree files in Newick format, derived from alignments in f
 
 ### 00_logs_and_reports -> reports
 
-- **`MO_report.tsv`**. Contains details of paralogy resolution results using the Monophyletic Outgroup (MO) algorithm, on a per-tree basis.
-- **`MI_report.tsv`**. Contains details of paralogy resolution results using the Maximum Inclusion (MI) algorithm, on a per-tree basis.
-- **`RT_report.tsv`**. Contains details of paralogy resolution results using the RooTed ingroups (RT) algorithm, on a per-tree basis.
+- **`MO_report.tsv`**. Details of paralogy resolution results using the Monophyletic Outgroup (MO) algorithm, on a per-tree basis.
+- **`MI_report.tsv`**. Details of paralogy resolution results using the Maximum Inclusion (MI) algorithm, on a per-tree basis.
+- **`RT_report.tsv`**. Details of paralogy resolution results using the RooTed ingroups (RT) algorithm, on a per-tree basis.
 
 
 ### 14_pruned_MO
@@ -259,9 +263,9 @@ A directory containing tree files in Newick format, derived from trees in folder
 
 ### 00_logs_and_reports -> reports
 
-- **`fasta_from_tree_mo_report.tsv`**. Contains details of number of sequences in the trees output by the MO algorithm and the number of sequences in the alignment corresponding to the full tree prior to paralogy resolution. 
-- **`fasta_from_tree_mi_report.tsv`**. Contains details of number of sequences in the trees output by the MI algorithm and the number of sequences in the alignment corresponding to the full tree prior to paralogy resolution. 
-- **`fasta_from_tree_rt_report.tsv`**. Contains details of number of sequences in the trees output by the RT algorithm and the number of sequences in the alignment corresponding to the full tree prior to paralogy resolution. 
+- **`fasta_from_tree_mo_report.tsv`**. Lists the number of sequences in the trees output by the MO algorithm and the number of sequences in the alignment corresponding to the full tree prior to paralogy resolution. 
+- **`fasta_from_tree_mi_report.tsv`**. Lists the number of sequences in the trees output by the MI algorithm and the number of sequences in the alignment corresponding to the full tree prior to paralogy resolution. 
+- **`fasta_from_tree_rt_report.tsv`**. Lists the number of sequences in the trees output by the RT algorithm and the number of sequences in the alignment corresponding to the full tree prior to paralogy resolution. 
 
 ### 17_selected_sequences_MO
 
