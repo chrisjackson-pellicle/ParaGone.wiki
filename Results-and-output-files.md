@@ -35,7 +35,7 @@
   * [14_pruned_MO](#14_pruned_MO)
   * [15_pruned_MI](#15_pruned_MI)
   * [16_pruned_RT](#16_pruned_RT)
-- [6.0 **`paragone final_alignments`**](#60-final_alignments)
+- [6.0 **`paragone final_alignments`**](#60-paragone-final_alignments)
   * [00_logs_and_reports -> logs](#00_logs_and_reports---logs)
   * [00_logs_and_reports -> reports](#00_logs_and_reports---reports)
   * [17_selected_sequences_MO](#17_selected_sequences_MO)
