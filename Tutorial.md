@@ -306,8 +306,7 @@ In the fourth step of the pipeline,  outgroup fasta sequences are added to each 
 
   - 'External' outgroup sequences will be obtained from the file `external_outgroups_sanitised.fasta` generated in step one, and specified here using the parameter `--external_outgroups_file`. 
 
-  - 'Internal' outgroup sequences will be added to each corresponding gene fasta file, if necessary (e.g. if they were removed during tree quality control measures in step three above). As discussed above, 'internal' outgroup taxa might contain paralogs for a given gene; this interferes with the paralogy resolution steps below, and so in such cases only a single paralog sequence for each outgroup taxon is added to the gene fasta file. The paralog sequence most distant from the ingroup taxa sequences is chosen. If 'internal' outgroup taxa were specified using the `--internal_outgroup` parameter when running `paragone check_and_align` in step one, you should also specify them in this step, again using the parameter `--internal_outgroup`.
-
+  - 'Internal' outgroup sequences will be added to each corresponding gene fasta file, if necessary (e.g. if they were removed during tree quality control measures in step three above). As discussed above, 'internal' outgroup taxa might contain paralogs for a given gene; this interferes with the paralogy resolution steps below, and so in such cases only a single paralog sequence for each outgroup taxon is added to the gene fasta file. The paralog sequence most distant from the ingroup taxa sequences is chosen. 
 
 Next, all fasta files (now containing outgroup sequences) are aligned, and a phylogenetic tree is produced for each alignment. By default, trees are produced using IQ-TREE. Optionally, FastTree can be used, as in this tutorial, by providing the flag `--use_fasttree`.
 
