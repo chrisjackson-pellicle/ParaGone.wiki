@@ -313,7 +313,7 @@ Next, all fasta files (now containing outgroup sequences) are aligned, and a phy
 From within the `test_dataset` directory, run the command:
 
 ```
-paragone align_selected_and_tree 09_alignments_from_qc_trees 04_alignments_trimmed_hmmcleaned --use_fasttree --pool 1 --threads 1
+paragone align_selected_and_tree 04_alignments_trimmed_hmmcleaned --use_fasttree --pool 1 --threads 1
 ```
 
 The following folders will be produced:
