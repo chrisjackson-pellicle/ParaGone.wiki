@@ -101,7 +101,7 @@ Either 'internal' or 'external' outgroup sequences can be specified, or both. Th
 
 ### Step 1: checking input files and aligning paralogs
 
-In the first step of the pipeline the input files are checked, file and sequence names are sanitised, and outgroup coverage is assessed for each gene. Then, the paralog `*.fasta` files are aligned using `MAFFT`, and the terminal ends of each alignment are trimmed using [`trimal`](http://trimal.cgenomics.org/) to remove poorly aligned regions. Note that trimal is run with the parameters `-gapthreshold 0.12 -terminalonly -gw 1`. Finally, any poorly aligned regions within each sequence (e.g. due to assembly errors) are removed using [`HmmCleaner.pl`](https://bmcecolevol.biomedcentral.com/articles/10.1186/s12862-019-1350-2).
+In the first step of the pipeline the input files are checked, file and sequence names are sanitised, and outgroup coverage is assessed for each gene. Then, the paralog `*.fasta` files are aligned using `MAFFT`, and the terminal ends of each alignment are trimmed using [`trimal`](http://trimal.cgenomics.org/) to remove poorly aligned regions. Note that trimal is run with the default parameters `-gapthreshold 0.12 -terminalonly -gw 1`. Finally, any poorly aligned regions within each sequence (e.g. due to assembly errors) are removed using [`HmmCleaner.pl`](https://bmcecolevol.biomedcentral.com/articles/10.1186/s12862-019-1350-2).
 
 From within the `test_dataset` directory, run the command:
 
