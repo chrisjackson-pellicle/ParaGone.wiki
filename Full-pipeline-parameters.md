@@ -1,4 +1,4 @@
-*Documentation current for ParaGone version 0.0.14rc*
+*Documentation current for ParaGone version 1.1.0*
 
 ---
 
@@ -70,13 +70,14 @@ usage: paragone check_and_align [-h]
                                 [--trimal_seqoverlap TRIMAL_SEQOVERLAP]
                                 [--trimal_w TRIMAL_W] [--trimal_gw TRIMAL_GW]
                                 [--trimal_sw TRIMAL_SW] [--no_cleaning]
+                                [--cleaning_cutoff CLEANING_CUTOFF]
                                 [--run_profiler]
                                 gene_fasta_directory
 
 positional arguments:
   gene_fasta_directory  Directory contains fasta files with paralog sequences
 
-options:
+optional arguments:
   -h, --help            show this help message and exit
   --gene_name_delimiter GENE_NAME_DELIMITER
                         Delimiter in paralog filename to extract gene name.
@@ -168,8 +169,10 @@ options:
                         (half) Window size only applies to statistics/methods
                         based on similarity, when trimming alignments with
                         Trimal.
-  --no_cleaning         Do not clean alignments using HmmCleaner.pl. Default
-                        is: False
+  --no_cleaning         Do not clean alignments using TAPER. Default is: False
+  --cleaning_cutoff CLEANING_CUTOFF
+                        Cutoff value to pass to TAPER. Lower will perform more
+                        aggressive cleaning. Default is: 3
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
 ```
@@ -503,6 +506,7 @@ usage: paragone full_pipeline [-h] [--gene_name_delimiter GENE_NAME_DELIMITER]
                               [--trimal_w TRIMAL_W] [--trimal_gw TRIMAL_GW]
                               [--trimal_sw TRIMAL_SW]
                               [--mafft_adjustdirection] [--no_cleaning]
+                              [--cleaning_cutoff CLEANING_CUTOFF]
                               [--generate_bootstraps] [--use_fasttree]
                               [--run_profiler] [--min_tips MIN_TIPS]
                               [--treeshrink_q_value TREESHRINK_Q_VALUE]
@@ -516,7 +520,7 @@ usage: paragone full_pipeline [-h] [--gene_name_delimiter GENE_NAME_DELIMITER]
 positional arguments:
   gene_fasta_directory  Directory contains fasta files with paralog sequences
 
-options:
+optional arguments:
   -h, --help            show this help message and exit
   --gene_name_delimiter GENE_NAME_DELIMITER
                         Delimiter in paralog filename to extract gene name.
@@ -608,8 +612,10 @@ options:
                         remaining sequences. Note that the first sequence is
                         assumed to be in the correct orientation. Default is:
                         False
-  --no_cleaning         No not clean alignments using HmmCleaner.pl. Default
-                        is: False
+  --no_cleaning         Do not clean alignments using TAPER. Default is: False
+  --cleaning_cutoff CLEANING_CUTOFF
+                        Cutoff value to pass to TAPER. Lower will perform more
+                        aggressive cleaning. Default is: 3
   --generate_bootstraps
                         Create bootstraps for trees using UFBoot. Default is:
                         False

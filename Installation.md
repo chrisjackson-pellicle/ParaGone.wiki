@@ -1,4 +1,4 @@
-*Documentation current for ParaGone version 0.0.14rc*
+*Documentation current for ParaGone version 1.1.0*
 
 ---
 
@@ -27,13 +27,13 @@ Then, activate the environment and install ParaGone:
 
 ```
 conda activate paragone
-conda install -c chrisjackson-pellicle paragone
+conda install paragone
 ```
 
 Alternatively, you can create the environment and install ParaGone with a single command, then activate the environment:
 
 ```
-conda create -n paragone -c chrisjackson-pellicle paragone
+conda create -n paragone paragone
 conda activate paragone
 ```
 
@@ -59,14 +59,15 @@ You should then be able to run the command `paragone` or `paragone --help`.
 
 
 # Dependencies
-* [Python](https://www.python.org/downloads/) 3.6 or later, along with the Python libraries:
+* [Python](https://www.python.org/downloads/) >=3.6,<=3.9.16 (this maximum version constraint is due to an [issue](https://github.com/uym2/TreeShrink/issues/33) with Treeshrink), along with the Python libraries:
     * [progressbar2](https://github.com/WoLpH/python-progressbar). The conda install can be found [here](https://anaconda.org/conda-forge/progressbar2).
     * [ete3](http://etetoolkit.org/)
     * [biopython](http://biopython.org/wiki/Main_Page) 1.79 or later
     
 * [MAFFT](https://mafft.cbrc.jp/alignment/software/)
-* [ClustalOmega](http://www.clustal.org/omega/) 
-* [HmmCleaner.pl](https://metacpan.org/dist/Bio-MUST-Apps-HmmCleaner/view/bin/HmmCleaner.pl). A conda install can be found [here](https://anaconda.org/chrisjackson-pellicle/hmmcleaner).
+* [ClustalOmega](http://www.clustal.org/omega/)
+* [Julia](https://julialang.org/downloads/)  **NEW for version 1.1.0**
+* [TAPER](https://github.com/chaoszhang/TAPER). The TAPER script [correction_multi.jl](https://github.com/chaoszhang/TAPER/blob/master/correction_multi.jl) should be in your `$PATH`. **NEW for version 1.1.0**. TAPER replaces [HmmCleaner.pl](https://metacpan.org/dist/Bio-MUST-Apps-HmmCleaner/view/bin/HmmCleaner.pl) in ParaGone version 1.1.0
 * [Trimal](http://trimal.cgenomics.org/downloads) version 1.4
 * [IQTREE](http://www.iqtree.org/)  
 * [FastTreeMP](http://www.microbesonline.org/fasttree/#Install)

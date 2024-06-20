@@ -1,4 +1,4 @@
-*Documentation current for ParaGone version 0.0.14rc [IN PROGRESS]*
+*Documentation current for ParaGone version 1.1.0*
 
 Welcome to the ParaGone wiki!
 

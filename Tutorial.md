@@ -1,4 +1,4 @@
-*Documentation current for Paragone version 0.0.11rc*
+*Documentation current for Paragone version 1.1.0*
 
 ---
 
@@ -78,7 +78,7 @@ The taxon names are: `79678`, `79679`, `79682`, `79683`, `79684`, `79685`, `7968
   ...following by `enter`/`return`.
 
 
-  All of the commands in the bash script will be covered in more detail in the following sections.
+  All the commands in the bash script will be covered in more detail in the following sections.
 
 ## Running ParaGone
 
@@ -119,7 +119,7 @@ The following folders will be produced:
 
 - **`03_alignments_trimmed`**
 
-- **`04_alignments_trimmed_hmmcleaned`**
+- **`04_alignments_trimmed_cleaned`**
 
 
 ...along with the file 
@@ -177,7 +177,7 @@ In the second step of the pipeline a phylogenetic tree is produced for each alig
 From within the `test_dataset` directory, run the command:
 
 ```
-paragone alignment_to_tree 04_alignments_trimmed_hmmcleaned --use_fasttree --pool 1 --threads 1
+paragone alignment_to_tree 04_alignments_trimmed_cleaned --use_fasttree --pool 1 --threads 1
 ```
 
 **Note:** if you had chosen not to trim or clean the alignments in step one (using optional flags `--no_trimming` and/or `--no_cleaning`), your alignments folder might be called `02_alignments`, `03_alignments_trimmed` or `04_alignments_cleaned`. In these cases, provide this folder name in place of `04_alignments_trimmed_hmmcleaned` in the command above.
@@ -215,7 +215,7 @@ After these three steps have been applied, the fasta sequences corresponding to 
 From within the `test_dataset` directory, run the command:
 
 ```
-paragone qc_trees_and_extract_fasta 04_alignments_trimmed_hmmcleaned --treeshrink_q_value 0.20 --cut_deep_paralogs_internal_branch_length_cutoff 0.04
+paragone qc_trees_and_extract_fasta 04_alignments_trimmed_cleaned --treeshrink_q_value 0.20 --cut_deep_paralogs_internal_branch_length_cutoff 0.04
 ```
 
 The following folders will be produced:
@@ -313,7 +313,7 @@ Next, all fasta files (now containing outgroup sequences) are aligned, and a phy
 From within the `test_dataset` directory, run the command:
 
 ```
-paragone align_selected_and_tree 04_alignments_trimmed_hmmcleaned --use_fasttree --pool 1 --threads 1
+paragone align_selected_and_tree 04_alignments_trimmed_cleaned --use_fasttree --pool 1 --threads 1
 ```
 
 The following folders will be produced:

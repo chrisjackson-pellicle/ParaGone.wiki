@@ -1,4 +1,4 @@
-*Documentation current for ParaGone version 0.0.14rc*
+*Documentation current for ParaGone version 1.1.0*
 
 ---
 
@@ -103,16 +103,16 @@ Note: this folder is only present if the flag `--no_trimming` was _not_ supplied
 - **`<gene_name>.aln.trimmed.fasta`**. A fasta file containing aligned, trimmed sequences. 
 
 
-### 04_alignments_trimmed_hmmcleaned
+### 04_alignments_trimmed_cleaned
 
-A directory containing trimmed, cleaned alignments for each gene. Cleaning is performed using `HmmCleaner.pl` with default settings. 
+A directory containing trimmed, cleaned alignments for each gene. Cleaning is performed using `TAPER` with default settings. 
 
 Note: this folder is only present if the flags `--no_cleaning` and `no_trimming` were _not_ supplied to the `check_and_align` subcommand.
 
-- **`<gene_name>.aln.trimmed.hmm.fasta`**. A fasta file containing aligned, trimmed, cleaned sequences.
+- **`<gene_name>.aln.trimmed.cleaned.fasta`**. A fasta file containing aligned, trimmed, cleaned sequences.
 
 
-### 04_alignments_hmmcleaned
+### 04_alignments_cleaned
 
 A directory containing cleaned alignments for each gene. 
 
@@ -159,7 +159,7 @@ A directory containing tree files in Newick format, with long tips removed using
 
 ### 07_trees_trimmed_masked
 
-A directory containing tree files tree files where close alleles from same sample have been removed. This process is intended to remove all but one of multiple tips from the same sample, i.e. not deep paralogs but two alleles or paralogs that are very close together. The tip that has the most unambiguous, well-aligned characters in the QC'd alignment is kept.
+A directory containing tree files where close alleles from same sample have been removed. This process is intended to remove all but one of multiple tips from the same sample, i.e. not deep paralogs but two alleles or paralogs that are very close together. The tip that has the most unambiguous, well-aligned characters in the QC'd alignment is kept.
 
 - **`<gene_name>.aln.trimmed.hmm.fasta.treefile.mm`**. A tree file in Newick format.
 
