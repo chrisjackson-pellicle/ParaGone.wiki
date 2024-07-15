@@ -1,4 +1,4 @@
-*Documentation current for ParaGone version 1.1.0*
+*Documentation current for ParaGone version 1.1.2*
 
 ---
 
@@ -38,6 +38,26 @@ conda activate paragone
 ```
 
 You should then be able to run the command `paragone` or `paragone --help`.
+
+---
+> [!IMPORTANT]
+> **IMPORTANT INFORMATION FOR MAC USERS WITH APPLE SILICON (M1/M2/M3 chips with ARM64 architecture)**.
+> 
+> There is currently no native ARM64 conda package for ParaGone that can be installed on recent Macs with M1/M2/M3 chips. Instead, users will need to create an x86 (i.e. the chip architecture used in older Intel-based Macs) conda environment and install ParaGone there. ParaGone will then run using [Rosetta 2](https://support.apple.com/en-us/102527).   
+>
+> Note that you can do this even if you have the 'Apple M1' version of Miniconda installed. Use the following commands:
+>
+> ```
+> CONDA_SUBDIR=osx-64 conda create -n paragone
+> conda activate paragone
+> conda config --env --set subdir osx-64
+>```
+> 
+> Then, add the `bioconda` and `conda-forge` conda channels (see below), and install ParaGone with the command:
+> ```
+> conda install paragone
+>```
+---
 
 
 #### 2)    Manual installation of pipeline and dependencies
