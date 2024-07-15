@@ -86,7 +86,8 @@ You should then be able to run the command `paragone` or `paragone --help`.
     
 * [MAFFT](https://mafft.cbrc.jp/alignment/software/)
 * [ClustalOmega](http://www.clustal.org/omega/)
-* [Julia](https://julialang.org/downloads/)  **NEW for version 1.1.0**
+* [Julia](https://julialang.org/downloads/)  **NEW for version 1.1.0**, along with the Julia module:
+  * [ArgParse](https://carlobaldassi.github.io/ArgParse.jl/latest/)
 * [TAPER](https://github.com/chaoszhang/TAPER). The TAPER script [correction_multi.jl](https://github.com/chaoszhang/TAPER/blob/master/correction_multi.jl) should be in your `$PATH`. **NEW for version 1.1.0**. TAPER replaces [HmmCleaner.pl](https://metacpan.org/dist/Bio-MUST-Apps-HmmCleaner/view/bin/HmmCleaner.pl) in ParaGone version 1.1.0
 * [Trimal](http://trimal.cgenomics.org/downloads) version 1.4
 * [IQTREE](http://www.iqtree.org/)  
