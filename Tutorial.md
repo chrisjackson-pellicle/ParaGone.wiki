@@ -101,7 +101,7 @@ Either 'internal' or 'external' outgroup sequences can be specified, or both. Th
 
 ### Step 1: checking input files and aligning paralogs
 
-In the first step of the pipeline the input files are checked, file and sequence names are sanitised, and outgroup coverage is assessed for each gene. Then, the paralog `*.fasta` files are aligned using `MAFFT`, and the terminal ends of each alignment are trimmed using [`trimal`](http://trimal.cgenomics.org/) to remove poorly aligned regions. Note that trimal is run with the default parameters `-gapthreshold 0.12 -terminalonly -gw 1`. Finally, any poorly aligned regions within each sequence (e.g. due to assembly errors) are removed using [`HmmCleaner.pl`](https://bmcecolevol.biomedcentral.com/articles/10.1186/s12862-019-1350-2).
+In the first step of the pipeline the input files are checked, file and sequence names are sanitised, and outgroup coverage is assessed for each gene. Then, the paralog `*.fasta` files are aligned using `MAFFT`, and the terminal ends of each alignment are trimmed using [`trimal`](http://trimal.cgenomics.org/) to remove poorly aligned regions. Note that trimal is run with the default parameters `-gapthreshold 0.12 -terminalonly -gw 1`. Finally, any poorly aligned regions within each sequence (e.g. due to assembly errors) are removed using [TAPER](https://github.com/chaoszhang/TAPER).
 
 From within the `test_dataset` directory, run the command:
 
@@ -180,7 +180,7 @@ From within the `test_dataset` directory, run the command:
 paragone alignment_to_tree 04_alignments_trimmed_cleaned --use_fasttree --pool 1 --threads 1
 ```
 
-**Note:** if you had chosen not to trim or clean the alignments in step one (using optional flags `--no_trimming` and/or `--no_cleaning`), your alignments folder might be called `02_alignments`, `03_alignments_trimmed` or `04_alignments_cleaned`. In these cases, provide this folder name in place of `04_alignments_trimmed_hmmcleaned` in the command above.
+**Note:** if you had chosen not to trim or clean the alignments in step one (using optional flags `--no_trimming` and/or `--no_cleaning`), your alignments folder might be called `02_alignments`, `03_alignments_trimmed` or `04_alignments_cleaned`. In these cases, provide this folder name in place of `04_alignments_trimmed_cleaned` in the command above.
 
 
 The following folder will be generated:
@@ -249,14 +249,14 @@ If you open the `trees_trimmed_report.tsv` in a spreadsheet program, you'll see 
 
 Tree name | Tips removed by TreeShrink with quantile 0.2 | Tip names | Trimmed trees > 4 taxa | Trimmed trees < 4 taxa
 -- | -- | -- | -- | --
-4527.aln.trimmed.hmm.fasta.treefile | 0 | N/A | Y | N
-4932.aln.trimmed.hmm.fasta.treefile | 2 | 80974.0; 80974.main | Y | N
-4992.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | Y | N
-5620.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | Y | N
-6139.aln.trimmed.hmm.fasta.treefile | 0 | N/A | Y | N
-6462.aln.trimmed.hmm.fasta.treefile | 0 | N/A | Y | N
-6717.aln.trimmed.hmm.fasta.treefile | 0 | N/A | Y | N
-7128.aln.trimmed.hmm.fasta.treefile | 1 | 80974 | Y | N
+4527.aln.trimmed.cleaned.fasta.treefile | 0 | N/A | Y | N
+4932.aln.trimmed.cleaned.fasta.treefile | 2 | 80974.0; 80974.main | Y | N
+4992.aln.trimmed.cleaned.fasta.treefile | 1 | 80974 | Y | N
+5620.aln.trimmed.cleaned.fasta.treefile | 1 | 80974 | Y | N
+6139.aln.trimmed.cleaned.fasta.treefile | 0 | N/A | Y | N
+6462.aln.trimmed.cleaned.fasta.treefile | 0 | N/A | Y | N
+6717.aln.trimmed.cleaned.fasta.treefile | 0 | N/A | Y | N
+7128.aln.trimmed.cleaned.fasta.treefile | 1 | 80974 | Y | N
 
 
 
@@ -267,14 +267,14 @@ The `trees_trimmed_masked_report.tsv` file contains:
 
 Tree name | Monophyletic tips removed ("masked") | Removed tip names | Masked trees < 4 taxa after masking mono
 -- | -- | -- | --
-4527.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
-4932.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
-4992.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
-5620.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
-6139.aln.trimmed.hmm.fasta.treefile.tt | 2 | 80974.0; 80974.main | N
-6462.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
-6717.aln.trimmed.hmm.fasta.treefile.tt | 1 | 80974.main | N
-7128.aln.trimmed.hmm.fasta.treefile.tt | 0 | N/A | N
+4527.aln.trimmed.cleaned.fasta.treefile.tt | 1 | 80974.main | N
+4932.aln.trimmed.cleaned.fasta.treefile.tt | 0 | N/A | N
+4992.aln.trimmed.cleaned.fasta.treefile.tt | 0 | N/A | N
+5620.aln.trimmed.cleaned.fasta.treefile.tt | 0 | N/A | N
+6139.aln.trimmed.cleaned.fasta.treefile.tt | 2 | 80974.0; 80974.main | N
+6462.aln.trimmed.cleaned.fasta.treefile.tt | 1 | 80974.main | N
+6717.aln.trimmed.cleaned.fasta.treefile.tt | 1 | 80974.main | N
+7128.aln.trimmed.cleaned.fasta.treefile.tt | 0 | N/A | N
 
 
 You can see that the tree for gene `6717` contained a monophyletic clade with multiple tips for taxon `80974`, and that tip `80974.0` was retained because the corresponding sequence has the greatest number of non-ambiguous nucleotide characters. Again, note that taxon `80974` is an 'internal' outgroup in this tutorial dataset; because the sequences for `80974` were produced by the HybPiper command `hybpiper paralog_retriever`, there can be multiple `80974` sequences for a given gene. This is more clearly demonstrated in the case of gene `6139`, where two `80974` sequences were removed from a monophyletic `80974` clade.
@@ -285,14 +285,14 @@ The `trees_trimmed_masked_cut_report.tsv` file contains:
 
 Tree_name | Num subtrees retained after cutting | Num subtrees discarded after cutting | Number of subtrees discarded after cutting as < 4 taxa
 -- | -- | -- | --
-4527.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
-4932.aln.trimmed.hmm.fasta.treefile.tt.mm | 2 | 0 | 0
-4992.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
-5620.aln.trimmed.hmm.fasta.treefile.tt.mm | 2 | 0 | 0
-6139.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
-6462.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
-6717.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
-7128.aln.trimmed.hmm.fasta.treefile.tt.mm | 1 | 0 | 0
+4527.aln.trimmed.cleaned.fasta.treefile.tt.mm | 1 | 0 | 0
+4932.aln.trimmed.cleaned.fasta.treefile.tt.mm | 2 | 0 | 0
+4992.aln.trimmed.cleaned.fasta.treefile.tt.mm | 1 | 0 | 0
+5620.aln.trimmed.cleaned.fasta.treefile.tt.mm | 2 | 0 | 0
+6139.aln.trimmed.cleaned.fasta.treefile.tt.mm | 1 | 0 | 0
+6462.aln.trimmed.cleaned.fasta.treefile.tt.mm | 1 | 0 | 0
+6717.aln.trimmed.cleaned.fasta.treefile.tt.mm | 1 | 0 | 0
+7128.aln.trimmed.cleaned.fasta.treefile.tt.mm | 1 | 0 | 0
   |   |   |  
 Tree_name | Subtree discarded after cutting | Reason |  
 

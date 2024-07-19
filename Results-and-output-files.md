@@ -9,9 +9,10 @@
   * [00_logs_and_reports -> reports](#00_logs_and_reports---reports)
   * [01_input_paralog_fasta_with_sanitised_filenames](#01_input_paralog_fasta_with_sanitised_filenames)
   * [02_alignments](#02_alignments)
+  * [02_alignments_clustal](#02_alignments_clustal)
   * [03_alignments_trimmed](#03_alignments_trimmed)
-  * [04_alignments_trimmed_hmmcleaned](#04_alignments_trimmed_hmmcleaned)
-  * [04_alignments_hmmcleaned](#04_alignments_hmmcleaned)
+  * [04_alignments_trimmed_cleaned](#04_alignments_trimmed_cleaned)
+  * [04_alignments_cleaned](#04_alignments_cleaned)
 - [2.0 **`paragone alignment_to_tree`**](#20-paragone-alignment_to_tree)
   * [00_logs_and_reports -> logs](#00_logs_and_reports---logs)
   * [00_logs_and_reports -> reports](#00_logs_and_reports---reports)
@@ -94,6 +95,15 @@ A directory containing alignments for each gene. By default, alignments are perf
 - **`<gene_name>.aln.fasta`**. A fasta file containing aligned sequences.
 
 
+### 02_alignments_clustal
+
+A directory containing alignments for each gene. 
+
+Note: this folder is only present if the flag `--use_clustal` was supplied to the `check_and_align` subcommand.
+
+- **`<gene_name>.aln.fasta`**. A fasta file containing aligned sequences.
+
+
 ### 03_alignments_trimmed
 
 A directory containing trimmed alignments for each gene. By default, trimming is performed using `trimAl` with the settings `-gapthreshold 0.12 -terminalonly -gw 1`. 
@@ -118,7 +128,7 @@ A directory containing cleaned alignments for each gene.
 
 Note: this folder is only present if the flag `--no_trimming` _was_ supplied to the `check_and_align` subcommand, but the flag `--no_cleaning` was _not_.
 
-- **`<gene_name>.aln.hmm.fasta`**. A fasta file containing aligned, cleaned sequences.
+- **`<gene_name>.aln.cleaned.fasta`**. A fasta file containing aligned, cleaned sequences.
 
 
 ## 2.0 `paragone alignment_to_tree`
@@ -133,7 +143,7 @@ A directory containing tree files in Newick format, derived from trimmed and qua
 
 By default, trees are generated using IQTree with the settings `-m GTR+G`. If the flag `--generate_bootstraps` was provided, bootstraps are calculated with the options `-m GTR+G -bb 1000 -bnni`. Alternatively, if the pipeline parameter `--use_fasttree` is provided, trees will be generated using FastTreeMP; if the pipeline parameter `--generate_bootstraps` was provided, bootstraps are calculated using the SH test.
 
-- **`<gene_name>.aln.trimmed.hmm.fasta.treefile`**. A tree file in Newick format.
+- **`<gene_name>.aln.trimmed.cleaned.fasta.treefile`**. A tree file in Newick format.
 
 
 ## 3.0 `paragone qc_trees_and_extract_fasta`
@@ -154,14 +164,14 @@ By default, trees are generated using IQTree with the settings `-m GTR+G`. If th
 
 A directory containing tree files in Newick format, with long tips removed using (TreeShrink)[https://github.com/uym2/TreeShrink].
 
-- **`<gene_name>.aln.trimmed.hmm.fasta.treefile.tt`**. A tree file in Newick format.
+- **`<gene_name>.aln.trimmed.cleaned.fasta.treefile.tt`**. A tree file in Newick format.
 
 
 ### 07_trees_trimmed_masked
 
 A directory containing tree files where close alleles from same sample have been removed. This process is intended to remove all but one of multiple tips from the same sample, i.e. not deep paralogs but two alleles or paralogs that are very close together. The tip that has the most unambiguous, well-aligned characters in the QC'd alignment is kept.
 
-- **`<gene_name>.aln.trimmed.hmm.fasta.treefile.mm`**. A tree file in Newick format.
+- **`<gene_name>.aln.trimmed.cleaned.fasta.treefile.mm`**. A tree file in Newick format.
 
 
 ### 08_trees_trimmed_masked_cut
