@@ -180,7 +180,7 @@ From within the `test_dataset` directory, run the command:
 paragone alignment_to_tree 04_alignments_trimmed_cleaned --use_fasttree --pool 1 --threads 1
 ```
 
-**Note:** if you had chosen not to trim or clean the alignments in step one (using optional flags `--no_trimming` and/or `--no_cleaning`), your alignments folder might be called `02_alignments`, `03_alignments_trimmed` or `04_alignments_cleaned`. In these cases, provide this folder name in place of `04_alignments_trimmed_cleaned` in the command above.
+**Note:** if you had chosen not to trim or clean the alignments in step one (using optional flags `--no_trimming` and/or `--no_cleaning`), or used the option `--use_clustal`, your alignments folder might be called `02_alignments`, `02_alignments_clustal`, `03_alignments_trimmed` or `04_alignments_cleaned`. In these cases, provide this folder name in place of `04_alignments_trimmed_cleaned` in the command above.
 
 
 The following folder will be generated:
